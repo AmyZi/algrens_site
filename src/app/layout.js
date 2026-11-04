@@ -18,17 +18,16 @@ import MajblommanAnimation from '@/components/MajblommanAnimation';
 import CookieBanner from "@/components/CookieConsent/cookieBanner";
 
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'Husbilar i Borås - Nya & Begagnade | Ahlgrens Husbilar',
     template: '%s | Ahlgrens Husbilar'
   },
   description: 'Handplockade husbilar från Europas bästa tillverkare. 25 års erfarenhet, över 3000 nöjda kunder, fullständig service och garanti.',
-  keywords: ['husbilar Borås', 'köpa husbil', 'Bavaria husbilar', 'Pilote', 'Hymer', 'Laika', 'fritidsbilar', 'husbil begagnad'],
   authors: [{ name: 'Ahlgrens Husbilar' }],
   openGraph: {
     title: 'Husbilar i Borås - Nya & Begagnade | Ahlgrens Husbilar',
     description: 'Köp nya och begagnade husbilar i Borås hos Ahlgrens Husbilar. Service, garanti och personlig rådgivning.',
-    url: 'https://ahlgrens.eu',
     siteName: 'Ahlgrens Husbilar',
     locale: 'sv_SE',
     type: 'website',
@@ -51,9 +50,6 @@ export const metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  alternates: {
-    canonical: '/',
   },
   verification: {
     google: 'G-62S3QXZSL8',
