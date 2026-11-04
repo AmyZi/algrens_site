@@ -52,7 +52,7 @@ export const metadata = {
     },
   },
   verification: {
-    google: 'G-62S3QXZSL8',
+    google: '2nj03Ukkj-FTtXkF40LxAjZNSzNTM9TD57-XLYCpcds',
     ahrefs: 'WTP17tFJXEda02ltApz4g',
   },
 };

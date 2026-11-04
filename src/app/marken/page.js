@@ -1,3 +1,4 @@
+import { canonical } from '@/lib/seo';
 import BrandsContent from './BrandsContent';
 
 const BRANDS_DATA = [
@@ -21,6 +22,7 @@ const BRANDS_DATA = [
 ];
 
 export const metadata = {
+  alternates: canonical('/marken/'),
   title: 'Husbilsmärken - Pilote, Bavaria, Hymer, Laika & Fler | Ahlgrens Husbilar',
   description: 'Vi specialiserar oss på premium fritidsbilar från Pilote, Bavaria, Challenger, Rimor, Laika, Eura Mobil, Dethleffs, Bürstner, Hymer, Carado, Rapido, McLouis, Knaus, Chausson, Adria, Pössl och LMC.',
   openGraph: {

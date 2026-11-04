@@ -1,8 +1,10 @@
+import { canonical } from '@/lib/seo';
 import BilarPage from '@/components/bilarPage';
 import '@/styles/bilarPage.css';
 import { getAllCars } from '@/lib/get-cars';
 
 export const metadata = {
+  alternates: canonical('/bilar/'),
   title: 'Husbilar & Husvagnar till salu | Ahlgrens Husbilar',
   description: 'Vi säljer nya och begagnade husbilar och husvagnar. Halvintegrerade, integrerade och alkover. Besök oss eller bläddra bland vårt sortiment online.',
   openGraph: {

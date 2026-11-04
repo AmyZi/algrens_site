@@ -1,6 +1,8 @@
+import { canonical } from '@/lib/seo';
 import ContactContent from './ContactContent';
 
 export const metadata = {
+  alternates: canonical('/kontakt/'),
   title: 'Kontakta Oss - Ahlgrens Husbilar i Borås',
   description: 'Har du frågor om våra husbilar? Kontakta Ahlgrens Husbilar för personlig rådgivning, tidsbokning eller värdering. Vi svarar inom 24 timmar.',
 };

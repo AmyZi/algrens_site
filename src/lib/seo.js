@@ -150,3 +150,5 @@ export function autoDealerJsonLd({ url = siteUrl, description = 'Husbilar och hu
     ],
   };
 }
+
+export const canonical = (path = '/') => ({ canonical: absoluteUrl(path) });

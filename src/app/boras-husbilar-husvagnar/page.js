@@ -1,3 +1,4 @@
+import { canonical } from '@/lib/seo';
 import BorasContent from './BorasContent';
 
 const WP_API = process.env.NEXT_PUBLIC_WP_API_URL || 'https://ahlgrens.eu/wp-json/wp/v2';
@@ -33,6 +34,7 @@ async function fetchBorasCars() {
 }
 
 export const metadata = {
+  alternates: canonical('/boras-husbilar-husvagnar/'),
   title: 'Husbilar & Husvagnar i Borås | Ahlgrens Husbilar',
   description:
     'Köp husbilar och husvagnar i Borås hos Ahlgrens. Vi är din lokala återförsäljare i Borås med ett brett sortiment av begagnade och nya husbilar och husvagnar. Välkommen!',
