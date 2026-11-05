@@ -1,7 +1,7 @@
 export const dynamic = 'force-static';
 
-const BASE_URL = 'https://ahlgrens.eu';
-const WP_API = process.env.NEXT_PUBLIC_WP_API_URL || 'https://ahlgrens.eu/wp-json/wp/v2';
+const BASE_URL = 'https://www.ahlgrens.eu';
+const WP_API = process.env.NEXT_PUBLIC_WP_API_URL || 'https://www.ahlgrens.eu/wp-json/wp/v2';
 
 async function safeFetchJson(url) {
   try {
