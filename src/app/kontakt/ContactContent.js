@@ -34,7 +34,7 @@ const ContactContent = () => {
     formData.append('_wpcf7_locale', 'sv_SE');
 
     try {
-      const response = await wpFetch(CF7_ENDPOINT, { method: 'POST', body: formData });
+      const response = await fetch(CF7_ENDPOINT, { method: 'POST', body: formData });
       const data = await response.json();
 
       if (data.status === 'mail_sent') {
