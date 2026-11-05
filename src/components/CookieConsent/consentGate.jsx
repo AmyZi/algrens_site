@@ -1,6 +1,6 @@
 'use client';
 
-import { openCookieSettings, useCookieConsent } from './Cookieconsent';
+import { openCookieSettings, useCookieConsent } from './cookieConsent';
 
 
 export default function ConsentGate({ category = 'maps', className = '', children }) {

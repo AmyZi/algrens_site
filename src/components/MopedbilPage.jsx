@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Container, Row, Col, Form } from 'react-bootstrap';
 import {siteConfig} from '@/config/site-config';
-import { wpFetch } from '@/lib/wpFetch';
 
 const CF7_FORM_ID = '172';
 const CF7_ENDPOINT = `https://www.ahlgrens.eu/web/index.php?rest_route=/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
@@ -59,7 +58,7 @@ export default function MopedbilPage() {
     formData.append('_wpcf7_locale', 'sv_SE');
 
     try {
-      const response = await wpFetch(CF7_ENDPOINT, { method: 'POST', body: formData });
+      const response = await fetch(CF7_ENDPOINT, { method: 'POST', body: formData });
       const data = await response.json();
 
       if (data.status === 'mail_sent') {
