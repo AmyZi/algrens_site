@@ -28,9 +28,9 @@ jobs:
       run: npm run build
       env:
         NEXT_PUBLIC_WP_API_URL: ${{ secrets.WP_API_URL }}
-        NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
         WP_API_USER: ${{ secrets.WP_API_USER }}
         WP_API_APP_PASSWORD: ${{ secrets.WP_API_APP_PASSWORD }}
+        NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
         NEXT_DISABLE_ESLINT: true
         NEXT_DISABLE_TYPECHECK: true
 
