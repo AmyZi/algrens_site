@@ -2,7 +2,7 @@ import { WP_API_URL } from './constants';
 
 const user = process.env.WP_API_USER;
 const pass = process.env.WP_API_APP_PASSWORD;
-const WP_ORIGIN = WP_API_URL;
+const WP_ORIGIN = process.env.NEXT_PUBLIC_WP_API_URL;
 const isLocal = WP_ORIGIN.includes('localhost');
 
 if (!isLocal && (!user || !pass)) {
