@@ -1,23 +1,27 @@
+import 'server-only';
 import { WP_API_URL } from './constants';
 
 const user = process.env.WP_API_USER;
 const pass = process.env.WP_API_APP_PASSWORD;
-const WP_ORIGIN = WP_API_URL;
-const isLocal = WP_ORIGIN.includes('localhost');
-
-if (!isLocal && (!user || !pass)) {
-  throw new Error('WP_API_USER / WP_API_APP_PASSWORD missing. Check .env.local or the workflow env block.');
-}
-
+const bare = (h) => h.replace(/^www\./, '');
+const WP_HOST = bare(new URL(WP_API_URL).hostname);
 const authHeader = user && pass
   ? 'Basic ' + Buffer.from(`${user}:${pass}`).toString('base64')
   : null;
 
-export function wpFetch(url, options = {}) {
+if (!authHeader) {
+  console.warn('[wpFetch] WP_API_USER / WP_API_APP_PASSWORD not set, requests go unauthenticated');
+}
+
+export async function wpFetch(url, options = {}) {
   const headers = { ...(options.headers || {}) };
-  // only send credentials to the WordPress host, never to third parties
-  if (authHeader && new URL(url).origin === WP_ORIGIN) {
-    headers.Authorization = authHeader;
-  }
-  return fetch(url, { ...options, headers });
+  let sameHost = false;
+  try { sameHost = bare(new URL(String(url)).hostname) === WP_HOST; }
+  catch { throw new Error(`[wpFetch] invalid URL: ${String(url)}`); }
+
+  if (authHeader && sameHost) headers.Authorization = authHeader;
+
+  const res = await fetch(url, { ...options, headers });
+  if (!res.ok) console.error(`[wpFetch] ${res.status} ${res.statusText} for ${url}`);
+  return res;
 }
