@@ -3,10 +3,8 @@ import CarDetailView from '@/components/CarDetailView';
 import SimilarVehicles from '@/components/SimilarVehicles';
 import { absoluteUrl, stripHtml, truncateDescription, vehicleTitle, vehicleUrl } from '@/lib/seo';
 import { wpFetch } from '@/lib/wpFetch';
-import {WP_API_URL} from '@/lib/constants';
 
-
-const WP_API = WP_API_URL;
+const WP_API = process.env.NEXT_PUBLIC_WP_API_URL;
 
 export async function generateStaticParams() {
   try {
