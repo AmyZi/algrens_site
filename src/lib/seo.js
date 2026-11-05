@@ -1,11 +1,11 @@
 export const siteUrl = 'https://www.ahlgrens.eu';
 export const businessName = 'Ahlgrens Husbilar';
 export const businessPhone = '+4633103011';
-export const businessEmail = 'jonas@ahlgrens.eu';
+export const businessEmail = 'contact@ahlgrens.eu';
 export const businessAddress = {
   streetAddress: 'Gånghestervägen 129',
   addressLocality: 'Borås',
-  postalCode: '507 65',
+  postalCode: '507 62',
   addressCountry: 'SE',
 };
 
@@ -151,4 +151,3 @@ export function autoDealerJsonLd({ url = siteUrl, description = 'Husbilar och hu
   };
 }
 
-export const canonical = (path = '/') => ({ canonical: absoluteUrl(path) });
