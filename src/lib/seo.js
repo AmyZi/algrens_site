@@ -8,6 +8,7 @@ export const businessAddress = {
   postalCode: '507 62',
   addressCountry: 'SE',
 };
+export const canonical = (path = '/') => ({ canonical: absoluteUrl(path) });
 
 export function absoluteUrl(path = '/') {
   return new URL(path, siteUrl).toString();

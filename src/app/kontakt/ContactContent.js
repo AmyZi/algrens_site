@@ -5,6 +5,7 @@ import { Container, Row, Col, Form } from 'react-bootstrap';
 import PageHero from '@/components/PageHero';
 import { siteConfig } from '@/config/site-config';
 import '@/styles/custom.scss';
+import { wpFetch } from '@/lib/wpFetch';
 
 const OPENING_HOURS = 'Mån – Fre: 09:00 – 17:00';
 
@@ -34,7 +35,7 @@ const ContactContent = () => {
     formData.append('_wpcf7_locale', 'sv_SE');
 
     try {
-      const response = await fetch(CF7_ENDPOINT, { method: 'POST', body: formData });
+      const response = await wpFetch(CF7_ENDPOINT, { method: 'POST', body: formData });
       const data = await response.json();
 
       if (data.status === 'mail_sent') {

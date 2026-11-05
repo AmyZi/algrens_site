@@ -1,5 +1,6 @@
 import { canonical } from '@/lib/seo';
 import BorasContent from './BorasContent';
+import { wpFetch } from '@/lib/wpFetch';
 
 const WP_API = process.env.NEXT_PUBLIC_WP_API_URL || 'https://ahlgrens.eu/wp-json/wp/v2';
 
@@ -9,7 +10,7 @@ async function fetchBorasCars() {
     let page = 1;
 
     while (true) {
-      const res = await fetch(
+      const res = await wpFetch(
         `${WP_API}/bilar?per_page=100&page=${page}&_fields=id,slug,title,meta&cache=force-cache`,
         { cache: 'force-cache' }
       );
