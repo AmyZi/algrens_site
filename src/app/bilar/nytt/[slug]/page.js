@@ -6,7 +6,7 @@ import { wpFetch } from '@/lib/wpFetch';
 import {WP_API_URL} from '@/lib/constants';
 
 
-const WP_API = WP_API_URL
+const WP_API = WP_API_URL;
 
 export async function generateStaticParams() {
   try {

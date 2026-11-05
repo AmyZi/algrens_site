@@ -6,10 +6,12 @@ import { wpFetch } from '@/lib/wpFetch';
 import {WP_API_URL} from '@/lib/constants';
 
 
+const WP_API_URL = WP_API
+
 export async function generateStaticParams() {
   try {
     const res = await wpFetch(
-      `${WP_API_URL}/car_listing?per_page=100&_fields=slug,meta`,
+      `${WP_API}/car_listing?per_page=100&_fields=slug,meta`,
       { cache: 'force-cache' }
     );
     if (!res.ok) return [];
@@ -29,7 +31,7 @@ export const dynamicParams = false;
 async function getCarData(slug) {
   try {
     const res = await wpFetch(
-      `${WP_API_URL}/car_listing?slug=${slug}&_embed`,
+      `${WP_API}/car_listing?slug=${slug}&_embed`,
       { cache: 'force-cache' }
     );
     if (!res.ok) return null;
@@ -76,7 +78,7 @@ export async function generateMetadata({ params }) {
 async function getSimilarCars(currentCar) {
   try {
     const res = await wpFetch(
-      `${WP_API_URL}/car_listing?per_page=100`,
+      `${WP_API}/car_listing?per_page=100`,
       { cache: 'force-cache' }
     );
     if (!res.ok) return [];
