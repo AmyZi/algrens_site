@@ -6,7 +6,7 @@ export const siteConfig = {
   },
   contact: {
     phone: "+46 33 1030 11",
-    email: "jonas@ahlgrens.eu",
+    email: "contact@ahlgrens.eu",
     address: "Gånghestersvägen 129, 507 62 Borås",
   },
   links: {

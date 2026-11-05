@@ -20,7 +20,7 @@ export default function ContactPage() {
       "addressCountry": "SE"
     },
     "telephone": "+4633103011",
-    "email": "jonas@ahlgrens.eu",
+    "email": "contact@ahlgrens.eu",
     "url": "https://ahlgrens.eu/kontakt",
     "openingHours": [
       "Mo-Fr 09:00-17:00",
