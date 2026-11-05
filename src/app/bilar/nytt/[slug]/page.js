@@ -3,13 +3,14 @@ import CarDetailView from '@/components/CarDetailView';
 import SimilarVehicles from '@/components/SimilarVehicles';
 import { absoluteUrl, stripHtml, truncateDescription, vehicleTitle, vehicleUrl } from '@/lib/seo';
 import { wpFetch } from '@/lib/wpFetch';
+import {WP_API_URL} from '@/lib/constants';
 
-const WP_API = process.env.NEXT_PUBLIC_WP_API_URL;
+
 
 export async function generateStaticParams() {
   try {
     const res = await wpFetch(
-      `${WP_API}/car_listing?per_page=100&_fields=slug,meta`,
+      `${WP_API_URL}/car_listing?per_page=100&_fields=slug,meta`,
       { cache: 'force-cache' }
     );
     if (!res.ok) return [];
@@ -29,7 +30,7 @@ export const dynamicParams = false;
 async function getCarData(slug) {
   try {
     const res = await wpFetch(
-      `${WP_API}/car_listing?slug=${slug}&_embed`,
+      `${WP_API_URL}/car_listing?slug=${slug}&_embed`,
       { cache: 'force-cache' }
     );
     if (!res.ok) return null;
@@ -75,7 +76,7 @@ export async function generateMetadata({ params }) {
 async function getSimilarCars(currentCar) {
   try {
     const res = await wpFetch(
-      `${WP_API}/car_listing?per_page=100`,
+      `${WP_API_URL}/car_listing?per_page=100`,
       { cache: 'force-cache' }
     );
     if (!res.ok) return [];
