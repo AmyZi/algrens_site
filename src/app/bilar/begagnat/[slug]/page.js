@@ -4,7 +4,7 @@ import SimilarVehicles from '@/components/SimilarVehicles';
 import { absoluteUrl, stripHtml, truncateDescription, vehicleTitle, vehicleUrl } from '@/lib/seo';
 import { wpFetch } from '@/lib/wpFetch';
 
-const WP_API_URL = process.env.NEXT_PUBLIC_WP_API_URL || WP_API_URL;
+const WP_API = process.env.NEXT_PUBLIC_WP_API_URL || WP_API_URL;
 export async function generateStaticParams() {
   try {
     const res = await wpFetch(
