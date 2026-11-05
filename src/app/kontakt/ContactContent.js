@@ -5,7 +5,6 @@ import { Container, Row, Col, Form } from 'react-bootstrap';
 import PageHero from '@/components/PageHero';
 import { siteConfig } from '@/config/site-config';
 import '@/styles/custom.scss';
-import { wpFetch } from '@/lib/wpFetch';
 
 const OPENING_HOURS = 'Mån – Fre: 09:00 – 17:00';
 
