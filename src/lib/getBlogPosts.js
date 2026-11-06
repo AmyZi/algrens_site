@@ -57,7 +57,7 @@ async function throttle() {
 async function fetchWithRetry(url, options = {}, { retries = 4, baseDelayMs = 2000 } = {}) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     await throttle();
-    const res = await wpFetchetch(url, options);
+    const res = await wpFetch(url, options);
 
     if (res.status === 429 && attempt < retries) {
       const delay = baseDelayMs * 2 ** attempt; // 2s, 4s, 8s, 16s
