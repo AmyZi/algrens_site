@@ -6,8 +6,7 @@ import { Container } from 'react-bootstrap';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, EffectCoverflow } from 'swiper/modules';
 import { stripHtml } from '@/lib/seo';
-import { getFeaturedImageUrl, getPostCategories, getReadingTime, blogPostUrl } from '@/lib/getBlogPosts';
-
+import { getFeaturedImageUrl, getPostCategories, getReadingTime, blogPostUrl } from '@/lib/blogUtils';
 
 export default function BlogPreviewSection({ posts = [] }) {
   const desktopSwiperRef = useRef(null);

@@ -1,5 +1,7 @@
 import { cache } from 'react';
-import { wpFetch } from './wpFetch';
+import { getFeaturedImageUrl, getPostCategories, getReadingTime, blogPostUrl } from './blogUtils';
+
+export { getFeaturedImageUrl, getPostCategories, getReadingTime, blogPostUrl } from './blogUtils';
 
 const WP_API = process.env.NEXT_PUBLIC_WP_API_URL;
 
@@ -54,7 +56,7 @@ async function throttle() {
 async function fetchWithRetry(url, options = {}, { retries = 4, baseDelayMs = 2000 } = {}) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     await throttle();
-    const res = await wpFetch(url, options);
+    const res = await fetch(url, options);
 
     if (res.status === 429 && attempt < retries) {
       const delay = baseDelayMs * 2 ** attempt; // 2s, 4s, 8s, 16s
@@ -95,7 +97,7 @@ export async function getAllBlogPosts() {
 }
 
 export const getBlogPostBySlug = cache(async function getBlogPostBySlug(slug, attempt = 1) {
-  const res = await wpFetchWithRetry(
+  const res = await fetchWithRetry(
     `${WP_API}/posts?slug=${encodeURIComponent(slug)}` +
       `&_embed` +
       `&_fields=${POST_FIELDS}`,
@@ -153,7 +155,7 @@ let allCarsPromise = null;
 async function getAllCarListings() {
   if (!allCarsPromise) {
     allCarsPromise = (async () => {
-      const res = await fetchsWithRetry(
+      const res = await fetchWithRetry(
         `${WP_API}/car_listing?per_page=100&_fields=${CAR_FIELDS}`,
         { cache: 'force-cache' }
       );
@@ -184,24 +186,7 @@ export async function getSimilarVehicles(relatedVehicle, { limit = 3} = {}) {
   }
 }
 
-export function getFeaturedImageUrl(post) {
-  return (
-    post?._embedded?.['wp:featuredmedia']?.[0]?.source_url ||
-    '/images/og-image.jpg'
-  );
-}
 
-export function getPostCategories(post) {
-  const terms = post?._embedded?.['wp:term']?.[0] || [];
-  return terms.map(t => t.name);
-}
-
-export function getReadingTime(htmlContent = '') {
-  const text = htmlContent.replace(/<[^>]+>/g, ' ');
-  const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(wordCount / 200));
-  return `${minutes} min läsning`;
-}
 
 export function getFaqItems(post) {
   const raw = post?.meta?._faq_items;
@@ -215,9 +200,7 @@ export function getFaqItems(post) {
 }
 
 // Blog-equivalent of vehicleUrl() in seo.js — keep both in sync.
-export function blogPostUrl(post) {
-  return `https://www.ahlgrens.eu/blogg/${post.slug}/`;
-}
+
 
 // Shapes a fetched post into BlogHero props. Pure function, no fetch —
 // reuses getFeaturedImageUrl / getReadingTime / getPostCategories above,
