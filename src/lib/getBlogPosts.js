@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { getFeaturedImageUrl, getPostCategories, getReadingTime, blogPostUrl } from './blogUtils';
+import { wpFetch } from './wpFetch';
 
 export { getFeaturedImageUrl, getPostCategories, getReadingTime, blogPostUrl } from './blogUtils';
 
@@ -56,7 +57,7 @@ async function throttle() {
 async function fetchWithRetry(url, options = {}, { retries = 4, baseDelayMs = 2000 } = {}) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     await throttle();
-    const res = await fetch(url, options);
+    const res = await wpFetchetch(url, options);
 
     if (res.status === 429 && attempt < retries) {
       const delay = baseDelayMs * 2 ** attempt; // 2s, 4s, 8s, 16s

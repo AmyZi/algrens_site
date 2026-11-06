@@ -4,14 +4,11 @@ import {
   getAllBlogPosts,
   getBlogPostBySlug,
   getRelatedVehicle,
-  getFeaturedImageUrl,
-  getReadingTime,
-  getPostCategories,
   getFaqItems,
   getHeroProps,
-  blogPostUrl,
   getSimilarVehicles,
 } from '@/lib/getBlogPosts';
+import { getFeaturedImageUrl, blogPostUrl } from '@/lib/blogUtils';
 
 import { stripHtml,
   truncateDescription,
