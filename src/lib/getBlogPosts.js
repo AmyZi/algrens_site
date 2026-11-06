@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { wpFetch } from './wpFetch';
 
 const WP_API = process.env.NEXT_PUBLIC_WP_API_URL;
 
@@ -53,7 +54,7 @@ async function throttle() {
 async function fetchWithRetry(url, options = {}, { retries = 4, baseDelayMs = 2000 } = {}) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     await throttle();
-    const res = await fetch(url, options);
+    const res = await wpFetch(url, options);
 
     if (res.status === 429 && attempt < retries) {
       const delay = baseDelayMs * 2 ** attempt; // 2s, 4s, 8s, 16s
@@ -94,7 +95,7 @@ export async function getAllBlogPosts() {
 }
 
 export const getBlogPostBySlug = cache(async function getBlogPostBySlug(slug, attempt = 1) {
-  const res = await fetchWithRetry(
+  const res = await wpFetchWithRetry(
     `${WP_API}/posts?slug=${encodeURIComponent(slug)}` +
       `&_embed` +
       `&_fields=${POST_FIELDS}`,
@@ -152,7 +153,7 @@ let allCarsPromise = null;
 async function getAllCarListings() {
   if (!allCarsPromise) {
     allCarsPromise = (async () => {
-      const res = await fetchWithRetry(
+      const res = await fetchsWithRetry(
         `${WP_API}/car_listing?per_page=100&_fields=${CAR_FIELDS}`,
         { cache: 'force-cache' }
       );
