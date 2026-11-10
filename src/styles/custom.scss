@@ -1265,3 +1265,22 @@ a.contact-item:focus-visible,
     -webkit-text-stroke-width: 1px;
   }
 }
+
+/* allverkstadPage.css: swap for your existing classes where they already exist */
+.boras-reasons.allverkstad-rose {
+  background: var(--dusty-rose);
+}
+ 
+.boras-reasons.allverkstad-blush {
+  background: var(--blush);
+}
+ 
+/* taupe sub-text fails contrast on rose, so use charcoal there */
+.allverkstad-rose .boras-section-heading__sub {
+  color: var(--charcoal);
+}
+ 
+.allverkstad-rose .boras-reason-card {
+  border-color: var(--charcoal);
+}
+ 

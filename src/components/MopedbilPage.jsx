@@ -225,7 +225,7 @@ export default function MopedbilPage() {
                     Ring oss {phone}
                   </a>
                   <a className="contact-btn contact-btn--outline" href={`mailto:${email}`}>
-                    Mejla {email}
+                     {email}
                   </a>
                   <Link className="contact-btn contact-btn--outline" href="/garage">
                     Besök vår bilverkstad
