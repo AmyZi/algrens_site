@@ -8,11 +8,15 @@ export const siteConfig = {
     phone: "+46 33 1030 11",
     email: "contact@ahlgrens.eu",
     address: "Gånghestersvägen 129, 507 62 Borås",
+    workshop: [
+    { label: "Micke", email: "micke@ahlgrens.eu" },
+    { label: "Robin", email: "robin@ahlgrens.eu" },
+  ],
   },
   links: {
     blocketShop: "https://www.blocket.se/butik/ahlgrens-husbilar",
-    instagram: "https://www.instagram.com/ahlgrenshusbilar?igsh=dWl1NWY3NWJnMnBh",
-    facebook: "https://www.facebook.com/share/14M7UYf2jR3/?mibextid=wwXIfr",
+    instagram: "https://www.instagram.com/ahlgrenshusbilar/",
+    facebook: "https://www.facebook.com/p/Ahlgrens-husbilar-61577980988245/",
   },
   theme: {
     sage: "#A8B5A0",

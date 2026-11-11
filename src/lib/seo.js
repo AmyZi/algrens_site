@@ -1,5 +1,5 @@
-// src/lib/seo.js
-// Canonical URL + metadata helpers. Plain JS, no TypeScript.
+import { siteConfig } from '@/config/site-config';
+
 
 export const siteUrl = 'https://www.ahlgrens.eu';
 export const businessName = 'Ahlgrens Husbilar';
@@ -254,6 +254,26 @@ export function addHeadingAnchors(html) {
  * `logo`, `priceRange`, `hasMap` or additional `sameAs` entries without
  * editing this file.
  */
+// Strip tracking params (?igsh=, ?mibextid=) so sameAs gets clean profile URLs.
+function cleanProfileUrl(url) {
+  try {
+    const u = new URL(url);
+    u.search = '';
+    u.hash = '';
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+
+const sameAs = [
+  ...new Set(
+    Object.values(siteConfig?.links ?? {})
+      .map(cleanProfileUrl)
+      .filter(Boolean)
+  ),
+];
+
 export function autoDealerJsonLd({
   url = siteUrl,
   description = 'Husbilar och husvagnar i Borås.',
@@ -278,10 +298,11 @@ export function autoDealerJsonLd({
       latitude: 57.721,
       longitude: 12.9401,
     },
-    sameAs: [
-      'https://www.facebook.com/p/Ahlgrens-husbilar-61577980988245/',
+    ...(sameAs.length > 0 && { sameAs }),
+    areaServed: [
+      'Borås', 'Göteborg', 'Alingsås', 'Ulricehamn', 'Skene',
+      'Kinna', 'Tranemo', 'Fristad', 'Västra Götaland', 'Sverige',
     ],
-    areaServed: ['Borås','Göteborg', 'Alingsås', 'Ulricehamn', 'Skene', 'Kinna', 'Tranemo', 'Fristad', 'Västra Götaland', 'Sverige'],
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',

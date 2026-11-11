@@ -6,7 +6,7 @@ import PageHero from '@/components/PageHero';
 import { siteConfig } from '@/config/site-config';
 import '@/styles/custom.scss';
 
-const OPENING_HOURS = 'Mån – Fre: 09:00 – 17:00';
+const OPENING_HOURS = 'Mån – Fre: 10:00 – 17:00';
 
 const CF7_FORM_ID = '172';
 const CF7_ENDPOINT = `https://www.ahlgrens.eu/web/index.php?rest_route=/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
