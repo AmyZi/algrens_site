@@ -1,8 +1,9 @@
 "use client";
 import { useState } from "react";
 
-const CF7_ENDPOINT = `${process.env.NEXT_PUBLIC_WP_URL}/wp-json/contact-form-7/v1/contact-forms/FORM_ID/feedback`; // TODO: FORM_ID
-const UNIT_TAG = "wpcf7-fFORM_ID-p0-o1"; // TODO
+const CF7_FORM_ID = '172';
+const CF7_ENDPOINT = `https://www.ahlgrens.eu/web/index.php?rest_route=/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
+const UNIT_TAG = "wpcf7-f172-p1-o1";
 
 export default function BookingForm() {
   const [status, setStatus] = useState("idle"); // idle | sending | ok | error
@@ -11,7 +12,7 @@ export default function BookingForm() {
     e.preventDefault();
     setStatus("sending");
     const fd = new FormData(e.currentTarget);
-    fd.append("_wpcf7", "FORM_ID");              // TODO
+    fd.append("_wpcf7", CF7_FORM_ID);              // TODO
     fd.append("_wpcf7_unit_tag", UNIT_TAG);
     fd.append("_wpcf7_locale", "sv_SE");
     try {
