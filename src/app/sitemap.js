@@ -86,6 +86,7 @@ export default async function sitemap() {
     { url: `${BASE_URL}/garage/`,                   lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/blogg/`,                    lastModified: now, changeFrequency: 'weekly',  priority: 0.5 },
     { url: `${BASE_URL}/mopedbil/`,                 lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/allverkstad-boras/`,        lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
   ];
 
   let vehiclePages = [];

@@ -11,7 +11,7 @@ export const siteConfig = {
     workshop: [
     { label: "Micke", email: "micke@ahlgrens.eu" },
     { label: "Robin", email: "robin@ahlgrens.eu" },
-  ],
+    ],
   },
   links: {
     blocketShop: "https://www.blocket.se/butik/ahlgrens-husbilar",

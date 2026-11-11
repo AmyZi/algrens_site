@@ -19,7 +19,7 @@ import '@/styles/custom.scss';
 const CF7_FORM_ID = '172';
 const CF7_ENDPOINT = `https://www.ahlgrens.eu/web/index.php?rest_route=/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
 
-const { phone, email, address } = siteConfig.contact;
+const { phone, email, workshop, address } = siteConfig.contact;
 const { OPENING_HOURS } = siteConfig;
 const phoneHref = `tel:${phone.replace(/\s/g, '')}`;
 const q = encodeURIComponent(address);
@@ -303,7 +303,15 @@ export default function AllverkstadPage() {
                 </div>
                 <div className="d-grid gap-2">
                   <a className="contact-btn contact-btn--primary" href={phoneHref}>Ring oss {phone}</a>
-                  <a className="contact-btn contact-btn--outline" href={`mailto:${email}`}> {email}</a>
+                  {workshop.map((person) => (
+                    <a
+                      key={person.email}
+                      className="contact-btn contact-btn--outline"
+                      href={`mailto:${person.email}`}
+                    >
+                      Maila {person.label}: {person.email}
+                    </a>
+                  ))}
                 </div>
               </div>
             </Col>
