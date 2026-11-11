@@ -51,7 +51,7 @@ export default async function BorasPage() {
     description: 'Husbilar och husvagnar i Borås',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Gånghestervägen 129',
+      streetAddress: 'Gånghestersvägen 129',
       addressLocality: 'Borås',
       addressCountry: 'SE',
     },

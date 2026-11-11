@@ -1,46 +1,161 @@
+// src/lib/seo.js
+// Canonical URL + metadata helpers. Plain JS, no TypeScript.
+
 export const siteUrl = 'https://www.ahlgrens.eu';
 export const businessName = 'Ahlgrens Husbilar';
 export const businessPhone = '+4633103011';
 export const businessEmail = 'contact@ahlgrens.eu';
 export const businessAddress = {
-  streetAddress: 'Gånghestervägen 129',
-  addressLocality: 'Borås',
+  streetAddress: 'Gånghestersvägen 129',
   postalCode: '507 62',
   addressCountry: 'SE',
 };
-export const canonical = (path = '/') => ({ canonical: absoluteUrl(path) });
+
+const OG_IMAGE_PATH = '/images/og-image.png';
+
+/* -------------------------------------------------------------------------- */
+/* URLs                                                                       */
+/* -------------------------------------------------------------------------- */
 
 export function absoluteUrl(path = '/') {
   return new URL(path, siteUrl).toString();
 }
 
+export const canonical = (path = '/') => ({ canonical: absoluteUrl(path) });
+
+/* -------------------------------------------------------------------------- */
+/* Text helpers                                                               */
+/* -------------------------------------------------------------------------- */
+
+const NAMED_ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  hellip: '…',
+  ndash: '–',
+  mdash: '—',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  aring: 'å',
+  Aring: 'Å',
+  auml: 'ä',
+  Auml: 'Ä',
+  ouml: 'ö',
+  Ouml: 'Ö',
+  eacute: 'é',
+};
+
+/**
+ * Decodes the HTML entities WordPress emits in `*.rendered` fields
+ * (e.g. &#8211; &amp; &#038; &nbsp;). Unknown entities are left untouched.
+ */
+export function decodeEntities(value = '') {
+  return String(value ?? '').replace(
+    /&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi,
+    (match, entity) => {
+      if (entity[0] === '#') {
+        const isHex = entity[1].toLowerCase() === 'x';
+        const code = parseInt(entity.slice(isHex ? 2 : 1), isHex ? 16 : 10);
+        try {
+          return String.fromCodePoint(code);
+        } catch {
+          return match;
+        }
+      }
+      return NAMED_ENTITIES[entity] ?? match;
+    }
+  );
+}
+
 export function stripHtml(value = '') {
-  return String(value).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  const text = String(value ?? '')
+    // drop script/style blocks entirely, including their contents
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
+    // block-level tags become spaces so words don't glue together
+    .replace(
+      /<\/?(?:p|br|div|li|ul|ol|h[1-6]|tr|td|th|blockquote|figure|figcaption)\b[^>]*>/gi,
+      ' '
+    )
+    // everything else is removed outright (keeps "<em>x</em>." intact)
+    .replace(/<[^>]*>/g, '');
+
+  return decodeEntities(text).replace(/\s+/g, ' ').trim();
 }
 
 export function truncateDescription(value, maxLength = 155) {
   const clean = stripHtml(value);
   if (clean.length <= maxLength) return clean;
-  return `${clean.slice(0, maxLength - 1).trim()}…`;
+
+  // Leave room for the ellipsis, then back up to a word boundary.
+  const slice = clean.slice(0, maxLength - 1);
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = lastSpace > maxLength * 0.6 ? slice.slice(0, lastSpace) : slice;
+
+  return `${cut.trim().replace(/[.,;:!?\-–—]+$/, '')}…`;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Vehicles                                                                   */
+/* -------------------------------------------------------------------------- */
 
 export function vehicleTitle(car, fallback = 'Husbil till salu') {
   const title = stripHtml(car?.title?.rendered || fallback);
-  const year = car?.meta?._car_year;
+  const year = car?.meta?._car_year ? String(car.meta._car_year) : '';
   return year && !title.includes(year) ? `${title} ${year}` : title;
 }
 
+/**
+ * Returns the absolute vehicle URL, or null if the car has no slug.
+ * Callers (sitemap, JSON-LD, links) should filter out nulls rather than
+ * emit ".../undefined/".
+ */
 export function vehicleUrl(car) {
-  const isNew = car?.meta?._car_is_new === 'yes';
+  if (!car?.slug) {
+    console.warn('[seo] vehicleUrl: car without slug, skipping', car?.id ?? '');
+    return null;
+  }
+  const isNew = car.meta?._car_is_new === 'yes';
   const folder = isNew ? 'nytt' : 'begagnat';
-  return absoluteUrl(`/bilar/${folder}/${car?.slug}/`);
+  return absoluteUrl(`/bilar/${folder}/${car.slug}/`);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Post content helpers                                                       */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Reduces an image URL to a comparable stem so a featured image still matches
+ * its WordPress size variants: ".../camper-1024x683.jpg?ver=2" -> "camper".
+ */
+function imageStem(url = '') {
+  try {
+    const last = new URL(url, siteUrl).pathname.split('/').pop() || '';
+    return decodeURIComponent(last)
+      .replace(/\.[a-z0-9]+$/i, '')
+      .replace(/-\d+x\d+$/, '')
+      .toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+function firstImageMatchesFeatured(html, featuredStem) {
+  const match = html.match(/<img[^>]*\ssrc=["']([^"']+)["']/i);
+  return Boolean(match) && imageStem(match[1]) === featuredStem;
 }
 
 /**
- * Strips a featured image that's been duplicated inside post content —
- * either the Gutenberg core "Post Featured Image" block (always renders
- * whatever image is set as featured), or a manually re-inserted Image
- * block using the exact same URL at the very start of the content.
+ * Strips a featured image that's been duplicated inside post content:
+ *  1. the Gutenberg core "Post Featured Image" block (always renders whatever
+ *     image is set as featured), and
+ *  2. a manually re-inserted image at the very start of the content that is the
+ *     same file as the featured image (size variants and <a>/<figure>/
+ *     <figcaption> wrappers included).
  */
 export function stripDuplicateFeaturedImage(contentHtml, featuredImageUrl) {
   if (!contentHtml) return contentHtml;
@@ -53,56 +168,76 @@ export function stripDuplicateFeaturedImage(contentHtml, featuredImageUrl) {
     ''
   );
 
-  // 2. A leading manually-duplicated image matching the exact featured URL.
-  if (featuredImageUrl) {
-    const escaped = featuredImageUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const leadingImageRegex = new RegExp(
-      `^\\s*(<figure[^>]*>\\s*)?<img[^>]*src="${escaped}"[^>]*>(\\s*</figure>)?`,
-      'i'
-    );
-    result = result.replace(leadingImageRegex, '');
+  // 2. A leading manually-duplicated image.
+  const featuredStem = imageStem(featuredImageUrl);
+  if (featuredStem) {
+    const figure = result.match(/^\s*<figure[^>]*>[\s\S]*?<\/figure>/i);
+    if (figure && firstImageMatchesFeatured(figure[0], featuredStem)) {
+      result = result.slice(figure[0].length);
+    } else {
+      const bare = result.match(/^\s*(?:<a[^>]*>\s*)?<img[^>]*>(?:\s*<\/a>)?/i);
+      if (bare && firstImageMatchesFeatured(bare[0], featuredStem)) {
+        result = result.slice(bare[0].length);
+      }
+    }
   }
 
   return result.trim();
 }
 
-/**
- * Finds every <h2> in post content, injects a URL-safe id into it, and
- * returns both the transformed HTML and the {id, label} list for a TOC nav.
- * One pass, single source of truth — the ids used for href="#..." are the
- * exact same ids injected into the headings, so they can't drift apart.
- */
+/* -------------------------------------------------------------------------- */
+/* Heading anchors / TOC                                                      */
+/* -------------------------------------------------------------------------- */
+
 function slugify(text) {
   return text
     .toLowerCase()
     .replace(/å/g, 'a')
     .replace(/ä/g, 'a')
     .replace(/ö/g, 'o')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // é, ü, etc.
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
 
+/**
+ * Finds every <h2> in post content, makes sure it has a URL-safe id, and
+ * returns both the transformed HTML and the {id, label} list for a TOC nav.
+ * One pass, single source of truth: the ids used for href="#..." are exactly
+ * the ids in the headings, including ids that were already present.
+ */
 export function addHeadingAnchors(html) {
   if (!html) return { html, headings: [] };
 
   const headings = [];
-  const seenSlugs = new Map();
+  const usedIds = new Set();
+
+  // Reserve ids that already exist so generated ones can never collide.
+  for (const m of html.matchAll(/<h2[^>]*\sid=["']([^"']+)["']/gi)) {
+    usedIds.add(m[1]);
+  }
 
   const transformed = html.replace(
     /<h2([^>]*)>([\s\S]*?)<\/h2>/gi,
     (match, attrs, innerHtml) => {
-      const label = innerHtml.replace(/<[^>]+>/g, '').trim();
-      let slug = slugify(label) || 'sektion';
+      const label = stripHtml(innerHtml);
+      const existing = attrs.match(/\sid=["']([^"']+)["']/);
 
-      const count = seenSlugs.get(slug) || 0;
-      seenSlugs.set(slug, count + 1);
-      if (count > 0) slug = `${slug}-${count + 1}`; // de-dupe identical headings
+      let id;
+      if (existing) {
+        id = existing[1];
+      } else {
+        const base = slugify(label) || 'sektion';
+        id = base;
+        let n = 2;
+        while (usedIds.has(id)) id = `${base}-${n++}`;
+        usedIds.add(id);
+      }
 
-      headings.push({ id: slug, label });
+      headings.push({ id, label });
 
-      const hasId = /\sid=/.test(attrs);
-      const newAttrs = hasId ? attrs : `${attrs} id="${slug}"`;
-
+      const newAttrs = existing ? attrs : `${attrs} id="${id}"`;
       return `<h2${newAttrs}>${innerHtml}</h2>`;
     }
   );
@@ -110,7 +245,20 @@ export function addHeadingAnchors(html) {
   return { html: transformed, headings };
 }
 
-export function autoDealerJsonLd({ url = siteUrl, description = 'Husbilar och husvagnar i Borås.' } = {}) {
+/* -------------------------------------------------------------------------- */
+/* Structured data                                                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * `extra` is merged last, so callers can add or override fields such as
+ * `logo`, `priceRange`, `hasMap` or additional `sameAs` entries without
+ * editing this file.
+ */
+export function autoDealerJsonLd({
+  url = siteUrl,
+  description = 'Husbilar och husvagnar i Borås.',
+  extra = {},
+} = {}) {
   return {
     '@context': 'https://schema.org',
     '@type': 'AutoDealer',
@@ -120,7 +268,7 @@ export function autoDealerJsonLd({ url = siteUrl, description = 'Husbilar och hu
     description,
     telephone: businessPhone,
     email: businessEmail,
-    image: absoluteUrl('/images/og-image.jpg'),
+    image: absoluteUrl(OG_IMAGE_PATH),
     address: {
       '@type': 'PostalAddress',
       ...businessAddress,
@@ -133,8 +281,7 @@ export function autoDealerJsonLd({ url = siteUrl, description = 'Husbilar och hu
     sameAs: [
       'https://www.facebook.com/p/Ahlgrens-husbilar-61577980988245/',
     ],
-
-    areaServed: ['Borås', 'Västra Götaland', 'Sverige'],
+    areaServed: ['Borås','Göteborg', 'Alingsås', 'Ulricehamn', 'Skene', 'Kinna', 'Tranemo', 'Fristad', 'Västra Götaland', 'Sverige'],
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -149,6 +296,6 @@ export function autoDealerJsonLd({ url = siteUrl, description = 'Husbilar och hu
         closes: '14:00',
       },
     ],
+    ...extra,
   };
 }
-
