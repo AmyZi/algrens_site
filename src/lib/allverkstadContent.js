@@ -1,71 +1,132 @@
+// Single source for /allverkstad-boras/: the page renders these arrays and
+// allverkstadJsonLd() reads the same ones, so visible copy and schema cannot drift.
+
+export const allverkstad = {
+  path: '/allverkstad-boras/',
+  name: 'Ahlgrens Husbilar',
+  title: 'Allverkstad i Borås – service, kamremsbyte & reparation',
+  description:
+    'Allverkstad på Gånghestersvägen 129 i Borås. Service, kamremsbyte och reparation av personbilar, husbilar, mopedbilar och A-traktorer. Boka tid online.',
+};
+
 export const NEARBY = [
   'Borås',
   'Göteborg',
   'Alingsås',
   'Ulricehamn',
+  'Tranemo',
   'Skene',
   'Kinna',
-  'Tranemo',
   'Fristad',
 ];
 
+/** ['A', 'B', 'C'] -> "A, B och C" */
+export const joinSv = (items) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} och ${items[items.length - 1]}`;
+
 export const BADGES = [
-  'Allverkstad Borås',
-  'Personbilsverkstad',
-  'Kamremsbyte',
-  'Mopedbilsverkstad',
-  'Husbilsverkstad',
+  'Oberoende allverkstad',
+  'Personbil, husbil, mopedbil & A-traktor',
+  'Personlig kontakt med mekanikern',
+  'Boka tid online',
 ];
 
+// Also feeds the schema's service catalogue (title -> name, text -> description).
 export const QUICK_SERVICES = [
-  { title: 'Personbilsverkstad', text: 'Service, bromsar, felsökning och reparation för alla märken, utförd av en oberoende verkstad.' },
-  { title: 'Kamremsbyte', text: 'Byte av kamrem och vattenpump med garanti på reservdelar.' },
-  { title: 'Mopedbilsverkstad', text: 'Service av mopedbil och moppebil: Ligier, Microcar, Aixam, Chatenet och Casalini.' },
-  { title: 'A-traktorverkstad', text: 'Service och reparation av A-traktorer, även ombyggda och specialbyggda.' },
-  { title: 'Husbilsverkstad', text: 'Service av husbilar med plats och lyft för större fordon.' },
-  { title: 'Service', text: 'Bilservice enligt tillverkarens program, så att nybilsgarantin bevaras.' },
+  {
+    title: 'Personbilsverkstad',
+    text: 'Service, felsökning och reparation av personbilar, oavsett märke.',
+  },
+  {
+    title: 'Kamremsbyte',
+    text: 'Byte av kamrem enligt tillverkarens intervall. Skicka registreringsnumret så kontrollerar vi vad som gäller.',
+  },
+  {
+    title: 'Husbilsverkstad',
+    text: 'Service och reparation av husbilar. Boka i förväg så avsätter vi tid och plats.',
+  },
+  {
+    title: 'Mopedbilsverkstad',
+    text: 'Service och reparation av mopedbil (moppebil), bland annat Ligier, Aixam och Casalini.',
+  },
+  {
+    title: 'A-traktorverkstad',
+    text: 'Service och reparation av A-traktorer, även ombyggda och specialbyggda fordon.',
+  },
+  {
+    title: 'Service och underhåll',
+    text: 'Service enligt bilens servicebok, med olje- och filterbyte samt kontroll av bromsar och vätskor.',
+  },
 ];
 
 export const TRUST = [
-  { title: 'Nybilsgaranti bevaras', text: 'Vi servar enligt tillverkarens serviceprogram med godkända delar och oljor, så att garantin gäller fortsatt.' },
-  { title: 'Certifierad allverkstad', text: 'Erfarna mekaniker och dokumenterad kvalitet.' }, // TODO: verify before publishing
-  { title: 'Reservdelar med garanti', text: 'Alla delar levereras med garanti och specificeras på fakturan.' },
-  { title: 'Tydligt pris i förväg', text: 'Du får en offert innan arbetet startar. Inga överraskningar på fakturan.' },
+  {
+    title: 'Nybilsgarantin kan behållas',
+    text: 'Vi följer tillverkarens serviceprogram och använder godkända delar, så att nybilsgarantin kan behållas.',
+  },
+  {
+    title: 'Personlig kontakt',
+    text: 'Du pratar direkt med mekanikern som arbetar på din bil.',
+  },
+  {
+    title: 'Rättvisa priser',
+    text: 'Du betalar för arbetet, inte för ett varumärke.',
+  },
+  {
+    title: 'Snabb leverans',
+    text: 'Vi planerar tiden i förväg så att din bil inte blir stående onödigt länge.',
+  },
 ];
 
 export const KAMREM_PACKAGES = [
-  { title: 'Kamremsbyte', text: 'Byte av kamrem, spännrulle och styrrullar enligt tillverkarens intervall.' },
-  { title: 'Kamrem + vattenpump', text: 'Rekommenderas när vattenpumpen drivs av kamremmen. Du slipper betala för samma arbete två gånger.' },
-  { title: 'Kamkedjekontroll', text: 'Har din bil kamkedja? Vi kontrollerar kedja, sträckare och ljud vid kallstart.' },
-];
-
-export const FAQ_ITEMS = [
   {
-    question: 'Vilken verkstad i Borås kan serva både personbil och mopedbil?',
-    answer: 'Vi är en allverkstad i Borås som servar personbilar, mopedbilar (moppebil), A-traktorer och husbilar under samma tak.',
+    title: 'Kamrem och rullar',
+    text: 'Vi byter kamremmen tillsammans med spännrulle och styrrullar, som slits i samma takt som remmen.',
   },
   {
-    question: 'Förlorar jag nybilsgarantin om jag servar hos en oberoende verkstad?',
-    answer: 'Nej. Så länge servicen följer tillverkarens serviceprogram och görs med godkända delar och vätskor gäller nybilsgarantin. Vi dokumenterar allt i din servicebok.',
+    title: 'Vattenpump vid behov',
+    text: 'När vattenpumpen drivs av kamremmen är det vanligt att byta den samtidigt, eftersom åtkomsten är densamma.',
+  },
+  {
+    title: 'Kamrem eller kamkedja?',
+    text: 'Vissa motorer har kedja i stället för rem. Skicka registreringsnumret så kontrollerar vi vad som gäller för din bil.',
+  },
+];
+
+// Must also be visible on the page (FaqAccordion renders this same array).
+export const FAQ_ITEMS = [
+  {
+    question: 'Vilka tjänster erbjuder verkstaden i Borås?',
+    answer:
+      'Vi är en allverkstad med service, kamremsbyte och reparation av personbilar, husbilar, mopedbilar och A-traktorer.',
+  },
+  {
+    question: 'Hur bokar jag tid?',
+    answer:
+      'Skicka en bokningsförfrågan i formuläret här på sidan så återkommer vi, eller ring 033-10 30 11.',
   },
   {
     question: 'När ska kamremmen bytas?',
-    answer: 'Intervallet varierar mellan modeller, ofta mellan 90 000 och 150 000 km eller efter 5–8 år, beroende på vad som inträffar först. Kontrollera instruktionsboken eller be oss slå upp ditt exakta intervall på registreringsnumret. En kamrem som går sönder kan ge totalhaveri på motorn.',
+    answer:
+      'Intervallet varierar kraftigt mellan modeller och anges i bilens servicebok eller av tillverkaren, ofta i både mil och år. Vissa motorer har kamkedja i stället för kamrem. Hör av dig med registreringsnumret så hjälper vi dig att kontrollera.',
   },
   {
-    question: 'Reparerar ni Ligier, Aixam, Microcar och Chatenet?',
-    answer: 'Ja. Vår mopedbilsverkstad servar alla populära märken, bland annat Ligier, Microcar, Aixam, Chatenet och Casalini, med bland annat variatorrem, oljeservice, bromsar och felsökning.',
+    question: 'Servar ni husbilar?',
+    answer:
+      'Ja, vi servar och reparerar husbilar. Boka i förväg så att vi kan avsätta tid och plats för din husbil.',
   },
   {
-    question: 'Har ni plats för husbilar?',
-    answer: 'Ja. Vår husbilsverkstad har lyft och utrymme för större fordon. Boka tid i förväg så att vi avsätter rätt resurser för din husbil.',
+    question: 'Servar ni mopedbil (moppebil) och A-traktor?',
+    answer:
+      'Ja, vi servar och reparerar mopedbilar, bland annat Ligier, Aixam och Casalini, samt A-traktorer.',
   },
   {
-    question: 'Tar ni emot kunder utanför Borås?',
-    answer: 'Ja, många av våra kunder kommer från Göteborg, Alingsås, Ulricehamn, Skene, Kinna, Tranemo och Fristad.',
+    question: 'Kan jag behålla nybilsgarantin om ni servar bilen?',
+    answer:
+      'Det kan du normalt, så länge servicen följer tillverkarens program och görs med godkända delar. Fråga oss gärna om just din bil.',
   },
   {
-    question: 'Kan jag prata direkt med mekanikern?',
-    answer: 'Ja. Hos en oberoende verkstad har du personlig kontakt med den som faktiskt arbetar på din bil, utan callcenter eller mellanhänder.',
+    question: 'Var ligger verkstaden och vilka orter kommer kunderna från?',
+    answer: `Verkstaden ligger på Gånghestersvägen 129 i Trandared, Borås. Vi tar emot kunder från ${joinSv(NEARBY)}.`,
   },
 ];

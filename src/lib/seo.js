@@ -1,4 +1,7 @@
-import { siteConfig } from '@/config/site-config';
+import {siteConfig } from '@/config/site-config';
+
+export const businessGeo = { latitude: 57.7046396, longitude: 12.9716462 };
+export const defaultImage = '/images/og-image.png';
 
 
 export const siteUrl = 'https://www.ahlgrens.eu';
@@ -23,6 +26,14 @@ export function absoluteUrl(path = '/') {
 
 export const canonical = (path = '/') => ({ canonical: absoluteUrl(path) });
 
+/** "033-10 30 11" -> "+4633103011". Leaves numbers that already start with + alone. */
+export function toE164(phone = '', country = '+46') {
+  const d = String(phone).replace(/[^\d+]/g, '');
+  if (d.startsWith('+')) return d;
+  if (d.startsWith('00')) return `+${d.slice(2)}`;
+  if (d.startsWith('0')) return country + d.slice(1);
+  return d;
+}
 /* -------------------------------------------------------------------------- */
 /* Text helpers                                                               */
 /* -------------------------------------------------------------------------- */
@@ -287,16 +298,14 @@ export function autoDealerJsonLd({
     url,
     description,
     telephone: businessPhone,
-    email: businessEmail,
+    email: siteConfig.contact.workshop.map((person) => person.email),
     image: absoluteUrl(OG_IMAGE_PATH),
     address: {
       '@type': 'PostalAddress',
       ...businessAddress,
     },
     geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 57.721,
-      longitude: 12.9401,
+      '@type': 'GeoCoordinates', ...businessGeo
     },
     ...(sameAs.length > 0 && { sameAs }),
     areaServed: [
@@ -320,3 +329,81 @@ export function autoDealerJsonLd({
     ...extra,
   };
 }
+
+export function allverkstadJsonLd({
+  name,
+  path,
+  description,
+  areas,
+  services,
+  faqs,
+  telephone = businessPhone,
+  email = siteConfig.contact.workshop.map((person) => person.email),
+  openingHours = [],
+}) {
+  if (/TODO/.test(name) && process.env.NODE_ENV === 'production') {
+    throw new Error('allverkstadJsonLd: set the real business name in lib/allverkstadContent.js before building');
+  }
+ 
+  const url = absoluteUrl(path);
+  const a = businessAddress;
+ 
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AutoRepair',
+        '@id': `${url}#autorepair`,
+        name,
+        url,
+        description,
+        telephone,
+        email,
+        image: absoluteUrl(defaultImage),
+        address: { '@type': 'PostalAddress', ...a },
+        geo: { '@type': 'GeoCoordinates', ...businessGeo },
+        hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+          `${a.streetAddress}, ${a.postalCode} ${a.addressLocality}`
+        )}`,
+        areaServed: areas.map((city) => ({ '@type': 'City', name: city })),
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Verkstadstjänster',
+          itemListElement: services.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: s.name, description: s.description },
+          })),
+        },
+        ...(openingHours.length ? { openingHoursSpecification: openingHours } : {}),
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name,
+        description,
+        inLanguage: 'sv-SE',
+        about: { '@id': `${url}#autorepair` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Hem', item: absoluteUrl('/') },
+          { '@type': 'ListItem', position: 2, name: 'Allverkstad Borås', item: url },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      },
+    ],
+  };
+}
+ 

@@ -26,14 +26,14 @@ export const metadata = {
   description: 'Handplockade husbilar från Europas bästa tillverkare. 25 års erfarenhet, över 3000 nöjda kunder, fullständig service och garanti.',
   authors: [{ name: 'Ahlgrens Husbilar' }],
   openGraph: {
-    title: 'Husbilar i Borås - Nya & Begagnade | Ahlgrens Husbilar',
-    description: 'Köp nya och begagnade husbilar i Borås hos Ahlgrens Husbilar. Service, garanti och personlig rådgivning.',
+    title: 'Husbilar & husvagnar till salu i Borås',
+    description: 'KHusbil till salu i Borås? Se nya och begagnade husbilar och husvagnar hos Ahlgrens på Gånghestersvägen 129. Inbyte, finansiering och service.',
     siteName: 'Ahlgrens Husbilar',
     locale: 'sv_SE',
     type: 'website',
     images: [
       {
-        url: '/images/og-image.jpg',
+        url: '/images/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Ahlgrens Husbilar - Premium Husbilar',

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Container, Row, Col, Form } from 'react-bootstrap';
 import { siteConfig } from '@/config/site-config';
+import { WP_BASE_URL } from '@/lib/constants';
 import FaqAccordion from '@/components/Faqaccordion';
 import {
   NEARBY,
@@ -12,14 +13,16 @@ import {
   TRUST,
   KAMREM_PACKAGES,
   FAQ_ITEMS,
+  joinSv,
 } from '@/lib/allverkstadContent';
 import '@/styles/blogPost.css';
-import '@/styles/custom.scss';
 
 const CF7_FORM_ID = '172';
-const CF7_ENDPOINT = `https://www.ahlgrens.eu/web/index.php?rest_route=/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
+// Public Contact Form 7 route. It must stay allowed in the REST lock plugin
+// ($public_prefixes: '/contact-form-7/v1/contact-forms').
+const CF7_ENDPOINT = `${WP_BASE_URL}/wp-json/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
 
-const { phone, email, workshop, address } = siteConfig.contact;
+const { phone, workshop, address } = siteConfig.contact;
 const { OPENING_HOURS } = siteConfig;
 const phoneHref = `tel:${phone.replace(/\s/g, '')}`;
 const q = encodeURIComponent(address);
@@ -56,15 +59,23 @@ function CardGrid({ items, md = 6, lg = 4 }) {
   );
 }
 
-export default function AllverkstadPage() {
+export default function AllverkstadContent() {
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('loading');
-
     const form = e.target;
     const formData = new FormData(form);
+
+    // Honeypot: real visitors never see or fill this field; simple bots do.
+    if (formData.get('company-website')) {
+      setStatus('success');
+      form.reset();
+      return;
+    }
+    formData.delete('company-website');
+
+    setStatus('loading');
     formData.append('_wpcf7', CF7_FORM_ID);
     formData.append('_wpcf7_unit_tag', `wpcf7-f${CF7_FORM_ID}-p2-o1`);
     formData.append('_wpcf7_locale', 'sv_SE');
@@ -87,7 +98,7 @@ export default function AllverkstadPage() {
   };
 
   return (
-    <main className="home-page">
+    <div className="home-page">
       {/* 1. Hero */}
       <section className="page-hero">
         <Container>
@@ -97,10 +108,10 @@ export default function AllverkstadPage() {
           </h1>
           <p className="page-hero__subtitle">
             Service, kamremsbyte och reparation för personbil, mopedbil, A-traktor och husbil. Personlig
-            kontakt med mekanikern, rättvisa priser och snabb leverans, med bibehållen nybilsgaranti.
+            kontakt med mekanikern, rättvisa priser och snabb leverans.
           </p>
           <p className="page-hero__description">
-            Vi hjälper kunder från {NEARBY.join(', ')}.
+            Vi hjälper kunder från {joinSv(NEARBY)}.
           </p>
           <div className="hero-actions mt-4">
             <a className="hero-btn hero-btn--primary" href="#boka">Boka service online</a>
@@ -129,12 +140,12 @@ export default function AllverkstadPage() {
         </Container>
       </section>
 
-      {/* 3. Trust & quality banner */}
+      {/* 3. Trust */}
       <section className="boras-reasons allverkstad-rose py-5" id="garanti">
         <Container>
           <SectionHeading
             title="Trygg service hos en oberoende allverkstad"
-            sub="Nybilsgaranti, reservdelar med garanti och en mekaniker du kan prata direkt med."
+            sub="Service enligt tillverkarens program, en mekaniker du kan prata direkt med och rättvisa priser."
           />
           <Row className="g-4">
             {TRUST.map((item, i) => (
@@ -156,7 +167,7 @@ export default function AllverkstadPage() {
         <Container>
           <SectionHeading
             title="Personbilsverkstad i Borås: service för alla märken"
-            sub="Som oberoende allverkstad utför vi service enligt tillverkarens program, felsökning, bromsbyte, AC-service och inför besiktning. Du betalar för arbetet, inte för ett varumärke."
+            sub="Som oberoende allverkstad utför vi service enligt tillverkarens program, felsökning, bromsbyte, AC-service och arbete inför besiktning. Du betalar för arbetet, inte för ett varumärke."
           />
           <Row className="g-4">
             <Col md={6}>
@@ -173,7 +184,7 @@ export default function AllverkstadPage() {
               <ul>
                 <li>Personlig kontakt direkt med mekanikern</li>
                 <li>Rättvisa priser och snabb leverans</li>
-                <li>Nybilsgarantin bevaras</li>
+                <li>Service som följer tillverkarens program</li>
               </ul>
             </Col>
           </Row>
@@ -185,15 +196,18 @@ export default function AllverkstadPage() {
         <Container>
           <SectionHeading
             title="Kamrem & kamremsbyte i Borås"
-            sub="En kamrem som går sönder kan förstöra motorn. Intervallet beror på modell, ofta 90 000–150 000 km eller 5–8 år. Skicka ditt registreringsnummer så slår vi upp rätt intervall."
+            sub="Intervallet för kamremsbyte varierar kraftigt mellan modeller, och vissa motorer har kedja i stället för rem. En kamrem som går sönder kan i många motorer orsaka stora motorskador. Skicka ditt registreringsnummer så slår vi upp rätt intervall."
           />
           <CardGrid items={KAMREM_PACKAGES} md={4} lg={4} />
-          <h3 className="brand-category-card__type mt-5">Varningssignaler</h3>
+          <h3 className="brand-category-card__type mt-5">Tecken på slitage</h3>
           <ul>
             <li>Tickande eller gnisslande ljud från motorns framsida</li>
             <li>Oljeläckage vid kamremskåpan</li>
             <li>Svårstartad motor eller ojämn gång</li>
           </ul>
+          <p className="mb-0">
+            Kamremmen ger ofta inga förvarningar. Byt därför efter tillverkarens intervall, inte efter symptom.
+          </p>
         </Container>
       </section>
 
@@ -202,7 +216,7 @@ export default function AllverkstadPage() {
         <Container>
           <SectionHeading
             title="Mopedbilsverkstad & A-traktorverkstad"
-            sub="Vi reparerar och servar alla populära mopedbilar (moppebil): Ligier, Microcar, Aixam, Chatenet och Casalini. Som A-traktorverkstad hjälper vi även till med ombyggda A-traktorer."
+            sub="Vi reparerar och servar mopedbilar (moppebil), bland annat Ligier, Aixam och Casalini. Som A-traktorverkstad hjälper vi även till med ombyggda A-traktorer."
           />
           <Row className="g-4">
             <Col md={6}>
@@ -224,7 +238,7 @@ export default function AllverkstadPage() {
           </Row>
           <p className="text-center mt-4 mb-0 text-muted-sm">
             Läs mer på vår sida om{' '}
-            <Link href="/mopedbil" className="link-accent">mopedbil verkstad i Borås</Link>.
+            <Link href="/mopedbil/" className="link-accent">mopedbil verkstad i Borås</Link>.
           </p>
         </Container>
       </section>
@@ -234,7 +248,7 @@ export default function AllverkstadPage() {
         <Container>
           <SectionHeading
             title="Husbilsverkstad: service av husbilar"
-            sub="Vår husbilsverkstad har lyft och utrymme för större fordon. Boka i förväg så avsätter vi tiden för din husbil."
+            sub="Husbilar är större och tyngre än vanliga bilar. Boka i förväg så att vi kan avsätta tid och plats för din husbil."
           />
           <Row className="g-4">
             <Col md={6}>
@@ -246,10 +260,10 @@ export default function AllverkstadPage() {
               </ul>
             </Col>
             <Col md={6}>
-              <h3 className="brand-category-card__type">Plats för större fordon</h3>
+              <h3 className="brand-category-card__type">Letar du efter en husbil?</h3>
               <p>
-                Husbilar kräver rätt utrustning. Vi har lyft och utrymme, och vi planerar tiden i förväg så att
-                din husbil inte blir stående.
+                Vi finns i samma hus som Ahlgrens Husbilar. Se våra{' '}
+                <Link href="/bilar/" className="link-accent">husbilar och husvagnar till salu i Borås</Link>.
               </p>
             </Col>
           </Row>
@@ -261,7 +275,7 @@ export default function AllverkstadPage() {
         <Container>
           <SectionHeading
             title="Verkstad i Borås för hela närområdet"
-            sub="Hit kommer kunder från Borås, Göteborg, Alingsås, Ulricehamn, Skene, Kinna, Tranemo och Fristad."
+            sub={`Hit kommer kunder från ${joinSv(NEARBY)}.`}
           />
           <div className="boras-areas__grid">
             {NEARBY.map((place) => (
@@ -271,7 +285,7 @@ export default function AllverkstadPage() {
         </Container>
       </section>
 
-      {/* 5 + booking. Address, hours, map, form */}
+      {/* 5. Booking: address, hours, map, form */}
       <section className="contact-page" id="boka">
         <Container>
           <SectionHeading
@@ -309,7 +323,7 @@ export default function AllverkstadPage() {
                       className="contact-btn contact-btn--outline"
                       href={`mailto:${person.email}`}
                     >
-                      Maila {person.label}: {person.email}
+                      Maila: {person.email}
                     </a>
                   ))}
                 </div>
@@ -369,9 +383,26 @@ export default function AllverkstadPage() {
                         required
                       />
                     </Form.Group>
+
+                    {/* Honeypot, hidden from people and screen readers */}
+                    <div className="visually-hidden" aria-hidden="true">
+                      <label htmlFor="allverkstad-company-website">Lämna detta fält tomt</label>
+                      <input
+                        id="allverkstad-company-website"
+                        name="company-website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                      />
+                    </div>
+
                     <button className="contact-btn contact-btn--primary" type="submit" disabled={status === 'loading'}>
                       {status === 'loading' ? 'Skickar…' : 'Skicka förfrågan'}
                     </button>
+                    <p className="text-muted-sm mt-3 mb-0">
+                      Genom att skicka förfrågan godkänner du att vi behandlar dina uppgifter enligt vår{' '}
+                      <Link href="/integritetspolicy/" className="link-accent">integritetspolicy</Link>.
+                    </p>
                     {status === 'error' && (
                       <p className="contact-form__error" role="alert">
                         Något gick fel. Försök igen eller ring oss på {phone}.
@@ -396,7 +427,7 @@ export default function AllverkstadPage() {
         </Container>
       </section>
 
-      {/* 6. FAQ */}
+      {/* 6. FAQ: same array that feeds the FAQPage schema */}
       <section className="py-5" id="faq">
         <Container>
           <FaqAccordion items={FAQ_ITEMS} />
@@ -413,6 +444,6 @@ export default function AllverkstadPage() {
           </div>
         </Container>
       </section>
-    </main>
+    </div>
   );
 }
