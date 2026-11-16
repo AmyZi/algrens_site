@@ -25,10 +25,8 @@ export default function Page() {
     areas: NEARBY,
     services: QUICK_SERVICES.map(({ title, text }) => ({ name: title, description: text })),
     faqs: FAQ_ITEMS,
-    // same numbers/addresses the visible page shows, so they can't disagree
     telephone: toE164(phone),
-    email: workshop?.[0]?.email ?? businessEmail,
-    // openingHours: pass OpeningHoursSpecification objects once the garage's hours are confirmed
+    email: workshop?.[0]?.email
   });
 
   return (

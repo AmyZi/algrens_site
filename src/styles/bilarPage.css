@@ -127,6 +127,27 @@
   opacity: 0.3;
 }
 
+.body-icon-btn__svg svg {
+  display: block;
+  width: 60px;
+  height: 30px;
+}
+
+.body-icon-btn__svg svg path,
+.body-icon-btn__svg svg rect,
+.body-icon-btn__svg svg circle {
+  fill: none;
+  stroke: var(--charcoal);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* two classes + element, so these win over the base rule above */
+.body-icon-btn__svg svg .body-icon-btn__shape--glass { fill: var(--yellow); stroke-width: 3; }
+.body-icon-btn__svg svg .body-icon-btn__shape--wheel { fill: var(--charcoal); }
+.body-icon-btn__svg svg .body-icon-btn__shape--hub   { fill: var(--dusty-rose); stroke: none; }
+
 .body-icon-btn__svg {
   width: 60px;
   height: 30px;
@@ -564,6 +585,14 @@
   color: var(--sage);
   margin-bottom: 3px;
 }
+.vehicle-card__title span {
+  display: block;
+  font-size: 13.5px;
+  font-weight: normal;
+  line-height: 1.4;
+  color: var(--slate);
+  margin-top: 3px;
+}
 
 .vehicle-card__title {
   font-size: var(--fs-base);
@@ -588,6 +617,9 @@
   background: #f2f2f2;
   color: #333;
   display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .vehicle-card__footer {

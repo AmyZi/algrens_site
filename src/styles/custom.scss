@@ -1284,3 +1284,33 @@ a.contact-item:focus-visible,
   border-color: var(--charcoal);
 }
  
+/* links: pink */
+.breadcrumb-item a {
+  color: var(--dusty-rose);
+  text-decoration: none;
+}
+.breadcrumb-item a:hover,
+.breadcrumb-item a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* current page: neutral so the pink links stand out */
+.breadcrumb-item.active {
+  color: var(--color-cream);
+}
+
+/* divider: SVG chevron instead of "/" */
+.breadcrumb-item + .breadcrumb-item::before {
+  content: '';
+  display: inline-block;
+  float: none;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  margin-right: 0.5rem;
+  vertical-align: -1px;
+  background: var(--dusty-rose);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 6 15 12 9 18'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 6 15 12 9 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}

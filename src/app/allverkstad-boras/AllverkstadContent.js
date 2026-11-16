@@ -319,11 +319,11 @@ export default function AllverkstadContent() {
                   <a className="contact-btn contact-btn--primary" href={phoneHref}>Ring oss {phone}</a>
                   {workshop.map((person) => (
                     <a
-                      key={person.email}
+                      key={person.enc}
                       className="contact-btn contact-btn--outline"
-                      href={`mailto:${person.email}`}
+                      href={`mailto:${atob(person.enc)}`}
                     >
-                      Maila: {person.email}
+                      Maila: {person.label}
                     </a>
                   ))}
                 </div>

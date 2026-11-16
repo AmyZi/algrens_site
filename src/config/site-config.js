@@ -8,11 +8,15 @@ export const siteConfig = {
     phone: "+46 33 1030 11",
     email: "contact@ahlgrens.eu",
     address: "Gånghestersvägen 129, 507 62 Borås",
+    mainEmailEnc: "Y29udGFjdEBhaGxncmVucy5ldQ==",
     workshop: [
-    { label: "Micke", email: "micke@ahlgrens.eu" },
-    { label: "Robin", email: "robin@ahlgrens.eu" },
+      { label: "Micke", enc: "bWlja2VAYWhsZ3JlbnMuZXU=" },
+      { label: "Robin", enc: "cm9iaW5AYWhsZ3JlbnMuZXU=" }
     ],
+    
   },
+  
+  
   links: {
     blocketShop: "https://www.blocket.se/butik/ahlgrens-husbilar",
     instagram: "https://www.instagram.com/ahlgrenshusbilar/",
@@ -27,3 +31,7 @@ export const siteConfig = {
   },
   OPENING_HOURS: 'Mån – Fre: 09:00 – 17:00',
 };
+// Helper function to safely trigger email client on user click
+function handleEmailClick(encodedEmail) {
+  window.location.href = `mailto:${atob(encodedEmail)}`;
+}

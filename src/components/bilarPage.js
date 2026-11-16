@@ -1,10 +1,10 @@
 'use client';
-import { useState, useMemo } from 'react';
-import Link from 'next/link';
+import { useState, useMemo, useEffect } from 'react';
 import VehicleGrid from '@/components/VehicleGrid';
 import Hero from '@/components/PageHero';
-import { siteConfig } from '@/config/site-config';
 import Breadcrumb from '@/components/Breadcrumb';
+import { splitTitle, decodeEntities } from '@/lib/clean-title';
+import { BODY_TYPE_LABELS } from '@/lib/body-types';
 
 // ── Icons ─────────────────────────────────────────────────────
 
@@ -54,9 +54,113 @@ const SvgListView = () => (
   </svg>
 );
 
+const SvgClose = () => (
+  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+    <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+  </svg>
+);
+
+// ── Body-type silhouettes (inline so they can use theme tokens) ──
+const Silhouette = ({ children }) => (
+  <svg
+    viewBox="0 0 160 80"
+    width="60"
+    height="30"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {children}
+  </svg>
+);
+
+const Wheel = ({ cx, cy }) => (
+  <>
+    <circle className="body-icon-btn__shape--wheel" cx={cx} cy={cy} r="7.5" />
+    <circle className="body-icon-btn__shape--hub" cx={cx} cy={cy} r="2.5" />
+  </>
+);
+
+const IconSemiIntegrated = () => (
+  <Silhouette>
+    <path d="M10 60V20a6 6 0 0 1 6-6H98c9 0 13 4 17 11l4 8h9c5 0 8 2 11 7l6 11v9a2 2 0 0 1-2 2h-4a11 11 0 0 0-22 0H51a11 11 0 0 0-22 0H12a2 2 0 0 1-2-2z" />
+    <path className="body-icon-btn__shape--glass" d="M108 30h4c2 0 3 1 4 3l3 7h-11z" />
+    <rect className="body-icon-btn__shape--glass" x="24" y="26" width="20" height="13" rx="2.5" />
+    <rect x="72" y="24" width="15" height="31" rx="2.5" />
+    <Wheel cx="40" cy="64" /><Wheel cx="128" cy="64" />
+  </Silhouette>
+);
+
+const IconIntegrated = () => (
+  <Silhouette>
+    <path d="M10 60V20a6 6 0 0 1 6-6H122c9 0 14 5 17 13l7 21v12a2 2 0 0 1-2 2h-5a11 11 0 0 0-22 0H51a11 11 0 0 0-22 0H12a2 2 0 0 1-2-2z" />
+    <path className="body-icon-btn__shape--glass" d="M127 22c3 0 5.5 1.5 7 5l5 14h-18z" />
+    <rect className="body-icon-btn__shape--glass" x="24" y="26" width="20" height="13" rx="2.5" />
+    <rect x="78" y="24" width="15" height="31" rx="2.5" />
+    <Wheel cx="40" cy="64" /><Wheel cx="128" cy="64" />
+  </Silhouette>
+);
+
+// Alcove: flat roof carried forward over the cab (the overcab bump)
+const IconAlcove = () => (
+  <Silhouette>
+    <path d="M10 60V20a6 6 0 0 1 6-6H116a8 8 0 0 1 8 8v14l6 8H140a5 5 0 0 1 5 5v11a2 2 0 0 1-2 2h-4a11 11 0 0 0-22 0H51a11 11 0 0 0-22 0H12a2 2 0 0 1-2-2z" />
+    <rect className="body-icon-btn__shape--glass" x="104" y="21" width="14" height="9" rx="2" />
+    <path className="body-icon-btn__shape--glass" d="M104 38h16l4 8h-20z" />
+    <rect className="body-icon-btn__shape--glass" x="24" y="26" width="20" height="13" rx="2.5" />
+    <rect x="72" y="24" width="15" height="31" rx="2.5" />
+    <Wheel cx="40" cy="64" /><Wheel cx="128" cy="64" />
+  </Silhouette>
+);
+
+const IconCaravan = ({ axles = 1 }) => (
+  <Silhouette>
+    <path d={axles === 2
+      ? 'M20 58V22a8 8 0 0 1 8-8H110c9 0 16 6 16 15V58a2 2 0 0 1-2 2H101a11 11 0 0 0-22 0H77a11 11 0 0 0-22 0H22a2 2 0 0 1-2-2z'
+      : 'M20 58V22a8 8 0 0 1 8-8H110c9 0 16 6 16 15V58a2 2 0 0 1-2 2H89a11 11 0 0 0-22 0H22a2 2 0 0 1-2-2z'} />
+    <rect className="body-icon-btn__shape--glass" x="34" y="26" width="40" height="14" rx="3" />
+    <rect x="90" y="24" width="16" height="30" rx="2.5" />
+    {/* drawbar + jockey wheel */}
+    <path d="M126 54H152M140 54V63" />
+    <circle cx="140" cy="66" r="3" />
+    {axles === 2
+      ? <><Wheel cx="66" cy="62" /><Wheel cx="90" cy="62" /></>
+      : <Wheel cx="78" cy="62" />}
+  </Silhouette>
+);
+
+// Ready for when a car vehicle type is added (not used yet)
+// eslint-disable-next-line no-unused-vars
+const IconCar = () => (
+  <Silhouette>
+    <path d="M12 57V44a4 4 0 0 1 4-4H34L50 22a4 4 0 0 1 3-2H96a4 4 0 0 1 3 1.5L120 38H138a8 8 0 0 1 8 8V57a3 3 0 0 1-3 3H128a12 12 0 0 0-24 0H56a12 12 0 0 0-24 0H15a3 3 0 0 1-3-3z" />
+    <path className="body-icon-btn__shape--glass" d="M40 38l11-13h20v13z" />
+    <path className="body-icon-btn__shape--glass" d="M77 25h19l15 13H77z" />
+    <path d="M74 38V56M62 44h7" />
+    <Wheel cx="44" cy="60" /><Wheel cx="116" cy="60" />
+  </Silhouette>
+);
+
+// ── Helpers ───────────────────────────────────────────────────
+
+const norm = (s = '') => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+const parseNum = (v) => {
+  const n = parseInt(String(v ?? '').replace(/\D/g, ''), 10);
+  return Number.isFinite(n) ? n : 0;
+};
+
+const MILEAGE_KEY = '_car_mileage';
+
 // ── Configuration ─────────────────────────────────────────────
 
+const DEFAULT_TYPE = 'Camper';
+
 const VEHICLE_TYPES = [
+  { key: 'all',     label: 'Alla' },
   { key: 'Camper',  label: 'Husbilar' },
   { key: 'Caravan', label: 'Husvagnar' },
   { key: 'MC',      label: 'MC' },
@@ -64,45 +168,59 @@ const VEHICLE_TYPES = [
 
 const BODY_TYPE_OPTIONS = {
   Camper: [
-    { key: 'Husbil-halvintegrerad', label: 'HALVINTEGRERAD', imgUrl: 'https://res.cloudinary.com/dh1zzn3o4/image/upload/v1776255235/semi-integrated_s2haxe.svg' },
-    { key: 'Husbil-integrerad',     label: 'INTEGRERAD',     imgUrl: 'https://res.cloudinary.com/dh1zzn3o4/image/upload/v1776255252/fully-integrated_wujgh1.svg' },
-    { key: 'Husbil-alkov',          label: 'ALKOV',          imgUrl: 'https://res.cloudinary.com/dh1zzn3o4/image/upload/v1776255215/alcove_e3tv4b.svg' },
+    { key: 'Husbil-halvintegrerad', label: 'HALVINTEGRERAD', Icon: IconSemiIntegrated },
+    { key: 'Husbil-integrerad',     label: 'INTEGRERAD',     Icon: IconIntegrated },
+    { key: 'Husbil-alkov',          label: 'ALKOV',          Icon: IconAlcove },
   ],
   Caravan: [
-    { key: 'Husvagn, 1-axl',  label: 'ENKELAXLAD',  imgUrl: 'https://res.cloudinary.com/dh1zzn3o4/image/upload/v1776255304/single-shaft_iqi15v.svg' },
-    { key: 'Husvagn, 2-axl',  label: 'DUBBELAXLAD', imgUrl: 'https://res.cloudinary.com/dh1zzn3o4/image/upload/v1776255273/double-shaft_yaku1g.svg' },
-  ],
-  MC: [
-    { key: 'Touring/Landsväg', label: 'TOURING', imgUrl: 'https://res.cloudinary.com/dh1zzn3o4/image/upload/v1776364367/touring_mc_glfwy5.svg' },
-    { key: 'Sport',            label: 'SPORT',   imgUrl: 'https://res.cloudinary.com/dh1zzn3o4/image/upload/v1776364239/sport_mc_aihyft.svg' },
+    { key: 'Husvagn, 1-axl', label: 'ENKELAXLAD',  Icon: () => <IconCaravan axles={1} /> },
+    { key: 'Husvagn, 2-axl', label: 'DUBBELAXLAD', Icon: () => <IconCaravan axles={2} /> },
   ],
 };
 
-const BODY_TYPE_LABELS = {
-  'Husbil-halvintegrerad': 'Halvintegrerad',
-  'Husbil-integrerad':     'Integrerad',
-  'Husbil-alkov':          'Alkov',
-  'Husvagn, 1-axl':        'Enkelaxlad',
-  'Husvagn, 2-axl':        'Dubbelaxlad',
-  'Touring/Landsväg':      'Touring',
+// Which extended filters make sense for which vehicle type
+const FILTER_VISIBILITY = {
+  price:   ['all', 'Camper', 'Caravan', 'MC'],
+  plan:    ['Camper', 'Caravan', 'MC'],
+  make:    ['all', 'Camper', 'Caravan', 'MC'],
+  year:    ['all', 'Camper', 'Caravan', 'MC'],
+  weight:  ['Camper', 'Caravan'],
+  mileage: ['Camper', 'MC'],
 };
+const showFilter = (name, type) => FILTER_VISIBILITY[name].includes(type);
 
-const PRICE_RANGE_OPTIONS = ['Under 100 000', '100 000–300 000', '300 000–500 000', 'Över 500 000'];
+// Ranges are half-open so no price matches two buckets; p === 0 (no price) matches none
+const PRICE_RANGES = {
+  'Under 100 000':   (p) => p > 0 && p < 100000,
+  '100 000–300 000': (p) => p >= 100000 && p < 300000,
+  '300 000–500 000': (p) => p >= 300000 && p <= 500000,
+  'Över 500 000':    (p) => p > 500000,
+};
+const MILEAGE_RANGES = {
+  'Under 5 000 mil':  (m) => m > 0 && m < 5000,
+  '5 000–10 000 mil': (m) => m >= 5000 && m <= 10000,
+  'Över 10 000 mil':  (m) => m > 10000,
+};
 
 const SORT_OPTIONS = [
   { key: 'newest',     label: 'Senaste' },
   { key: 'price_asc',  label: 'Lägst pris' },
   { key: 'price_desc', label: 'Högst pris' },
+  { key: 'year',       label: 'Nyast modellår' },
+  { key: 'mileage',    label: 'Lägst mil' },
 ];
+
+const TYPE_WORDS    = { all: 'fordon', Camper: 'husbilar', Caravan: 'husvagnar', MC: 'MC' };
+const TYPE_SINGULAR = { all: 'fordon', Camper: 'husbil',   Caravan: 'husvagn',   MC: 'MC' };
 
 // ── Sub-components ────────────────────────────────────────────
 
-function FilterSelect({ label, value, onChange, options }) {
+function FilterSelect({ id, label, value, onChange, options }) {
   return (
     <div className="fs-group">
-      <label className="fs-label">{label}</label>
+      <label className="fs-label" htmlFor={id}>{label}</label>
       <div className="fs-wrap">
-        <select value={value} onChange={e => onChange(e.target.value)} className="fs-select">
+        <select id={id} value={value} onChange={e => onChange(e.target.value)} className="fs-select">
           <option value="all">Alla</option>
           {options.map(o => <option key={o} value={o}>{o}</option>)}
         </select>
@@ -115,105 +233,181 @@ function FilterSelect({ label, value, onChange, options }) {
 // ── Main ──────────────────────────────────────────────────────
 
 export default function BilarPage({ cars, initialFilter = 'all' }) {
-  const parseNum = (v) => v ? parseInt(v, 10) : 0;
-  const baseCars = useMemo(() => cars.filter(c => c.meta), [cars]);
+  // displayTitle / displayExtras are computed once; CarCard renders them
+  const baseCars = useMemo(
+    () => cars
+      .filter(c => c.meta)
+      .map(c => {
+        const { title, extras } = splitTitle(c.title?.rendered, c.slug);
+        return { ...c, displayTitle: title, displayExtras: extras };
+      }),
+    [cars]
+  );
 
-  // activeType drives which body icons show — defaults to 'Camper' for display.
-  // typeSelected tracks whether the user has deliberately clicked a type tab.
-  // Type filtering only applies when the user has explicitly chosen a type.
-  const [activeType,    setActiveType]    = useState('Camper');
-  const [typeSelected,  setTypeSelected]  = useState(false);
-  const [activeBody,   setActiveBody]   = useState(null);
-  const [condition,    setCondition]    = useState(
+  const [hydrated, setHydrated] = useState(false);
+
+  const [activeType,    setActiveType]    = useState(DEFAULT_TYPE);
+  const [activeBody,    setActiveBody]    = useState(null);
+  const [condition,     setCondition]     = useState(
     initialFilter === 'new' ? 'new' : initialFilter === 'used' ? 'used' : 'all'
   );
-  const [sort,         setSort]         = useState('newest');
-  const [viewMode,     setViewMode]     = useState('grid');
-  const [showFilters,  setShowFilters]  = useState(false);
-  const [search,       setSearch]       = useState('');
-  const [currentPage,  setCurrentPage]  = useState(1);
-  const [filterMake,   setFilterMake]   = useState('all');
-  const [filterYear,   setFilterYear]   = useState('all');
-  const [filterPrice,  setFilterPrice]  = useState('all');
-  const [filterWeight, setFilterWeight] = useState('all');
-  const [filterPlan,   setFilterPlan]   = useState('all');
+  const [sort,          setSort]          = useState('newest');
+  const [viewMode,      setViewMode]      = useState('grid');
+  const [showFilters,   setShowFilters]   = useState(false);
+  const [search,        setSearch]        = useState('');
+  const [filterMake,    setFilterMake]    = useState('all');
+  const [filterYear,    setFilterYear]    = useState('all');
+  const [filterPrice,   setFilterPrice]   = useState('all');
+  const [filterWeight,  setFilterWeight]  = useState('all');
+  const [filterPlan,    setFilterPlan]    = useState('all');
+  const [filterMileage, setFilterMileage] = useState('all');
 
-  const currentBodyIcons = useMemo(() => BODY_TYPE_OPTIONS[activeType] ?? [], [activeType]);
+  // ── URL state: read once on mount, then keep the URL in sync ──
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    if (['all', 'Camper', 'Caravan', 'MC'].includes(p.get('typ'))) setActiveType(p.get('typ'));
+    if (p.get('q'))    setSearch(p.get('q'));
+    if (SORT_OPTIONS.some(o => o.key === p.get('sort'))) setSort(p.get('sort'));
+    if (['new', 'used'].includes(p.get('skick'))) setCondition(p.get('skick'));
+    if (p.get('marke')) setFilterMake(p.get('marke'));
+    setHydrated(true);
+  }, []);
 
+  useEffect(() => {
+    if (!hydrated) return;
+    const p = new URLSearchParams();
+    if (activeType !== DEFAULT_TYPE) p.set('typ', activeType);
+    if (search)                p.set('q', search);
+    if (sort !== 'newest')     p.set('sort', sort);
+    if (condition !== 'all')   p.set('skick', condition);
+    if (filterMake !== 'all')  p.set('marke', filterMake);
+    const qs = p.toString();
+    window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
+  }, [hydrated, activeType, search, sort, condition, filterMake]);
+
+  // ── Search: overrides the type tab ──
+  const q = norm(search);
+  const qTight = q.replace(/ /g, '');
+  const effectiveType = q ? 'all' : activeType;
+
+  // Precompute haystack once. Includes the raw title, so "GQSC" / "690 GQSC" still match.
+  const indexed = useMemo(() => baseCars.map(car => {
+    const m = car.meta;
+    const hay = norm([
+      decodeEntities(car.title?.rendered), car.displayTitle,
+      m._car_make, m._car_model, m._car_year, BODY_TYPE_LABELS[m._car_body_type],
+    ].filter(Boolean).join(' '));
+    return { car, hay, hayTight: hay.replace(/ /g, '') };
+  }), [baseCars]);
+
+  // ── Option lists ──
   const makeOptions   = useMemo(() => [...new Set(baseCars.map(c => c.meta?._car_make).filter(Boolean))].sort(), [baseCars]);
   const yearOptions   = useMemo(() => [...new Set(baseCars.map(c => c.meta?._car_year).filter(Boolean))].sort((a, b) => b - a), [baseCars]);
-  const weightOptions = useMemo(() => [...new Set(baseCars.map(c => c.meta?._car_total_weight).filter(Boolean))].sort(), [baseCars]);
-  const planOptions   = useMemo(() => [...new Set(baseCars.map(c => BODY_TYPE_LABELS[c.meta?._car_body_type]).filter(Boolean))].sort(), [baseCars]);
+  const weightOptions = useMemo(
+    () => [...new Set(baseCars.map(c => parseNum(c.meta?._car_total_weight)).filter(Boolean))]
+      .sort((a, b) => a - b)
+      .map(String),
+    [baseCars]
+  );
+  const planOptions   = useMemo(() => {
+    const pool = effectiveType === 'all' ? baseCars : baseCars.filter(c => c.meta._car_vehicle_type === effectiveType);
+    return [...new Set(pool.map(c => BODY_TYPE_LABELS[c.meta?._car_body_type]).filter(Boolean))].sort();
+  }, [baseCars, effectiveType]);
+  const hasMileage = useMemo(() => baseCars.some(c => parseNum(c.meta?.[MILEAGE_KEY]) > 0), [baseCars]);
 
-  // Nollställ is active if anything beyond the default state is set
-  const hasActiveFilters = activeBody || condition !== 'all' ||
-    search !== '' || filterMake !== 'all' || filterYear !== 'all' ||
-    filterPrice !== 'all' || filterWeight !== 'all' || filterPlan !== 'all';
+  const typeCounts = useMemo(() => {
+    const c = { all: baseCars.length };
+    baseCars.forEach(({ meta }) => {
+      const t = meta._car_vehicle_type;
+      if (t) c[t] = (c[t] || 0) + 1;
+    });
+    return c;
+  }, [baseCars]);
 
-  function resetAll() {
-    setTypeSelected(false); setActiveBody(null); setCondition('all'); setSearch('');
-    setFilterMake('all'); setFilterYear('all');
-    setFilterPrice('all'); setFilterWeight('all'); setFilterPlan('all');
-    setCurrentPage(1);
-  }
+  const currentBodyIcons = BODY_TYPE_OPTIONS[activeType] ?? [];
 
+  // ── Filtering + sorting ──
   const filteredCars = useMemo(() => {
-    const q = search.toLowerCase().trim();
-
-    // Only filter by vehicle type if the user explicitly clicked a type tab
-    const result = baseCars.filter(car => {
+    const out = indexed.filter(({ car, hay, hayTight }) => {
       const m = car.meta;
-      if (typeSelected && activeType && m._car_vehicle_type && m._car_vehicle_type !== activeType) return false;
+      if (effectiveType !== 'all' && m._car_vehicle_type !== effectiveType) return false;
       if (activeBody && m._car_body_type !== activeBody) return false;
       if (condition === 'new'  && m._car_is_new !== 'yes') return false;
       if (condition === 'used' && m._car_is_new === 'yes') return false;
-      if (filterMake   !== 'all' && m._car_make         !== filterMake)   return false;
-      if (filterYear   !== 'all' && m._car_year         !== filterYear)   return false;
-      if (filterWeight !== 'all' && m._car_total_weight !== filterWeight) return false;
+      if (filterMake   !== 'all' && m._car_make !== filterMake) return false;
+      if (filterYear   !== 'all' && String(m._car_year) !== String(filterYear)) return false;
+      if (filterWeight !== 'all' && parseNum(m._car_total_weight) !== Number(filterWeight)) return false;
       if (filterPlan   !== 'all' && BODY_TYPE_LABELS[m._car_body_type] !== filterPlan) return false;
-      if (filterPrice  !== 'all') {
-        const p = parseNum(m._car_price);
-        if (filterPrice === 'Under 100 000'      && p >= 100000)               return false;
-        if (filterPrice === '100 000–300 000'    && (p < 100000 || p > 300000)) return false;
-        if (filterPrice === '300 000–500 000'    && (p < 300000 || p > 500000)) return false;
-        if (filterPrice === 'Över 500 000'       && p <= 500000)               return false;
-      }
-      if (q && !car.title?.rendered?.toLowerCase().includes(q) &&
-               !(m._car_make  ?? '').toLowerCase().includes(q) &&
-               !(m._car_model ?? '').toLowerCase().includes(q)) return false;
+      if (filterPrice  !== 'all' && !PRICE_RANGES[filterPrice](parseNum(m._car_price))) return false;
+      if (filterMileage !== 'all' && !MILEAGE_RANGES[filterMileage](parseNum(m[MILEAGE_KEY]))) return false;
+      if (q && !hay.includes(q) && !hayTight.includes(qTight)) return false;
       return true;
-    });
+    }).map(x => x.car);
 
-    return result.sort((a, b) => {
-      if (sort === 'price_asc')  return parseNum(a.meta._car_price) - parseNum(b.meta._car_price);
-      if (sort === 'price_desc') return parseNum(b.meta._car_price) - parseNum(a.meta._car_price);
+    // Missing values sort last instead of being treated as 0
+    const price   = (c) => parseNum(c.meta._car_price)  || 9e9;
+    const mileage = (c) => parseNum(c.meta[MILEAGE_KEY]) || 9e9;
+
+    return out.sort((a, b) => {
+      if (sort === 'price_asc')  return price(a) - price(b);
+      if (sort === 'price_desc') return (parseNum(b.meta._car_price) || 0) - (parseNum(a.meta._car_price) || 0);
+      if (sort === 'year')       return parseNum(b.meta._car_year) - parseNum(a.meta._car_year);
+      if (sort === 'mileage')    return mileage(a) - mileage(b);
       return new Date(b.date) - new Date(a.date);
     });
-  }, [baseCars, activeType, typeSelected, activeBody, condition, search, filterMake, filterYear, filterPrice, filterWeight, filterPlan, sort, initialFilter]);
+  }, [indexed, q, qTight, effectiveType, activeBody, condition, filterMake, filterYear,
+      filterPrice, filterWeight, filterPlan, filterMileage, sort]);
 
-  const totalPages      = Math.ceil(filteredCars.length / 12);
-  const currentVehicles = filteredCars.slice((currentPage - 1) * 12, currentPage * 12);
+  // ── Active filter chips (the selected tab is not a chip) ──
+  const chips = [
+    activeBody && { id: 'body', label: BODY_TYPE_LABELS[activeBody], clear: () => setActiveBody(null) },
+    condition !== 'all' && { id: 'cond', label: condition === 'new' ? 'Nya' : 'Begagnade', clear: () => setCondition('all') },
+    filterPrice  !== 'all' && { id: 'price',  label: filterPrice,  clear: () => setFilterPrice('all') },
+    filterPlan   !== 'all' && { id: 'plan',   label: filterPlan,   clear: () => setFilterPlan('all') },
+    filterMake   !== 'all' && { id: 'make',   label: filterMake,   clear: () => setFilterMake('all') },
+    filterYear   !== 'all' && { id: 'year',   label: `Årsmodell ${filterYear}`, clear: () => setFilterYear('all') },
+    filterWeight !== 'all' && { id: 'weight', label: `${Number(filterWeight).toLocaleString('sv-SE')} kg`, clear: () => setFilterWeight('all') },
+    filterMileage !== 'all' && { id: 'mil',   label: filterMileage, clear: () => setFilterMileage('all') },
+    search && { id: 'q', label: `"${search}"`, clear: () => setSearch('') },
+  ].filter(Boolean);
 
-  const goTo = (page) => { setCurrentPage(page); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const isFiltered = chips.length > 0;
+
+  // Clears filters but stays on the chosen vehicle tab
+  function resetAll() {
+    setActiveBody(null); setCondition('all'); setSearch('');
+    setFilterMake('all'); setFilterYear('all'); setFilterPrice('all');
+    setFilterWeight('all'); setFilterPlan('all'); setFilterMileage('all');
+  }
+
+  function selectType(key) {
+    setActiveType(key);
+    setActiveBody(null);
+    // drop filters that don't apply to the new type
+    setFilterPlan('all'); setFilterWeight('all'); setFilterMileage('all');
+  }
+
+  const countWord = (filteredCars.length === 1 ? TYPE_SINGULAR : TYPE_WORDS)[effectiveType];
+  const showBodyIcons = (activeType === 'Camper' || activeType === 'Caravan') && !q;
 
   return (
     <>
       <Hero
-          breadcrumb={
-            <Breadcrumb items={[
-              { label: 'Hem', href: '/' },
-              { label: 'Lager' },
-            ]} />
-          }
-          title="Husbilar och husvagnar till salu"
-          titleAccent="i Borås"
-          description="Letar du efter en husbil i Borås? Hos Ahlgrens Husbilar hittar du ett handplockat urval av nya och begagnade husbilar och husvagnar på Gånghestersvägen 129. Vi har över 25 års erfarenhet och hjälper dig med inbyte, finansiering och service efter köpet. Alltid noggrant kontrollerade före leverans och säljs med trygga garantier."
-          primaryCta={{ label: 'Se alla fordon', href: '#fordon' }}
-          secondaryCta={{ label: 'Ring 033-10 30 11', href: 'tel:+4633103011' }}
-          badges={['25+ års erfarenhet', 'Handplockade fordon', 'Inbyte & finansiering']}
-        />
+        breadcrumb={
+          <Breadcrumb items={[
+            { label: 'Hem', href: '/' },
+            { label: 'Lager' },
+          ]} />
+        }
+        title="Husbilar och husvagnar till salu"
+        titleAccent="i Borås"
+        description="Letar du efter en husbil i Borås? Hos Ahlgrens Husbilar hittar du ett handplockat urval av nya och begagnade husbilar och husvagnar på Gånghestersvägen 129. Vi har över 25 års erfarenhet och hjälper dig med inbyte, finansiering och service efter köpet. Alltid noggrant kontrollerade före leverans och säljs med trygga garantier."
+        primaryCta={{ label: 'Se alla fordon', href: '#fordon' }}
+        secondaryCta={{ label: 'Ring 033-10 30 11', href: 'tel:+4633103011' }}
+        badges={['25+ års erfarenhet', 'Handplockade fordon', 'Inbyte & finansiering']}
+      />
 
-      <div className="container py-5 mt-5 listings-page">
+      <div className="container py-5 mt-5 listings-page" id="fordon">
         {/* ── ROW 1: Vehicle type tabs + body type icon cards ── */}
         <div className="lp-type-row">
           <div className="lp-type-left">
@@ -222,37 +416,46 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
               {VEHICLE_TYPES.map(({ key, label }) => (
                 <button
                   key={key}
-                  onClick={() => { setActiveType(key); setTypeSelected(true); setActiveBody(null); setCurrentPage(1); }}
-                  className={`status-btn${activeType === key ? ' status-btn--active' : ''}`}
-                >{label}</button>
+                  type="button"
+                  onClick={() => selectType(key)}
+                  aria-pressed={!q && activeType === key}
+                  className={`status-btn${!q && activeType === key ? ' status-btn--active' : ''}`}
+                >
+                  {label} <span className="status-btn__count">{typeCounts[key] ?? 0}</span>
+                </button>
               ))}
             </div>
           </div>
 
-          <div className="lp-body-icons">
-            {currentBodyIcons.map(({ key, label, imgUrl }) => (
-              <button
-                key={key}
-                onClick={() => { setActiveBody(prev => prev === key ? null : key); setCurrentPage(1); }}
-                className={`body-icon-btn${activeBody === key ? ' body-icon-btn--active' : ''}${activeBody && activeBody !== key ? ' body-icon-btn--dim' : ''}`}
-                aria-pressed={activeBody === key}
-              >
-                <div className="body-icon-btn__svg">
-                  <img src={imgUrl} alt="" width="60" height="30" loading="lazy" role="presentation" />
-                </div>
-                <span className="body-icon-btn__label">{label}</span>
-              </button>
-            ))}
-          </div>
+          {showBodyIcons && (
+            <div className="lp-body-icons">
+              {currentBodyIcons.map(({ key, label, imgUrl, Icon }) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setActiveBody(prev => prev === key ? null : key)}
+                  className={`body-icon-btn${activeBody === key ? ' body-icon-btn--active' : ''}${activeBody && activeBody !== key ? ' body-icon-btn--dim' : ''}`}
+                  aria-pressed={activeBody === key}
+                >
+                  <div className="body-icon-btn__svg">
+                    {Icon ? <Icon /> : <img src={imgUrl} alt="" width="60" height="30" loading="lazy" role="presentation" />}
+                  </div>
+                  <span className="body-icon-btn__label">{label}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* ── ROW 2: Condition + Search ── */}
         <div className="lp-filter-row">
           <div className="status-seg" role="group" aria-label="Status">
-            {[['all','Alla'],['new','Nya'],['used','Begagnade']].map(([key, label]) => (
+            {[['all', 'Alla'], ['new', 'Nya'], ['used', 'Begagnade']].map(([key, label]) => (
               <button
                 key={key}
-                onClick={() => { setCondition(key); setCurrentPage(1); }}
+                type="button"
+                onClick={() => setCondition(key)}
+                aria-pressed={condition === key}
                 className={`status-btn${condition === key ? ' status-btn--active' : ''}`}
               >{label}</button>
             ))}
@@ -261,38 +464,46 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
           <div className="lp-search">
             <span className="lp-search__icon"><SvgSearch /></span>
             <input
-              type="text"
+              type="search"
               className="lp-search__input"
-              placeholder="Sök märke eller modell..."
+              placeholder="Sök märke, modell eller årsmodell..."
               value={search}
-              onChange={e => { setSearch(e.target.value); setCurrentPage(1); }}
+              onChange={e => setSearch(e.target.value)}
               aria-label="Sök fordon"
             />
           </div>
         </div>
 
-        {/* ── ROW 3: Extended filter grid (toggleable) ── */}
+        {/* ── ROW 3: Extended filter grid (toggleable, type-aware) ── */}
         {showFilters && (
           <div className="filter-grid-primary">
-            <FilterSelect label="PRIS"        value={filterPrice}  onChange={v => { setFilterPrice(v);  setCurrentPage(1); }} options={PRICE_RANGE_OPTIONS} />
-            <FilterSelect label="PLANLÖSNING" value={filterPlan}   onChange={v => { setFilterPlan(v);   setCurrentPage(1); }} options={planOptions} />
-            <FilterSelect label="MÄRKE"       value={filterMake}   onChange={v => { setFilterMake(v);   setCurrentPage(1); }} options={makeOptions} />
-            <FilterSelect label="MODELLÅR"    value={filterYear}   onChange={v => { setFilterYear(v);   setCurrentPage(1); }} options={yearOptions} />
-            <FilterSelect label="TOTALVIKT"   value={filterWeight} onChange={v => { setFilterWeight(v); setCurrentPage(1); }} options={weightOptions} />
+            {showFilter('price', effectiveType) &&
+              <FilterSelect id="f-price" label="PRIS" value={filterPrice} onChange={setFilterPrice} options={Object.keys(PRICE_RANGES)} />}
+            {showFilter('plan', effectiveType) && planOptions.length > 0 &&
+              <FilterSelect id="f-plan" label="PLANLÖSNING" value={filterPlan} onChange={setFilterPlan} options={planOptions} />}
+            {showFilter('make', effectiveType) &&
+              <FilterSelect id="f-make" label="MÄRKE" value={filterMake} onChange={setFilterMake} options={makeOptions} />}
+            {showFilter('year', effectiveType) &&
+              <FilterSelect id="f-year" label="MODELLÅR" value={filterYear} onChange={setFilterYear} options={yearOptions} />}
+            {showFilter('weight', effectiveType) &&
+              <FilterSelect id="f-weight" label="TOTALVIKT" value={filterWeight} onChange={setFilterWeight} options={weightOptions} />}
+            {showFilter('mileage', effectiveType) && hasMileage &&
+              <FilterSelect id="f-mil" label="MIL" value={filterMileage} onChange={setFilterMileage} options={Object.keys(MILEAGE_RANGES)} />}
           </div>
         )}
 
         {/* ── ROW 4: Filter actions ── */}
         <div className="filter-actions">
           <div className="filter-actions__left">
-            <button className="faction-btn" onClick={() => setShowFilters(v => !v)} aria-expanded={showFilters}>
+            <button type="button" className="faction-btn" onClick={() => setShowFilters(v => !v)} aria-expanded={showFilters}>
               {showFilters ? <SvgEyeSlash /> : <SvgSliders />}
               <span>{showFilters ? 'Dölj filter' : 'Visa fler filter'}</span>
             </button>
             <button
-              className={`faction-btn faction-btn--reset${!hasActiveFilters ? ' faction-btn--disabled' : ''}`}
+              type="button"
+              className={`faction-btn faction-btn--reset${!isFiltered ? ' faction-btn--disabled' : ''}`}
               onClick={resetAll}
-              disabled={!hasActiveFilters}
+              disabled={!isFiltered}
             >
               <SvgTrash />
               <span>Nollställ filter</span>
@@ -300,41 +511,45 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
           </div>
         </div>
 
+        {/* ── Active filter chips ── */}
+        {chips.length > 0 && (
+          <div className="filter-chips" aria-label="Aktiva filter">
+            {chips.map(c => (
+              <button key={c.id} type="button" className="filter-chip" onClick={c.clear} aria-label={`Ta bort filter ${c.label}`}>
+                <span>{c.label}</span><SvgClose />
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* ── ROW 5: Sort + results count + view toggle ── */}
         <div className="results-toolbar">
           <div className="sort-pills">
             <span className="sort-pills__label">Sortera:</span>
-            {SORT_OPTIONS.map(o => (
+            {SORT_OPTIONS.filter(o => o.key !== 'mileage' || hasMileage).map(o => (
               <button
                 key={o.key}
-                onClick={() => { setSort(o.key); setCurrentPage(1); }}
+                type="button"
+                onClick={() => setSort(o.key)}
+                aria-pressed={sort === o.key}
                 className={`sort-pill${sort === o.key ? ' sort-pill--active' : ''}`}
               >{o.label}</button>
             ))}
           </div>
           <div className="results-right">
-            <span className="results-count">{filteredCars.length} fordon</span>
+            <span className="results-count" aria-live="polite">
+              <b>{filteredCars.length} {countWord}</b>{' '}
+              {isFiltered ? 'matchar' : 'till salu'}
+            </span>
             <div className="view-toggle">
-              <button onClick={() => setViewMode('list')} className={`view-btn${viewMode === 'list' ? ' view-btn--active' : ''}`} aria-label="Listvy"><SvgListView /></button>
-              <button onClick={() => setViewMode('grid')} className={`view-btn${viewMode === 'grid' ? ' view-btn--active' : ''}`} aria-label="Rutnätsvy"><SvgGridView /></button>
+              <button type="button" onClick={() => setViewMode('list')} className={`view-btn${viewMode === 'list' ? ' view-btn--active' : ''}`} aria-label="Listvy" aria-pressed={viewMode === 'list'}><SvgListView /></button>
+              <button type="button" onClick={() => setViewMode('grid')} className={`view-btn${viewMode === 'grid' ? ' view-btn--active' : ''}`} aria-label="Rutnätsvy" aria-pressed={viewMode === 'grid'}><SvgGridView /></button>
             </div>
           </div>
         </div>
 
-        {/* ── VEHICLE GRID ── */}
-        <VehicleGrid vehicles={currentVehicles} viewMode={viewMode} onClearFilters={resetAll} />
-
-        {/* ── PAGINATION ── */}
-        {totalPages > 1 && (
-          <div className="pagination">
-            <button onClick={() => goTo(currentPage - 1)} disabled={currentPage === 1} className="pagination-btn" aria-label="Föregående">←</button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-              <button key={page} onClick={() => goTo(page)} className={`pagination-btn${currentPage === page ? ' pagination-btn--active' : ''}`}>{page}</button>
-            ))}
-            <button onClick={() => goTo(currentPage + 1)} disabled={currentPage === totalPages} className="pagination-btn" aria-label="Nästa">→</button>
-          </div>
-        )}
-
+        {/* ── VEHICLE GRID (handles its own "Visa fler") ── */}
+        <VehicleGrid vehicles={filteredCars} viewMode={viewMode} onClearFilters={resetAll} />
       </div>
     </>
   );
