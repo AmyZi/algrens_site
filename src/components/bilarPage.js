@@ -158,6 +158,7 @@ const MILEAGE_KEY = '_car_mileage';
 // ── Configuration ─────────────────────────────────────────────
 
 const DEFAULT_TYPE = 'Camper';
+const PAGE_SIZE    = 12;
 
 const VEHICLE_TYPES = [
   { key: 'all',     label: 'Alla' },
@@ -255,6 +256,7 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
   const [viewMode,      setViewMode]      = useState('grid');
   const [showFilters,   setShowFilters]   = useState(false);
   const [search,        setSearch]        = useState('');
+  const [currentPage,   setCurrentPage]   = useState(1);
   const [filterMake,    setFilterMake]    = useState('all');
   const [filterYear,    setFilterYear]    = useState('all');
   const [filterPrice,   setFilterPrice]   = useState('all');
@@ -263,9 +265,10 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
   const [filterMileage, setFilterMileage] = useState('all');
 
   // ── URL state: read once on mount, then keep the URL in sync ──
+  // "Alla" is never stored in the URL, so a reload always lands on the default tab.
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
-    if (['all', 'Camper', 'Caravan', 'MC'].includes(p.get('typ'))) setActiveType(p.get('typ'));
+    if (['Camper', 'Caravan', 'MC'].includes(p.get('typ'))) setActiveType(p.get('typ'));
     if (p.get('q'))    setSearch(p.get('q'));
     if (SORT_OPTIONS.some(o => o.key === p.get('sort'))) setSort(p.get('sort'));
     if (['new', 'used'].includes(p.get('skick'))) setCondition(p.get('skick'));
@@ -276,7 +279,7 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
   useEffect(() => {
     if (!hydrated) return;
     const p = new URLSearchParams();
-    if (activeType !== DEFAULT_TYPE) p.set('typ', activeType);
+    if (activeType !== DEFAULT_TYPE && activeType !== 'all') p.set('typ', activeType);
     if (search)                p.set('q', search);
     if (sort !== 'newest')     p.set('sort', sort);
     if (condition !== 'all')   p.set('skick', condition);
@@ -326,7 +329,7 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
 
   const currentBodyIcons = BODY_TYPE_OPTIONS[activeType] ?? [];
 
-  // ── Filtering + sorting ──
+  // ── Filtering + sorting (sold vehicles always last) ──
   const filteredCars = useMemo(() => {
     const out = indexed.filter(({ car, hay, hayTight }) => {
       const m = car.meta;
@@ -348,15 +351,32 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
     const price   = (c) => parseNum(c.meta._car_price)  || 9e9;
     const mileage = (c) => parseNum(c.meta[MILEAGE_KEY]) || 9e9;
 
-    return out.sort((a, b) => {
+    const sorted = out.sort((a, b) => {
       if (sort === 'price_asc')  return price(a) - price(b);
       if (sort === 'price_desc') return (parseNum(b.meta._car_price) || 0) - (parseNum(a.meta._car_price) || 0);
       if (sort === 'year')       return parseNum(b.meta._car_year) - parseNum(a.meta._car_year);
       if (sort === 'mileage')    return mileage(a) - mileage(b);
       return new Date(b.date) - new Date(a.date);
     });
+
+    return [
+      ...sorted.filter(c => c.meta?._car_is_sold !== 'yes'),
+      ...sorted.filter(c => c.meta?._car_is_sold === 'yes'),
+    ];
   }, [indexed, q, qTight, effectiveType, activeBody, condition, filterMake, filterYear,
       filterPrice, filterWeight, filterPlan, filterMileage, sort]);
+
+  // ── Pagination ──
+  // Back to page 1 whenever the result set changes (filter, search, sort, tab)
+  useEffect(() => { setCurrentPage(1); }, [filteredCars]);
+
+  const totalPages      = Math.ceil(filteredCars.length / PAGE_SIZE);
+  const currentVehicles = filteredCars.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+  const goTo = (page) => {
+    setCurrentPage(page);
+    document.getElementById('fordon')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   // ── Active filter chips (the selected tab is not a chip) ──
   const chips = [
@@ -548,8 +568,24 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
           </div>
         </div>
 
-        {/* ── VEHICLE GRID (handles its own "Visa fler") ── */}
-        <VehicleGrid vehicles={filteredCars} viewMode={viewMode} onClearFilters={resetAll} />
+        {/* ── VEHICLE GRID ── */}
+        <VehicleGrid vehicles={currentVehicles} viewMode={viewMode} onClearFilters={resetAll} />
+
+        {/* ── PAGINATION ── */}
+        {totalPages > 1 && (
+          <div className="pagination">
+            <button onClick={() => goTo(currentPage - 1)} disabled={currentPage === 1} className="pagination-btn" aria-label="Föregående">←</button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+              <button
+                key={page}
+                onClick={() => goTo(page)}
+                className={`pagination-btn${currentPage === page ? ' pagination-btn--active' : ''}`}
+                aria-current={currentPage === page ? 'page' : undefined}
+              >{page}</button>
+            ))}
+            <button onClick={() => goTo(currentPage + 1)} disabled={currentPage === totalPages} className="pagination-btn" aria-label="Nästa">→</button>
+          </div>
+        )}
       </div>
     </>
   );

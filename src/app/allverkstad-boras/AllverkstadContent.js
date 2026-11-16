@@ -322,6 +322,11 @@ export default function AllverkstadContent() {
                       key={person.enc}
                       className="contact-btn contact-btn--outline"
                       href={`mailto:${atob(person.enc)}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        // Decodes only at the exact millisecond of the user click
+                        window.location.href = `mailto:${atob(person.enc)}`;
+                      }}
                     >
                       Maila: {person.label}
                     </a>

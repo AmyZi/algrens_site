@@ -5,8 +5,6 @@ import '@/styles/bilarPage.css';
 import { splitTitle, decodeEntities } from '@/lib/clean-title';
 import { BODY_TYPE_LABELS } from '@/lib/body-types';
 
-
-
 const CONDITION_LABEL = { sold: 'SÅLD', new: 'NYHET', used: 'BEGAGNAD' };
 
 const parseNum = (v) => {
@@ -35,11 +33,9 @@ const IconLength = () => (
 const IconBed = () => (
   <svg {...iconProps}><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5" /><circle cx="7" cy="11" r="2" /></svg>
 );
-// Fuel pump
 const IconFuel = () => (
   <svg {...iconProps}><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3" /></svg>
 );
-// Gear shifter (H pattern)
 const IconGearbox = () => (
   <svg {...iconProps}><path d="M6 4v16M18 4v16M12 4v8M6 12h12" /></svg>
 );
@@ -87,10 +83,10 @@ export default function CarCard({ car, viewMode = 'grid', priority = false }) {
   const folder    = isNew ? 'nytt' : 'begagnat';
   const href      = `/bilar/${folder}/${car.slug}/`;
   const images    = getImages(meta);
-  const fullTitle = decodeEntities(car.title?.rendered) || 'Fordon';
-  const shown = car.displayTitle != null
+  const fullTitle = decodeEntities(car.title?.rendered) || 'Fordon'; // full title: tooltip + alt
+  const shown     = car.displayTitle != null
     ? { title: car.displayTitle, extras: car.displayExtras }
-    : splitTitle(car.title?.rendered, car.slug);  const title     = car.displayTitle ?? fullTitle;
+    : splitTitle(car.title?.rendered, car.slug);
   const bodyLabel = BODY_TYPE_LABELS[meta._car_body_type] ?? null;
   const condition = isSold ? 'sold' : isNew ? 'new' : 'used';
   const priceNum  = parseNum(meta._car_price);
@@ -104,6 +100,7 @@ export default function CarCard({ car, viewMode = 'grid', priority = false }) {
     <div className={`vehicle-card${isSold ? ' vehicle-card--sold' : ''}${viewMode === 'list' ? ' vehicle-card--list' : ''}`}>
 
       <div className="vehicle-card__image-wrap">
+        {/* Duplicate of the body link, so hidden from keyboard and screen readers */}
         <Link href={href} tabIndex={-1} aria-hidden="true" className="vehicle-card__image-link">
           <CardImages images={images} alt={fullTitle} priority={priority} />
         </Link>
@@ -115,6 +112,10 @@ export default function CarCard({ car, viewMode = 'grid', priority = false }) {
 
       <Link href={href} className="vehicle-card__link vehicle-card__link--body">
         <div className="vehicle-card__body">
+          <p className="vehicle-card__meta">
+            {[meta._car_make, bodyLabel].filter(Boolean).join(' · ')}
+          </p>
+
           <h3 className="vehicle-card__title" title={fullTitle}>
             {shown.title}
             {shown.extras && <span>{shown.extras}</span>}
@@ -124,8 +125,7 @@ export default function CarCard({ car, viewMode = 'grid', priority = false }) {
             <div className="vehicle-card__specs">
               {items.map(({ id, Icon, value }) => (
                 <span key={id} className="spec-pill spec-pill--icon">
-                  <Icon />
-                  <span className="vehicle-card__fact-value">{value}</span>
+                  <Icon />{value}
                 </span>
               ))}
             </div>
