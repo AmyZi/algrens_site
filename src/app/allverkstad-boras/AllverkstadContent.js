@@ -104,11 +104,11 @@ export default function AllverkstadContent() {
         <Container>
           <p className="page-hero__eyebrow">Verkstad i Borås</p>
           <h1 className="page-hero__title">
-            Din lokala Allverkstad &amp; Personbilsverkstad i Borås
+            Allverkstad i Borås: service av husbil, husvagn &amp; personbil
           </h1>
           <p className="page-hero__subtitle">
-            Service, kamremsbyte och reparation för personbil, mopedbil, A-traktor och husbil. Personlig
-            kontakt med mekanikern, rättvisa priser och snabb leverans.
+            Service, kamremsbyte och reparation för husbil, husvagn, personbil, mopedbil och A-traktor.
+            Personlig kontakt med mekanikern, rättvisa priser och snabb leverans.
           </p>
           <p className="page-hero__description">
             Vi hjälper kunder från {joinSv(NEARBY)}.
@@ -140,8 +140,67 @@ export default function AllverkstadContent() {
         </Container>
       </section>
 
+      {/* Husbil & husvagn */}
+      <section className="boras-reasons allverkstad-blush py-5" id="husbil">
+        <Container>
+          <SectionHeading
+            title="Service husbil & husvagn i Borås och Ulricehamn"
+            sub="Husbilar och husvagnar är större och tyngre än vanliga fordon. Boka i förväg så avsätter vi tid och plats."
+          />
+          <Row className="g-4">
+            <Col md={6}>
+              <h3 className="brand-category-card__type">Service husbil</h3>
+              <ul>
+                <li>Chassiservice och bromsar</li>
+                <li>Kamremsbyte på husbil</li>
+                <li>Inför- och eftersäsongskontroll</li>
+              </ul>
+            </Col>
+            <Col md={6}>
+              <h3 className="brand-category-card__type">Service husvagn</h3>
+              <ul>
+                <li>Chassi, bromsar och axlar</li>
+                <li>Inför- och eftersäsongskontroll</li>
+                <li>Felsökning och slitdelar</li>
+              </ul>
+            </Col>
+          </Row>
+          <p className="text-center mt-4 mb-0 text-muted-sm">
+            Letar du efter fordon? Se våra{' '}
+            <Link href="/bilar/" className="link-accent">husbilar och husvagnar till salu i Borås</Link>.
+          </p>
+        </Container>
+      </section>
+
+      {/* 4d. Husbil */}
+      <section className="boras-reasons allverkstad-rose py-5" id="husbil">
+        <Container>
+          <SectionHeading
+            title="Husbilsverkstad: service av husbilar"
+            sub="Husbilar är större och tyngre än vanliga bilar. Boka i förväg så att vi kan avsätta tid och plats för din husbil."
+          />
+          <Row className="g-4">
+            <Col md={6}>
+              <h3 className="brand-category-card__type">Vanliga husbilsärenden</h3>
+              <ul>
+                <li>Chassiservice och bromsar</li>
+                <li>Kamremsbyte på husbil</li>
+                <li>Inför- och eftersäsongskontroll</li>
+              </ul>
+            </Col>
+            <Col md={6}>
+              <h3 className="brand-category-card__type">Letar du efter en husbil?</h3>
+              <p>
+                Vi finns i samma hus som Ahlgrens Husbilar. Se våra{' '}
+                <Link href="/bilar/" className="link-accent">husbilar och husvagnar till salu i Borås</Link>.
+              </p>
+            </Col>
+          </Row>
+        </Container>
+      </section>
+
       {/* 3. Trust */}
-      <section className="boras-reasons allverkstad-rose py-5" id="garanti">
+      <section className="boras-reasons allverkstad-blush py-5" id="garanti">
         <Container>
           <SectionHeading
             title="Trygg service hos en oberoende allverkstad"
@@ -215,7 +274,7 @@ export default function AllverkstadContent() {
       <section className="py-5" id="mopedbil">
         <Container>
           <SectionHeading
-            title="Mopedbilsverkstad & A-traktorverkstad"
+            title="Mopedbilsverkstad & traktorverkstad (A-traktor)"
             sub="Vi reparerar och servar mopedbilar (moppebil), bland annat Ligier, Aixam och Casalini. Som A-traktorverkstad hjälper vi även till med ombyggda A-traktorer."
           />
           <Row className="g-4">
@@ -240,33 +299,6 @@ export default function AllverkstadContent() {
             Läs mer på vår sida om{' '}
             <Link href="/mopedbil/" className="link-accent">mopedbil verkstad i Borås</Link>.
           </p>
-        </Container>
-      </section>
-
-      {/* 4d. Husbil */}
-      <section className="boras-reasons allverkstad-blush py-5" id="husbil">
-        <Container>
-          <SectionHeading
-            title="Husbilsverkstad: service av husbilar"
-            sub="Husbilar är större och tyngre än vanliga bilar. Boka i förväg så att vi kan avsätta tid och plats för din husbil."
-          />
-          <Row className="g-4">
-            <Col md={6}>
-              <h3 className="brand-category-card__type">Vanliga husbilsärenden</h3>
-              <ul>
-                <li>Chassiservice och bromsar</li>
-                <li>Kamremsbyte på husbil</li>
-                <li>Inför- och eftersäsongskontroll</li>
-              </ul>
-            </Col>
-            <Col md={6}>
-              <h3 className="brand-category-card__type">Letar du efter en husbil?</h3>
-              <p>
-                Vi finns i samma hus som Ahlgrens Husbilar. Se våra{' '}
-                <Link href="/bilar/" className="link-accent">husbilar och husvagnar till salu i Borås</Link>.
-              </p>
-            </Col>
-          </Row>
         </Container>
       </section>
 

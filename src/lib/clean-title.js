@@ -59,3 +59,9 @@ export function splitTitle(raw = '', slug = '') {
 }
 
 export const cleanTitle = (raw, slug) => splitTitle(raw, slug).title;
+// Adds displayTitle / displayExtras to a WP car object
+
+export function withDisplayTitle(car) {
+  const { title, extras } = splitTitle(car.title?.rendered, car.slug);
+  return { ...car, displayTitle: title, displayExtras: extras };
+}

@@ -9,6 +9,11 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { EffectCoverflow, Pagination, Autoplay } from 'swiper/modules';
 import GaragePreview from './GaragePreview';
 import BlogPreviewSection from './blog/Blogpreviewcard';
+import VehicleFacts from '@/components/VehicleFacts';
+import { splitTitle, decodeEntities } from '@/lib/clean-title';
+import { BODY_TYPE_LABELS } from '@/lib/body-types';   // if it has its own label map, delete it
+
+
 
 const BRANDS = [
   "PILOTE", "BAVARIA", "HYMER", "LAIKA", "EURA MOBIL",
@@ -30,6 +35,10 @@ function getImages(meta) {
 }
 
 function HomeCarCard({ car }) {
+  const fullTitle = decodeEntities(car.title?.rendered) || 'Fordon';
+  const shown = car.displayTitle != null
+    ? { title: car.displayTitle, extras: car.displayExtras }
+    : splitTitle(car.title?.rendered, car.slug);
   const meta   = car.meta || {};
   const isNew  = meta._car_is_new === 'yes';
   const folder = isNew ? 'nytt' : 'begagnat';
@@ -69,12 +78,12 @@ function HomeCarCard({ car }) {
       </div>
       <Link href={`/bilar/${folder}/${car.slug}/`} className="hcard__body-link">
         <div className="hcard__body">
-          <p className="hcard__meta">{meta._car_make} · {meta._car_year}</p>
-          <h3 className="hcard__title" dangerouslySetInnerHTML={{ __html: car.title?.rendered }} />
-          <p className="hcard__specs">
-            {meta._car_mileage ? `${parseInt(meta._car_mileage).toLocaleString('sv-SE')} mil` : ''}
-            {meta._car_fuel    ? ` · ${meta._car_fuel}` : ''}
-          </p>
+          <p className="hcard__meta">{meta._car_make}</p>
+          <h3 className="hcard__title" title={fullTitle}>
+            {shown.title}
+            {shown.extras && <span>{shown.extras}</span>}
+          </h3>
+          <VehicleFacts meta={meta} max={4} />
           <div className="hcard__footer">
             <span className="hcard__price">{price}</span>
             <span className="hcard__cta">VISA</span>
@@ -137,6 +146,7 @@ export default function HomePage({ cars = [], blogPosts = [] }) {
       </div>
 
       {/* ── 3. UTVALDA FORDON ── */}
+     
       <section className="featured-section">
         <Container>
           <div className="featured-header">
@@ -144,7 +154,7 @@ export default function HomePage({ cars = [], blogPosts = [] }) {
               <h6 className="featured-eyebrow">Premium Selection</h6>
               <h2 className="featured-title">Utvalda Fordon</h2>
             </div>
-            <Link href="/bilar" className="featured-link">Se alla bilar</Link>
+            <Link href="/bilar/" className="featured-link">Se alla bilar</Link>   {/* trailing slash */}
           </div>
 
           {featuredCars.length > 0 ? (
@@ -169,7 +179,7 @@ export default function HomePage({ cars = [], blogPosts = [] }) {
                     slidesPerView={3}
                     spaceBetween={24}
                     grabCursor
-                    loop
+                    loop={featuredCars.length > 3} 
                     pagination={{ clickable: true, type: 'bullets' }}
                     breakpoints={{
                       768:  { slidesPerView: 2, spaceBetween: 20 },
@@ -188,7 +198,6 @@ export default function HomePage({ cars = [], blogPosts = [] }) {
 
               {/* ── MOBILE: Coverflow carousel ── */}
               <div className="featured-mobile">
-                {/* Swiper — no built-in pagination; dots rendered manually below */}
                 <div className="featured-mobile__swiper-clip">
                   <Swiper
                     modules={[EffectCoverflow]}
@@ -213,7 +222,6 @@ export default function HomePage({ cars = [], blogPosts = [] }) {
                   </Swiper>
                 </div>
 
-                {/* Manual pagination dots — outside Swiper, above the link */}
                 <div className="featured-mobile__pagination">
                   {featuredCars.map((_, i) => (
                     <button
@@ -226,7 +234,7 @@ export default function HomePage({ cars = [], blogPosts = [] }) {
                 </div>
 
                 <div className="featured-mobile__link">
-                  <Link href="/bilar" className="featured-link">Se alla bilar</Link>
+                  <Link href="/bilar/" className="featured-link">Se alla bilar</Link>
                 </div>
               </div>
             </>
