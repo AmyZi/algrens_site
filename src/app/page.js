@@ -5,11 +5,13 @@ import { getFeaturedBlogPosts } from '@/lib/getBlogPosts';
 
 export const metadata = {
   alternates: canonical('/'),
-  title: 'Husbilsmärken - Pilote, Bavaria, Hymer, Laika & Fler | Ahlgrens Husbilar',
-  description: 'Vi specialiserar oss på premium fritidsbilar från Pilote, Bavaria, Challenger, Rimor, Laika, Eura Mobil, Dethleffs, Bürstner, Hymer, Carado, Rapido, McLouis, Knaus, Chausson, Adria, Pössl och LMC.',
+  title: 'Nya & begagnade husbilar i Borås | Husvagnar & service – Ahlgrens Husbilar',
+  description:
+    'Köp nya och begagnade husbilar och husvagnar i Borås. Auktoriserad återförsäljare av bland annat Pilote, Hymer, Bavaria och Knaus. Verkstad och bilservice på plats.',
   openGraph: {
-    title: 'Husbilsmärken hos Ahlgrens Husbilar',
-    description: 'Auktoriserad återförsäljare av Pilote, Bavaria, Hymer, Laika, Dethleffs, Knaus med flera.',
+    title: 'Ahlgrens Husbilar: nya & begagnade husbilar, husvagnar och service',
+    description:
+      'Nya och begagnade husbilar och husvagnar i Borås, plus verkstad och service. Auktoriserad återförsäljare av Pilote, Hymer, Bavaria, Knaus med flera.',
     type: 'website',
   },
 };
