@@ -242,7 +242,7 @@ export default function HomePage({ cars = [], blogPosts = [], tradeInVehicles = 
         </Container>
       </section>
       
-      <section className=" valuation-section py-5">
+      <section className="valuation-section  py-5">
         <Container>
           <Row className="justify-content-center">
             <Col lg={8}>

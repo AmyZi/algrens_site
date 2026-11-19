@@ -908,6 +908,7 @@ html {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-1);
+  overflow-wrap: break-word;
 }
 
 .contact-card__title {
