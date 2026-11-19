@@ -11,9 +11,7 @@ import GaragePreview from './GaragePreview';
 import BlogPreviewSection from './blog/Blogpreviewcard';
 import VehicleFacts from '@/components/VehicleFacts';
 import { splitTitle, decodeEntities } from '@/lib/clean-title';
-import { BODY_TYPE_LABELS } from '@/lib/body-types';   // if it has its own label map, delete it
-
-
+import ValuationForm from "./ValuationForm"; 
 
 const BRANDS = [
   "PILOTE", "BAVARIA", "HYMER", "LAIKA", "EURA MOBIL",
@@ -94,7 +92,7 @@ function HomeCarCard({ car }) {
   );
 }
 
-export default function HomePage({ cars = [], blogPosts = [] }) {
+export default function HomePage({ cars = [], blogPosts = [], tradeInVehicles = []}) {
   const desktopSwiperRef = useRef(null);
   const mobileSwiperRef  = useRef(null);
   const [mobileIndex, setMobileIndex] = useState(0);
@@ -151,7 +149,7 @@ export default function HomePage({ cars = [], blogPosts = [] }) {
         <Container>
           <div className="featured-header">
             <div>
-              <h6 className="featured-eyebrow">Premium Selection</h6>
+              <h6 className="featured-eyebrow">Handplockade fordon</h6>
               <h2 className="featured-title">Utvalda Fordon</h2>
             </div>
             <Link href="/bilar/" className="featured-link">Se alla bilar</Link>   {/* trailing slash */}
@@ -244,6 +242,15 @@ export default function HomePage({ cars = [], blogPosts = [] }) {
         </Container>
       </section>
       
+      <section className=" valuation-section py-5">
+        <Container>
+          <Row className="justify-content-center">
+            <Col lg={8}>
+              <ValuationForm formId="413" vehicles={tradeInVehicles} />
+            </Col>
+          </Row>
+        </Container>
+      </section>
       {/* ── 3.5 BLOG PREVIEW ── */}
       <BlogPreviewSection posts={blogPosts} />
 

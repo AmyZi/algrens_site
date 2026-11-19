@@ -1,0 +1,110 @@
+/* Layout */
+.valuation-section {
+  background-color: var(--accent);
+}
+.valuation-form__form {
+  display: grid;
+  gap: 1rem;
+}
+
+.valuation-form__row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .valuation-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.valuation-form__field label {
+  display: block;
+}
+
+.valuation-form__intent {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.valuation-form__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.valuation-form__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.valuation-form__form .btn-primary {
+  justify-self: start;
+}
+
+/* Swedish license plate input (scoped) */
+.reg-plate-input {
+  --plate-blue: #005293;
+  display: flex;
+  align-items: stretch;
+  max-width: 20rem;
+  border: 2px solid var(--color-ink, #111);
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.reg-plate-input:focus-within {
+  outline: 2px solid var(--plate-blue);
+  outline-offset: 2px;
+}
+
+.reg-plate-input__badge {
+  flex: 0 0 2.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0 0.3rem;
+  background: var(--plate-blue);
+  color: #fff;
+}
+
+.reg-plate-input__stars {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: var(--yellow, #fc0);
+}
+
+.reg-plate-input__s {
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* Strip the global input chrome so badge + field read as one box */
+.reg-plate-input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  outline: none;
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Contact Form 7 wraps its inputs in a span */
+.reg-plate-input .wpcf7-form-control-wrap {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+.valuation-form { outline: 4px solid red; }

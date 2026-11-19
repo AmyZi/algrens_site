@@ -1,5 +1,7 @@
 import { wpFetch } from './wpFetch';
 import { WP_API_URL } from './constants';
+import { vehicleTitle } from './seo';
+
 
 export async function getAllCars() {
   const res = await wpFetch(`${WP_API_URL}/car_listing?per_page=100&_embed`, {
@@ -18,4 +20,16 @@ export async function getAllCars() {
     throw new Error('car_listing returned no cars, refusing to build an empty inventory');
   }
   return cars;
+}
+
+/** Small, serialisable list for the valuation form's trade_in_vehicle dropdown. */
+export function toTradeInOptions(cars = []) {
+  return cars
+    .filter((c) => c.meta?._car_is_sold !== 'yes')
+    .map((c) => ({ id: c.id, title: vehicleTitle(c) }));
+}
+
+/** For server pages that don't already load the cars (blog posts, etc.). */
+export async function getTradeInOptions() {
+  return toTradeInOptions(await getAllCars());
 }

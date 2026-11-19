@@ -1,6 +1,6 @@
 import { canonical } from '@/lib/seo';
 import HomePage from '@/components/HomePage'; 
-import { getAllCars } from '@/lib/get-cars';
+import { getAllCars,  toTradeInOptions  } from '@/lib/get-cars';
 import { getFeaturedBlogPosts } from '@/lib/getBlogPosts';
 
 export const metadata = {
@@ -19,5 +19,6 @@ export const metadata = {
 export default async function Page() {
   const cars = await getAllCars();
   const blogPosts = await getFeaturedBlogPosts(3);
-  return <HomePage cars={cars} blogPosts={blogPosts} />;
+  const tradeInVehicles = toTradeInOptions(cars);
+  return <HomePage cars={cars} blogPosts={blogPosts} tradeInVehicles={tradeInVehicles} />;
 }
