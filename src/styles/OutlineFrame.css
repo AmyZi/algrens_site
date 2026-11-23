@@ -1,0 +1,65 @@
+/* Surface.css */
+
+/* Quiet default: structural grouping only */
+.surface {
+  position: relative;
+  width: 100%;
+  min-width: 0; /* lets it shrink inside flex/grid parents */
+}
+
+/* Card shell */
+.surface--card {
+  isolation: isolate;
+  padding: var(--surface-padding, 2rem);
+  border-radius: var(--surface-radius, 12px);
+}
+
+/* The card's fill lives on ::after so the outline can sit behind it */
+.surface--card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow, 0 8px 24px rgba(0, 0, 0, 0.08));
+  pointer-events: none;
+}
+
+/* Tones */
+.surface--tone-light {
+  --surface-bg: var(--color-surface, #fff);
+  --surface-border: rgba(0, 0, 0, 0.06);
+}
+.surface--tone-dark {
+  --surface-bg: var(--color-surface-dark, #1d1626);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.surface--tone-accent {
+  --surface-bg: var(--color-accent-soft, #fff8d6);
+  --surface-border: var(--color-accent, #ffd700);
+}
+
+/* Offset outline (works on quiet or card surfaces) */
+.surface--outline {
+  isolation: isolate;
+}
+.surface--outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transform: translate(var(--surface-x), var(--surface-y));
+  border: 1.5px solid var(--color-accent, #ffd700);
+  border-radius: var(--surface-radius, 12px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .surface--outline::before {
+    transform: translate(calc(var(--surface-x) / 2), calc(var(--surface-y) / 2));
+  }
+}

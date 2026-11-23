@@ -10,9 +10,7 @@
   min-width: 0;
   padding-inline: var(--space-3);
 }
- .status-seg[role="group"][aria-labelledby="valuation-intent-label"] .status-btn {
-  padding-inline: var(--space-1);
-}
+ 
 
 .valuation-form__row {
   display: grid;

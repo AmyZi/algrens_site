@@ -12,6 +12,8 @@ import BlogPreviewSection from './blog/Blogpreviewcard';
 import VehicleFacts from '@/components/VehicleFacts';
 import { splitTitle, decodeEntities } from '@/lib/clean-title';
 import ValuationForm from "./ValuationForm"; 
+import Surface from './OutlineFrame';
+
 
 const BRANDS = [
   "PILOTE", "BAVARIA", "HYMER", "LAIKA", "EURA MOBIL",
@@ -242,15 +244,12 @@ export default function HomePage({ cars = [], blogPosts = [], tradeInVehicles = 
         </Container>
       </section>
       
-      <section className="valuation-section  py-5">
-        <Container>
-          <Row className="justify-content-center">
-            <Col lg={8}>
-              <ValuationForm formId="413" vehicles={tradeInVehicles} />
-            </Col>
-          </Row>
-        </Container>
-      </section>
+      {/* Valuation form */}
+      <Col lg={8}>
+        <Surface variant="card" outline="top-left" offset={24}>
+          <ValuationForm formId="413" vehicles={tradeInVehicles} />
+        </Surface>
+      </Col>
       {/* ── 3.5 BLOG PREVIEW ── */}
       <BlogPreviewSection posts={blogPosts} />
 
