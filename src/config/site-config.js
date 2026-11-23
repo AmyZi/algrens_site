@@ -15,7 +15,9 @@ export const siteConfig = {
     ],
     
   },
-  
+  forms: {
+    valuation: { cf7Id: 413 },
+  },
   
   links: {
     blocketShop: "https://www.blocket.se/butik/ahlgrens-husbilar",

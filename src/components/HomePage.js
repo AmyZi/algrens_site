@@ -245,13 +245,27 @@ export default function HomePage({ cars = [], blogPosts = [], tradeInVehicles = 
       </section>
       
       {/* Valuation form */}
-      <Col lg={8}>
-        <Surface variant="card" outline="top-left" offset={24}>
-          <ValuationForm formId="413" vehicles={tradeInVehicles} />
-        </Surface>
-      </Col>
+      <Container>
+        <Row className="justify-content-center">
+          <Col>
+            <Surface variant="card" outline="top-left" width="50%">
+              <ValuationForm formId="413" vehicles={tradeInVehicles} />
+            </Surface>
+          </Col>
+        </Row>
+      </Container>
+   
       {/* ── 3.5 BLOG PREVIEW ── */}
-      <BlogPreviewSection posts={blogPosts} />
+      <section className="blog-section py-5">
+          <Surface 
+            variant="card" 
+            outline="top-left"
+            style={{
+              '--outline-color': 'var(--pinky)',}}
+            >
+            <BlogPreviewSection posts={blogPosts} />
+          </Surface>
+      </section>
 
       {/* ── 4. ABOUT ── */}
       <section className="about-section">

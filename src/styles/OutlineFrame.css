@@ -3,8 +3,6 @@
 /* Quiet default: structural grouping only */
 .surface {
   position: relative;
-  width: 100%;
-  min-width: 0; /* lets it shrink inside flex/grid parents */
 }
 
 /* Card shell */
@@ -49,13 +47,18 @@
 .surface--outline::before {
   content: '';
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
   z-index: -2;
   transform: translate(var(--surface-x), var(--surface-y));
-  border: 1.5px solid var(--color-accent, #ffd700);
+  border: var(--outline-width, 1.5px) var(--outline-style, solid) var(--outline-color, #FFD700);
   border-radius: var(--surface-radius, 12px);
   opacity: 0.5;
   pointer-events: none;
+}
+.surface--tone-custom {
+  --surface-border: color-mix(in srgb, var(--surface-bg) 85%, #000);
 }
 
 @media (max-width: 768px) {

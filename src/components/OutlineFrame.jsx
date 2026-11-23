@@ -23,27 +23,31 @@ export default function Surface({
 }) {
   const [x, y] = DIRECTIONS[outline] ?? [0, 0];
 
-  const classes = [
-    'surface',
-    variant && `surface--${variant}`,
-    variant && `surface--tone-${tone}`,
-    outline && 'surface--outline',
-    className,
-  ].filter(Boolean).join(' ');
 
-  return (
-    <Tag
-      className={classes}
-      style={{
-        '--surface-x': `${x * offset}px`,
-        '--surface-y': `${y * offset}px`,
-        ...(radius != null && { '--surface-radius': `${radius}px` }),
-        ...(padding != null && { '--surface-padding': padding }),
-        ...style,
-      }}
-      {...rest}
-    >
-      {children}
-    </Tag>
-  );
+const isToken = typeof tone === 'string' && tone.startsWith('--');
+
+const classes = [
+  'surface',
+  variant && `surface--${variant}`,
+  variant && (isToken ? 'surface--tone-custom' : `surface--tone-${tone}`),
+  outline && 'surface--outline',
+  className,
+].filter(Boolean).join(' ');
+
+return (
+  <Tag
+    className={classes}
+    style={{
+      '--surface-x': `${x * offset}px`,
+      '--surface-y': `${y * offset}px`,
+      ...(isToken && { '--surface-bg': `var(${tone})` }),
+      ...(radius != null && { '--surface-radius': `${radius}px` }),
+      ...(padding != null && { '--surface-padding': padding }),
+      ...style,
+    }}
+    {...rest}
+  >
+    {children}
+  </Tag>
+);
 }
