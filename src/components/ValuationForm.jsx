@@ -1,14 +1,14 @@
+// src/components/ValuationForm.jsx
 'use client';
 
 import React, { useEffect, useState } from 'react';
 import { Row, Col, Form } from 'react-bootstrap';
 import { siteConfig } from '@/config/site-config';
+import { useCf7Form } from '@/hooks/useCf7Form';
 import '@/styles/valuationForm.css';
 
 const INTENTS = ['Sälja', 'Förmedla', 'Byta in'];
 const INVENTORY_URL = '/trade-in-vehicles.json';
-const CF7_BASE =
-  'https://www.ahlgrens.eu/web/index.php?rest_route=/contact-form-7/v1/contact-forms';
 
 export default function ValuationForm({
   formId: formIdProp,
@@ -22,7 +22,7 @@ export default function ValuationForm({
   const FormHeading = showIntro ? `h${Math.min(level + 1, 6)}` : headingLevel;
 
   const { contact } = siteConfig;
-  const [status, setStatus] = useState('idle'); // idle | loading | success | error
+  const { status, message, fieldErrors, submit, reset } = useCf7Form(formId);
   const [intent, setIntent] = useState('Sälja');
   const [vehicles, setVehicles] = useState(vehiclesProp);
 
@@ -41,34 +41,9 @@ export default function ValuationForm({
     };
   }, [vehiclesProp.length]);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formId) {
-    console.error('ValuationForm: no CF7 form ID (siteConfig.forms.valuation.cf7Id)');
-    setStatus('error');
-    return;
-    }
-    setStatus('loading');
-    const form = e.target;
-    const formData = new FormData(form);
-    formData.append('_wpcf7', formId);
-    formData.append('_wpcf7_unit_tag', `wpcf7-f${formId}-p1-o1`);
-    formData.append('_wpcf7_locale', 'sv_SE');
-
-    try {
-      const res = await fetch(`${CF7_BASE}/${formId}/feedback`, { method: 'POST', body: formData });
-      const data = await res.json();
-      if (data.status === 'mail_sent') {
-        setStatus('success');
-        form.reset();
-      } else {
-        setStatus('error');
-        console.error('Validation failed:', data);
-      }
-    } catch (err) {
-      setStatus('error');
-      console.error('Submission error:', err);
-    }
+    submit(e.currentTarget);
   };
 
   const formCard = (
@@ -83,14 +58,12 @@ export default function ValuationForm({
           <p className="contact-success__title">Tack, vi har fått uppgifterna</p>
           <p className="contact-success__text">
             Vi hör av oss på numret du lämnade. Vill du prata direkt går det bra att ringa{' '}
-            <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>
-                {contact.phone}
-            </a>.
+            <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>.
           </p>
           <button
             type="button"
             className="contact-btn contact-btn--outline"
-            onClick={() => setStatus('idle')}
+            onClick={reset}
           >
             Skicka en till
           </button>
@@ -128,6 +101,9 @@ export default function ValuationForm({
                 }}
               />
             </div>
+            {fieldErrors.reg_number && (
+              <p className="contact-form__error" role="alert">{fieldErrors.reg_number}</p>
+            )}
           </Form.Group>
 
           {/* Intent toggle group (reuses bilar page .status-seg) */}
@@ -219,6 +195,9 @@ export default function ValuationForm({
                   autoComplete="tel"
                   required
                 />
+                {fieldErrors.phone && (
+                  <p className="contact-form__error" role="alert">{fieldErrors.phone}</p>
+                )}
               </Form.Group>
             </Col>
             <Col md={6}>
@@ -231,9 +210,25 @@ export default function ValuationForm({
                   autoComplete="name"
                   required
                 />
+                {fieldErrors.full_name && (
+                  <p className="contact-form__error" role="alert">{fieldErrors.full_name}</p>
+                )}
               </Form.Group>
             </Col>
           </Row>
+
+          {/* Honeypot, hidden from people and screen readers.
+              useCf7Form drops this field before sending. */}
+          <div className="visually-hidden" aria-hidden="true">
+            <label htmlFor="valuation-company-website">Lämna detta fält tomt</label>
+            <input
+              id="valuation-company-website"
+              name="company-website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
 
           <button
             type="submit"
@@ -245,7 +240,7 @@ export default function ValuationForm({
 
           {status === 'error' && (
             <p className="contact-form__error" role="alert">
-              Något gick fel. Försök igen eller ring oss på {contact.phone}.
+              {message} Du kan också ringa oss på {contact.phone}.
             </p>
           )}
         </Form>
@@ -271,54 +266,54 @@ export default function ValuationForm({
           </p>
           <ul className="list-unstyled mb-0">
             <li className="contact-item">
-                <span className="contact-item__icon" aria-hidden="true">
+              <span className="contact-item__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="6" width="20" height="12" rx="2" />
-                    <circle cx="12" cy="12" r="2.5" />
-                    <path d="M6 10v.01M18 14v.01" />
+                  strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <circle cx="12" cy="12" r="2.5" />
+                  <path d="M6 10v.01M18 14v.01" />
                 </svg>
-                </span>
-                <div>
+              </span>
+              <div>
                 <strong className="contact-item__label d-block">Vi köper husbilar och husvagnar</strong>
                 <span className="contact-item__value">
-                    Snabb och trygg direktförsäljning utan krångel.
+                  Snabb och trygg direktförsäljning utan krångel.
                 </span>
-                </div>
+              </div>
             </li>
 
             <li className="contact-item">
-                <span className="contact-item__icon" aria-hidden="true">
+              <span className="contact-item__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m3 11 18-5v12L3 14v-3z" />
-                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+                  strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m3 11 18-5v12L3 14v-3z" />
+                  <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
                 </svg>
-                </span>
-                <div>
+              </span>
+              <div>
                 <strong className="contact-item__label d-block">Vi förmedlar din husbil åt dig</strong>
                 <span className="contact-item__value">
-                    Låt oss sköta annonsering, visning och finansiering för bästa möjliga slutpris.
+                  Låt oss sköta annonsering, visning och finansiering för bästa möjliga slutpris.
                 </span>
-                </div>
+              </div>
             </li>
 
             <li className="contact-item mb-0">
-                <span className="contact-item__icon" aria-hidden="true">
+              <span className="contact-item__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m17 2 4 4-4 4" />
-                    <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
-                    <path d="m7 22-4-4 4-4" />
-                    <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+                  strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m17 2 4 4-4 4" />
+                  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+                  <path d="m7 22-4-4 4-4" />
+                  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
                 </svg>
-                </span>
-                <div>
+              </span>
+              <div>
                 <strong className="contact-item__label d-block">Vi byter in din nuvarande</strong>
                 <span className="contact-item__value">
-                    Använd din nuvarande husbil eller husvagn som delbetalning vid köp av en annan ur vårt lager.
+                  Använd din nuvarande husbil eller husvagn som delbetalning vid köp av en annan ur vårt lager.
                 </span>
-                </div>
+              </div>
             </li>
           </ul>
         </Col>

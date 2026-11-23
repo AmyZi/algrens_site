@@ -1,10 +1,10 @@
+// src/components/AllverkstadContent.jsx
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { Container, Row, Col, Form } from 'react-bootstrap';
 import { siteConfig } from '@/config/site-config';
-import { WP_BASE_URL } from '@/lib/constants';
+import { useCf7Form } from '@/hooks/useCf7Form';
 import FaqAccordion from '@/components/Faqaccordion';
 import {
   NEARBY,
@@ -16,11 +16,6 @@ import {
   joinSv,
 } from '@/lib/allverkstadContent';
 import '@/styles/blogPost.css';
-
-const CF7_FORM_ID = '172';
-// Public Contact Form 7 route. It must stay allowed in the REST lock plugin
-// ($public_prefixes: '/contact-form-7/v1/contact-forms').
-const CF7_ENDPOINT = `${WP_BASE_URL}/wp-json/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
 
 const { phone, workshop, address } = siteConfig.contact;
 const { OPENING_HOURS } = siteConfig;
@@ -60,41 +55,11 @@ function CardGrid({ items, md = 6, lg = 4 }) {
 }
 
 export default function AllverkstadContent() {
-  const [status, setStatus] = useState('idle'); // idle | loading | success | error
+  const { status, message, fieldErrors, submit } = useCf7Form(siteConfig.forms.allverkstad.cf7Id);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    const form = e.target;
-    const formData = new FormData(form);
-
-    // Honeypot: real visitors never see or fill this field; simple bots do.
-    if (formData.get('company-website')) {
-      setStatus('success');
-      form.reset();
-      return;
-    }
-    formData.delete('company-website');
-
-    setStatus('loading');
-    formData.append('_wpcf7', CF7_FORM_ID);
-    formData.append('_wpcf7_unit_tag', `wpcf7-f${CF7_FORM_ID}-p2-o1`);
-    formData.append('_wpcf7_locale', 'sv_SE');
-
-    try {
-      const response = await fetch(CF7_ENDPOINT, { method: 'POST', body: formData });
-      const data = await response.json();
-
-      if (data.status === 'mail_sent') {
-        setStatus('success');
-        form.reset();
-      } else {
-        setStatus('error');
-        console.error('Validation failed:', data);
-      }
-    } catch (error) {
-      setStatus('error');
-      console.error('Submission error:', error);
-    }
+    submit(e.currentTarget);
   };
 
   return (
@@ -172,8 +137,8 @@ export default function AllverkstadContent() {
         </Container>
       </section>
 
-      {/* 4d. Husbil */}
-      <section className="boras-reasons allverkstad-rose py-5" id="husbil">
+      {/* 4d. Husbil (id changed from "husbil" to avoid a duplicate anchor id) */}
+      <section className="boras-reasons allverkstad-rose py-5" id="husbilsverkstad">
         <Container>
           <SectionHeading
             title="Husbilsverkstad: service av husbilar"
@@ -387,6 +352,9 @@ export default function AllverkstadContent() {
                         autoComplete="name"
                         required
                       />
+                      {fieldErrors['your-name'] && (
+                        <p className="contact-form__error" role="alert">{fieldErrors['your-name']}</p>
+                      )}
                     </Form.Group>
                     <Form.Group className="mb-3" controlId="allverkstad-email">
                       <Form.Label className="contact-form__label">E-post</Form.Label>
@@ -398,6 +366,9 @@ export default function AllverkstadContent() {
                         autoComplete="email"
                         required
                       />
+                      {fieldErrors['your-email'] && (
+                        <p className="contact-form__error" role="alert">{fieldErrors['your-email']}</p>
+                      )}
                     </Form.Group>
                     <Form.Group className="mb-3" controlId="allverkstad-subject">
                       <Form.Label className="contact-form__label">Ämne</Form.Label>
@@ -408,6 +379,9 @@ export default function AllverkstadContent() {
                         placeholder="Fordon och ärende, t.ex. kamremsbyte Volvo V70"
                         required
                       />
+                      {fieldErrors['your-subject'] && (
+                        <p className="contact-form__error" role="alert">{fieldErrors['your-subject']}</p>
+                      )}
                     </Form.Group>
                     <Form.Group className="mb-4" controlId="allverkstad-message">
                       <Form.Label className="contact-form__label">Meddelande</Form.Label>
@@ -419,9 +393,13 @@ export default function AllverkstadContent() {
                         placeholder="Registreringsnummer och önskad tid"
                         required
                       />
+                      {fieldErrors['your-message'] && (
+                        <p className="contact-form__error" role="alert">{fieldErrors['your-message']}</p>
+                      )}
                     </Form.Group>
 
-                    {/* Honeypot, hidden from people and screen readers */}
+                    {/* Honeypot, hidden from people and screen readers.
+                        useCf7Form drops this field before sending. */}
                     <div className="visually-hidden" aria-hidden="true">
                       <label htmlFor="allverkstad-company-website">Lämna detta fält tomt</label>
                       <input
@@ -442,7 +420,7 @@ export default function AllverkstadContent() {
                     </p>
                     {status === 'error' && (
                       <p className="contact-form__error" role="alert">
-                        Något gick fel. Försök igen eller ring oss på {phone}.
+                        {message} Du kan också ringa oss på {phone}.
                       </p>
                     )}
                   </Form>

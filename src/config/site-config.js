@@ -17,6 +17,8 @@ export const siteConfig = {
   },
   forms: {
     valuation: { cf7Id: 413 },
+    allverkstad: { cf7Id: '172' },
+    carService:  { cf7Id: '456' },
   },
   
   links: {
