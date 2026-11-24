@@ -13,6 +13,7 @@ import VehicleFacts from '@/components/VehicleFacts';
 import { splitTitle, decodeEntities } from '@/lib/clean-title';
 import ValuationForm from "./ValuationForm"; 
 import Surface from './OutlineFrame';
+import ServiceBooking from './ServiceBooking';
 
 
 const BRANDS = [
@@ -254,6 +255,19 @@ export default function HomePage({ cars = [], blogPosts = [], tradeInVehicles = 
           </Col>
         </Row>
       </Container>
+
+      <ServiceBooking
+        title="Service av husbil i Borås"
+        intro="Vi servar husbilar och husvagnar av alla märken. Boka tid online."
+        image={{ src: '/images/service-husbil.jpg', alt: 'Mekaniker servar en husbil i Borås' }}
+        points={[
+          { icon: 'wrench', text: 'Service enligt tillverkarens schema' },
+          { icon: 'clock', text: 'Snabb återkoppling på din förfrågan' },
+        ]}
+        href="/service/boka-service"
+        ctaLabel="Boka service"
+        providerName="Ahlgrens Husbilar"
+      />
    
       {/* ── 3.5 BLOG PREVIEW ── */}
       <section className="blog-section py-5">

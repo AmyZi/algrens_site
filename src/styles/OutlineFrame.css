@@ -50,8 +50,10 @@
   top: 0;
   bottom: 0;
   width: 50%;
+  left: calc(50% - 50vw);
   z-index: -2;
   transform: translate(var(--surface-x), var(--surface-y));
+  background-color: var(--outline-color, #FFD700);
   border: var(--outline-width, 1.5px) var(--outline-style, solid) var(--outline-color, #FFD700);
   border-radius: var(--surface-radius, 12px);
   opacity: 0.5;
@@ -64,5 +66,10 @@
 @media (max-width: 768px) {
   .surface--outline::before {
     transform: translate(calc(var(--surface-x) / 2), calc(var(--surface-y) / 2));
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    right: var(--mobile-outline-right, 1rem);
+    width: auto;
   }
 }
