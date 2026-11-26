@@ -3,7 +3,7 @@ import { useState, useMemo, useEffect } from 'react';
 import VehicleGrid from '@/components/VehicleGrid';
 import Hero from '@/components/PageHero';
 import Breadcrumb from '@/components/Breadcrumb';
-import { splitTitle, decodeEntities } from '@/lib/clean-title';
+import { splitTitle, decodeEntities, withDisplayTitle } from '@/lib/clean-title';
 import { BODY_TYPE_LABELS } from '@/lib/body-types';
 
 // ── Icons ─────────────────────────────────────────────────────
@@ -238,10 +238,7 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
   const baseCars = useMemo(
     () => cars
       .filter(c => c.meta)
-      .map(c => {
-        const { title, extras } = splitTitle(c.title?.rendered, c.slug);
-        return { ...c, displayTitle: title, displayExtras: extras };
-      }),
+      .map(c => withDisplayTitle(c)),
     [cars]
   );
 
@@ -421,7 +418,7 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
         }
         title="Husbilar och husvagnar till salu"
         titleAccent="i Borås"
-        description="Letar du efter en husbil i Borås? Hos Ahlgrens Husbilar hittar du ett handplockat urval av nya och begagnade husbilar och husvagnar på Gånghestersvägen 129. Vi har över 25 års erfarenhet och hjälper dig med inbyte, finansiering och service efter köpet. Alltid noggrant kontrollerade före leverans och säljs med trygga garantier."
+        description="Hos Ahlgrens Husbilar på Gånghestersvägen 129 i Borås hittar du ett handplockat lager av nya och begagnade husbilar och husvagnar för snabb leverans i hela Västsverige. Med över 25 års erfarenhet hjälper vi dig med inbyte, finansiering och verkstadsservice – alltid noggrant kontrollerade med trygga garantier."
         primaryCta={{ label: 'Se alla fordon', href: '#fordon' }}
         secondaryCta={{ label: 'Ring 033-10 30 11', href: 'tel:+4633103011' }}
         badges={['25+ års erfarenhet', 'Handplockade fordon', 'Inbyte & finansiering']}

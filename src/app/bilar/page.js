@@ -5,12 +5,15 @@ import { getAllCars } from '@/lib/get-cars';
 
 export const metadata = {
   alternates: canonical('/bilar/'),
-  title: 'Husbilar & Husvagnar till salu | Ahlgrens Husbilar',
-  description: 'Vi säljer nya och begagnade husbilar och husvagnar. Halvintegrerade, integrerade och alkover. Besök oss eller bläddra bland vårt sortiment online.',
+  title: 'Fordon i lager – Nya & begagnade husbilar & husvagnar | Ahlgrens',
+  description:
+    'Se alla lagerförda husbilar och husvagnar i Borås för snabb leverans. Jämför helintegrerade, halvintegrerade, plåtisar och barnkammarvagnar – med inbyte och finansiering.',
   openGraph: {
-    title: 'Husbilar & Husvagnar till salu | Ahlgrens Husbilar',
-    description: 'Köp husbil eller husvagn hos Ahlgrens. Brett sortiment av nya och begagnade fordon.',
-    url: 'https://ahlgrens.eu/bilar',
+    title: 'Fordon i lager – Husbilar & husvagnar hos Ahlgrens i Borås',
+    description:
+      'Utforska vårt aktuella lager av nya och begagnade husbilar och husvagnar från Pilote, Hymer, Bavaria, Knaus och Bürstner.',
+    url: 'https://www.ahlgrens.eu/bilar/',
+    type: 'website',
   },
 };
 
