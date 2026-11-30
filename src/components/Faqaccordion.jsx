@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 
-export default function FaqAccordion({ items }) {
+export default function FaqAccordion({ items, title = 'Vanliga frågor' }) {
   const [openIndex, setOpenIndex] = useState(null);
 
   if (!items || items.length === 0) return null;
 
   return (
     <section className="blog-post__faq">
-      <h2 className="blog-post__faq-title">Vanliga frågor</h2>
+      <h2 className="blog-post__faq-title">{title}</h2>
 
       {items.map((item, i) => {
         const isOpen = openIndex === i;

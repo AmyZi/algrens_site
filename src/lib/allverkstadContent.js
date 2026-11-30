@@ -6,7 +6,7 @@ export const allverkstad = {
   name: 'Ahlgrens Husbilar',
   title: 'Allverkstad i Borås – service, kamremsbyte & reparation',
   description:
-    'Allverkstad på Gånghestersvägen 129 i Borås. Service, kamremsbyte och reparation av personbilar, husbilar, mopedbilar och A-traktorer. Boka tid online.',
+    'Allverkstad på Gånghestersvägen 129 i Borås. Service, kamremsbyte och reparation av personbilar, mopedbilar och A-traktorer. Boka tid online.',
 };
 
 export const NEARBY = [
@@ -43,7 +43,7 @@ export const QUICK_SERVICES = [
   },
   {
     title: 'Husbilsverkstad',
-    text: 'Service och reparation av husbilar. Boka i förväg så avsätter vi tid och plats.',
+    text: 'Service och reparation av husbilar och husvagnar. Läs mer under Service.',
   },
   {
     title: 'Mopedbilsverkstad',

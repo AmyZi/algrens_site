@@ -69,11 +69,13 @@ export default function AllverkstadContent() {
         <Container>
           <p className="page-hero__eyebrow">Verkstad i Borås</p>
           <h1 className="page-hero__title">
-            Allverkstad i Borås: service av husbil, husvagn &amp; personbil
+            Allverkstad i Borås: service av personbil, mopedbil &amp; A-traktor
           </h1>
           <p className="page-hero__subtitle">
-            Service, kamremsbyte och reparation för husbil, husvagn, personbil, mopedbil och A-traktor.
-            Personlig kontakt med mekanikern, rättvisa priser och snabb leverans.
+            Service, kamremsbyte och reparation för personbil, mopedbil och A-traktor.
+            Personlig kontakt med mekanikern, rättvisa priser och snabb leverans. Har du husbil eller
+            husvagn? Se vår{' '}
+            <Link href="/service/" className="link-accent">husbilsverkstad i Borås</Link>.
           </p>
           <p className="page-hero__description">
             Vi hjälper kunder från {joinSv(NEARBY)}.
@@ -105,62 +107,18 @@ export default function AllverkstadContent() {
         </Container>
       </section>
 
-      {/* Husbil & husvagn */}
+      {/* Husbil & husvagn: owned by /service/, kept short here to avoid competing with it */}
       <section className="boras-reasons allverkstad-blush py-5" id="husbil">
         <Container>
           <SectionHeading
-            title="Service husbil & husvagn i Borås och Ulricehamn"
-            sub="Husbilar och husvagnar är större och tyngre än vanliga fordon. Boka i förväg så avsätter vi tid och plats."
+            title="Har du husbil eller husvagn?"
+            sub="Service, fukttest och eftermontering av husbil och husvagn har vi samlat på en egen sida, med märken, tillbehör och bokning."
           />
-          <Row className="g-4">
-            <Col md={6}>
-              <h3 className="brand-category-card__type">Service husbil</h3>
-              <ul>
-                <li>Chassiservice och bromsar</li>
-                <li>Kamremsbyte på husbil</li>
-                <li>Inför- och eftersäsongskontroll</li>
-              </ul>
-            </Col>
-            <Col md={6}>
-              <h3 className="brand-category-card__type">Service husvagn</h3>
-              <ul>
-                <li>Chassi, bromsar och axlar</li>
-                <li>Inför- och eftersäsongskontroll</li>
-                <li>Felsökning och slitdelar</li>
-              </ul>
-            </Col>
-          </Row>
-          <p className="text-center mt-4 mb-0 text-muted-sm">
-            Letar du efter fordon? Se våra{' '}
-            <Link href="/bilar/" className="link-accent">husbilar och husvagnar till salu i Borås</Link>.
+          <p className="text-center mb-0">
+            <Link href="/service/" className="link-accent">Se vår husbilsverkstad i Borås</Link>
+            {' '}eller{' '}
+            <Link href="/bilar/" className="link-accent">husbilar och husvagnar till salu</Link>.
           </p>
-        </Container>
-      </section>
-
-      {/* 4d. Husbil (id changed from "husbil" to avoid a duplicate anchor id) */}
-      <section className="boras-reasons allverkstad-rose py-5" id="husbilsverkstad">
-        <Container>
-          <SectionHeading
-            title="Husbilsverkstad: service av husbilar"
-            sub="Husbilar är större och tyngre än vanliga bilar. Boka i förväg så att vi kan avsätta tid och plats för din husbil."
-          />
-          <Row className="g-4">
-            <Col md={6}>
-              <h3 className="brand-category-card__type">Vanliga husbilsärenden</h3>
-              <ul>
-                <li>Chassiservice och bromsar</li>
-                <li>Kamremsbyte på husbil</li>
-                <li>Inför- och eftersäsongskontroll</li>
-              </ul>
-            </Col>
-            <Col md={6}>
-              <h3 className="brand-category-card__type">Letar du efter en husbil?</h3>
-              <p>
-                Vi finns i samma hus som Ahlgrens Husbilar. Se våra{' '}
-                <Link href="/bilar/" className="link-accent">husbilar och husvagnar till salu i Borås</Link>.
-              </p>
-            </Col>
-          </Row>
         </Container>
       </section>
 
