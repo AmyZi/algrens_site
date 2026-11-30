@@ -57,8 +57,8 @@ export default async function BorasPage() {
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 57.7210,
-      longitude: 12.9401,
+      latitude: 57.7046396,
+      longitude: 12.9716462,
     },
     url: 'https://ahlgrens.eu/boras-husbilar-husvagnar',
     areaServed: 'Borås',

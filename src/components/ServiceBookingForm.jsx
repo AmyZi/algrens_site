@@ -6,6 +6,7 @@ import { Form } from 'react-bootstrap';
 import { siteConfig } from '@/config/site-config';
 import { useCf7Form } from '@/hooks/useCf7Form';
 import '@/styles/valuationForm.css'; // .reg-plate-input
+import '@/styles/serviceBookingForm.css';
 
 /*
  * Contact Form 7 form 414 must have tags with these exact names:

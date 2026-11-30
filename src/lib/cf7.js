@@ -1,8 +1,6 @@
-// src/lib/cf7.js
 import { WP_BASE_URL } from '@/lib/constants';
 
-// true  -> {WP_BASE_URL}/index.php?rest_route=/contact-form-7/...  (style ValuationForm used before)
-// false -> {WP_BASE_URL}/wp-json/contact-form-7/...                (style AllverkstadContent uses)
+
 // Flip this if one style gets a 401 from the REST lock plugin.
 const USE_REST_ROUTE_PARAM = true;
 

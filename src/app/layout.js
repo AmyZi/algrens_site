@@ -20,14 +20,17 @@ import CookieBanner from "@/components/CookieConsent/cookieBanner";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Husbilar i Borås - Nya & Begagnade | Ahlgrens Husbilar',
+    default: 'Husbilar & husvagnar till salu i Borås',
     template: '%s | Ahlgrens Husbilar'
   },
-  description: 'Handplockade husbilar från Europas bästa tillverkare. 25 års erfarenhet, över 3000 nöjda kunder, fullständig service och garanti.',
+  description: 'Husbil till salu i Borås? Se nya och begagnade husbilar och husvagnar hos Ahlgrens på Gånghestersvägen 129. Inbyte, finansiering och service.',
   authors: [{ name: 'Ahlgrens Husbilar' }],
+  alternates: {
+    canonical: './',
+  },
   openGraph: {
     title: 'Husbilar & husvagnar till salu i Borås',
-    description: 'KHusbil till salu i Borås? Se nya och begagnade husbilar och husvagnar hos Ahlgrens på Gånghestersvägen 129. Inbyte, finansiering och service.',
+    description: 'Se nya och begagnade husbilar och husvagnar hos Ahlgrens på Gånghestersvägen 129 i Borås.',
     siteName: 'Ahlgrens Husbilar',
     locale: 'sv_SE',
     type: 'website',

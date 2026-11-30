@@ -2,35 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { absoluteUrl } from '@/lib/seo';
 
-/**
- * ServiceBooking — reusable service block that links to a booking form.
- *
- * Place at: src/components/ServiceBooking.jsx
- * No new CSS. Everything below reuses classes that already ship globally
- * (layout.js loads custom.scss + homePage.css):
- *   about-section / about-image-* / about-title / about-lead  (HomePage "Vår Historia")
- *   vehicle-card__specs + spec-pill spec-pill--icon            (icon chips)
- *   hero-actions + hero-btn hero-btn--primary                  (yellow CTA)
- * Layout uses plain Bootstrap grid classes (container/row/col-lg-*), the same
- * CSS react-bootstrap emits, so this stays a server component: all copy is in
- * the static HTML for Google, with no client JS.
- *
- * <ServiceBooking
- *   title="Service av husbil i Borås"
- *   intro="Vi servar husbilar och husvagnar av alla märken. Boka tid online."
- *   image={{ src: `${WP_BASE}/wp-content/uploads/2026/garage/workshop-2.jpeg`,
- *            alt: 'Mekaniker servar en husbil i verkstaden i Borås',
- *            width: 600, height: 700 }}
- *   points={[
- *     { icon: 'wrench', text: 'Service enligt tillverkarens schema' },
- *     { icon: 'clock',  text: 'Snabb återkoppling' },
- *     { icon: 'shield', text: 'Garantiåtgärder' },
- *   ]}
- *   href="/kontakt/#boka-service"
- *   ctaLabel="Boka service"
- * />
- */
-
 const ICONS = {
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   clock: (
