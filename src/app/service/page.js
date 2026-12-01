@@ -6,6 +6,8 @@ import {
   service,
   AREAS,
   SUMMARY,
+  BILSERVICE,
+  BILSERVICE_ITEMS,
   HUSBIL,
   HUSBIL_SERVICES,
   MOPEDBIL,
@@ -51,7 +53,7 @@ export default function Page() {
   const jsonLd = allverkstadJsonLd({
     ...service,
     areas: AREAS,
-    services: [HUSBIL, ...HUSBIL_SERVICES, MOPEDBIL, TUNGA].map(({ title, text }) => ({
+    services: [BILSERVICE, ...BILSERVICE_ITEMS, HUSBIL, ...HUSBIL_SERVICES, MOPEDBIL, TUNGA].map(({ title, text }) => ({
       name: title,
       description: text,
     })),
@@ -68,12 +70,36 @@ export default function Page() {
       <PageHero
         breadcrumb={<Breadcrumb items={[{ label: 'Hem', href: '/' }, { label: 'Service' }]} />}
         eyebrow="Verkstad i Borås"
-        title="Husbilsverkstad & Fordonsservice i Borås – Komplett Verkstad i Västra Götaland"
+        title="Bilservice & Husbilsverkstad i Borås – Komplett Verkstad i Västra Götaland"
         description={SUMMARY}
         primaryCta={{ href: BOOKING_HREF, label: 'Boka service' }}
       />
 
-      <section className="py-5" id="husbil">
+      <section className="py-5" id="bilservice">
+        <Container>
+          <SectionHeading title={BILSERVICE.title} sub={BILSERVICE.text} />
+          <Row className="g-4 justify-content-center">
+            {BILSERVICE_ITEMS.map((item, i) => (
+              <Col key={item.title} md={6} lg={4}>
+                <article className="brand-category-card">
+                  <span className="brand-category-card__number">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="brand-category-card__type">{item.title}</h3>
+                  <p className="brand-category-card__desc">{item.text}</p>
+                  <div className="brand-category-card__rule" />
+                </article>
+              </Col>
+            ))}
+          </Row>
+          <p className="text-center mt-4 mb-0 text-muted-sm">
+            <Link href={BOOKING_HREF} className="link-accent">Boka bilservice</Link>
+            {' '}eller läs mer om{' '}
+            <Link href="/allverkstad-boras/" className="link-accent">kamremspaket och övriga bilreparationer</Link>
+            {' '}hos vår allverkstad i Borås.
+          </p>
+        </Container>
+      </section>
+
+      <section className="boras-reasons allverkstad-blush py-5" id="husbil">
         <Container>
           <SectionHeading title={HUSBIL.title} sub={HUSBIL.text} />
           <Row className="g-4 justify-content-center">
@@ -91,7 +117,7 @@ export default function Page() {
         </Container>
       </section>
 
-      <section className="boras-reasons allverkstad-blush py-5" id="mopedbil">
+      <section className="py-5" id="mopedbil">
         <Container>
           <SectionHeading title={MOPEDBIL.title} sub={MOPEDBIL.text} />
           <p className="text-center mb-0 text-muted-sm">
@@ -101,17 +127,17 @@ export default function Page() {
         </Container>
       </section>
 
-      <section className="py-5" id="tunga-fordon">
+      <section className="boras-reasons allverkstad-blush py-5" id="tunga-fordon">
         <Container>
           <SectionHeading title={TUNGA.title} sub={TUNGA.text} />
           <p className="text-center mb-0 text-muted-sm">
-            Behöver du service av personbil, kamremsbyte eller A-traktor? Se vår{' '}
+            Letar du efter A-traktorverkstad eller fler kamremspaket? Se vår{' '}
             <Link href="/allverkstad-boras/" className="link-accent">allverkstad i Borås</Link>.
           </p>
         </Container>
       </section>
 
-      <section className="boras-reasons allverkstad-blush py-5" id="faq">
+      <section className="py-5" id="faq">
         <Container>
           <FaqAccordion title={FAQ_TITLE} items={FAQ_ITEMS} />
         </Container>
@@ -129,7 +155,7 @@ export default function Page() {
           }}
           href={BOOKING_HREF}
           ctaLabel="Boka service"
-          serviceType="Husbilsverkstad"
+          serviceType="Bilservice och husbilsverkstad"
         />
       </div>
     </main>

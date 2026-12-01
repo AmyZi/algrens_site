@@ -1,18 +1,52 @@
+// Single source for /service/: the page renders these and allverkstadJsonLd()
+// reads the same FAQ_ITEMS, so visible copy and schema cannot drift.
 
 export const BOOKING_HREF = '/service/boka-service/';
 
 export const service = {
   path: '/service/',
   name: 'Ahlgrens Husbilar',
-  title: 'Husbilsverkstad & Service i Borås – Reparation, Fukttest & Mopedbil | Ahlgrens',
+  title: 'Bilservice & Husbilsverkstad i Borås – Service, Fukttest | Ahlgrens',
   description:
-    'Auktoriserad husbilsverkstad och allverkstad i Borås, Västra Götaland. Vi utför service, reparationer, fukttest, montering av dragkrok samt service av mopedbil och tunga fordon.',
+    'Verkstad i Borås för bilservice och personbilsservice med bibehållen nybilsgaranti, husbilsverkstad, fukttest, mopedbil och tunga fordon i Västra Götaland.',
 };
 
 export const AREAS = ['Borås', 'Västra Götaland', 'Sjuhäradsbygden'];
 
 export const SUMMARY =
-  'Ahlgrens i Borås erbjuder en komplett allverkstad för service, reparation och underhåll av husbilar, husvagnar, mopedbilar och tunga fordon i Västra Götaland. På vår anläggning i Borås kombinerar vi märkesoberoende verkstadsservice, fukttest och eftermontering av tillbehör med försäljning av nya och begagnade fritidsfordon under samma tak.';
+  'Ahlgrens i Borås erbjuder en komplett allverkstad för bilservice, reparation och underhåll av personbilar, husbilar, husvagnar, mopedbilar och tunga fordon i Västra Götaland. På vår anläggning i Borås kombinerar vi märkesoberoende verkstadsservice, fukttest och eftermontering av tillbehör med försäljning av nya och begagnade fritidsfordon under samma tak.';
+
+export const BILSERVICE = {
+  title: 'Bilservice och Personbilsservice i Borås',
+  text: 'Behöver din bil service, men vill inte vänta på tid hos märkesverkstaden? Hos oss i Borås får du bilservice och personbilsservice för alla vanliga märken, med tydlig information om vad som behöver göras och vad det kostar innan vi börjar. Vi hjälper bilägare i Borås och Sjuhäradsbygden att hålla bilen säker och pålitlig, år efter år.',
+};
+
+export const BILSERVICE_ITEMS = [
+  {
+    title: 'Service med bibehållen nybilsgaranti',
+    text: 'Du kan serva din nya bil hos oss och ändå behålla nybilsgarantin. Vi följer tillverkarens serviceprogram, använder rätt olja och delar och dokumenterar varje service.',
+  },
+  {
+    title: 'Oljeservice',
+    text: 'Oljebyte och filterbyte med olja som uppfyller tillverkarens krav. En regelbunden oljeservice skyddar motorn och håller bränsleförbrukningen nere.',
+  },
+  {
+    title: 'Bromsservice',
+    text: 'Vi kontrollerar och byter bromsbelägg, bromsskivor och bromsvätska, och reparerar bromsar som låter, vibrerar eller känns sega.',
+  },
+  {
+    title: 'Kamremsbyte',
+    text: 'Kamremsbyte enligt tillverkarens intervall, ofta tillsammans med vattenpump och spännrulle. Ett byte i tid är billigare än en motorskada.',
+  },
+  {
+    title: 'Felsökning',
+    text: 'Lyser motorlampan eller beter sig bilen konstigt? Vi felsöker med diagnosutrustning, läser av felkoder och förklarar vad felet beror på.',
+  },
+  {
+    title: 'AC-service, däck och underhåll',
+    text: 'Vi hjälper dig även med AC-service, hjul- och däckbyte och löpande underhåll, så att bilen är redo för både sommarvärme och vinterväglag.',
+  },
+];
 
 export const HUSBIL = {
   title: 'Service och Reparation av Husbil och Husvagn i Borås',
@@ -43,6 +77,11 @@ export const TUNGA = {
 export const FAQ_TITLE = 'Vanliga Frågor om Verkstad, Service och Fritidsfordon i Västsverige';
 
 export const FAQ_ITEMS = [
+  {
+    question: 'Kan jag göra bilservice hos er i Borås och ändå behålla nybilsgarantin?',
+    answer:
+      'Ja. Vi utför bilservice och personbilsservice enligt tillverkarens serviceprogram, med rätt olja, filter och dokumentation, så att du kan behålla nybilsgarantin utan att åka till märkesverkstad. Boka oljeservice, bromsservice eller kamremsbyte via vår bokning så återkommer vi med lediga tider.',
+  },
   {
     question: 'Vilka husbils- och husvagnsmärken servar ni på er verkstad i Borås?',
     answer:
