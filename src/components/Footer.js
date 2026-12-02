@@ -50,7 +50,7 @@ const NAV_LINKS = [
   { name: 'Om Oss',     href: '/om-oss' },
   { name: 'Husbilar & husvagnar i Borås', href: '/boras-husbilar-husvagnar' },
   { name: 'Allverkstad', href: '/allverkstad-boras' },
-  { name: 'Service', href: '/service' },
+  { name: 'BilService', href: '/bilservice' },
   { name: 'Kontakt',    href: '/kontakt' },
   
 ];
