@@ -11,7 +11,7 @@ const CF7_ENDPOINT = `https://www.ahlgrens.eu/web/index.php?rest_route=/contact-
 const BRANDS = [
   { name: 'Ligier', text: 'Ligier verkstad i Borås: service och reparation med fokus på säkerhet och driftsäkerhet.' },
   { name: 'Aixam', text: 'Aixam service i Borås, från löpande underhåll till felsökning, utfört av erfarna händer.' },
-  { name: 'Casalini', text: 'Casalini service i Borås, så att din moppe bil är redo för vardagen.' },
+  { name: 'Casalini', text: 'Casalini service i Borås, så att din mopedbil är redo för vardagen.' },
 ];
 
 const SERVICES = [
@@ -19,7 +19,7 @@ const SERVICES = [
   { title: 'Bromsservice', text: 'Trygga bromsar är avgörande. Vi kontrollerar, byter och justerar så att du kan lita på stoppet.' },
   { title: 'Variatorrem', text: 'Tappar din mopedbil kraft eller slirar den? Vi byter variatorrem och går igenom drivlinan.' },
   { title: 'Felsökning', text: 'Konstiga ljud, varningslampor eller svårstartad? Vi hittar orsaken och förklarar vad som behöver göras.' },
-  { title: 'Laga moppebil', text: 'Vi lagar din moppebil i Borås, från slitdelar till större åtgärder, hos en bilverkstad som kan mopedbilar.' },
+  { title: 'Laga mopedbil', text: 'Vi lagar din mopedbil i Borås, från slitdelar till större åtgärder, hos en bilverkstad som kan mopedbilar.' },
 ];
 
 const REASONS = [
@@ -85,7 +85,7 @@ export default function MopedbilPage() {
             Din bilverkstad för Ligier, Aixam och Casalini. Oljeservice, variatorrem, bromsar och felsökning.
           </p>
           <p className="page-hero__description">
-            Vi hjälper dig med din moppe bil i Borås, Ulricehamn, Kinna, Bollebygd och hela Sjuhärad.
+            Vi hjälper dig med din mopedbil i Borås, Ulricehamn, Kinna, Bollebygd och hela Sjuhärad.
           </p>
           <div className="hero-actions mt-4">
             <a className="hero-btn hero-btn--primary" href="#kontakt">Boka service nu</a>
@@ -234,6 +234,26 @@ export default function MopedbilPage() {
               </div>
             </Col>
 
+            <section className="py-5" id="vanliga-fragor">
+              <Container>
+                <SectionHeading
+                  title="Vanliga frågor om mopedbil service"
+                  sub="Svar på det som mopedbilsägare och föräldrar oftast undrar."
+                />
+                <Row className="g-4">
+                  {MOPEDBIL_FAQ.map(({ q, a }) => (
+                    <Col key={q} md={6}>
+                      <article className="brand-category-card">
+                        <h3 className="brand-category-card__type">{q}</h3>
+                        <p className="brand-category-card__desc">{a}</p>
+                        <div className="brand-category-card__rule" />
+                      </article>
+                    </Col>
+                  ))}
+                </Row>
+              </Container>
+            </section>
+
             <Col lg={7}>
               <div className="contact-card">
                 {status === 'success' ? (
@@ -303,7 +323,7 @@ export default function MopedbilPage() {
       {/* Closing CTA */}
       <section className="py-5 text-center">
         <Container>
-          <h2 className="boras-map-cta__title">Redo att ge din moppe bil den service den förtjänar?</h2>
+          <h2 className="boras-map-cta__title">Redo att ge din mopedbil den service den förtjänar?</h2>
           <div className="boras-map-cta__actions justify-content-center">
             <a className="hero-btn hero-btn--primary" href="#kontakt">Boka service nu</a>
             <Link className="hero-btn hero-btn--outline-dark" href="/garage">Besök vår bilverkstad</Link>
