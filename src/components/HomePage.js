@@ -264,7 +264,7 @@ export default function HomePage({ cars = [], blogPosts = [], tradeInVehicles = 
           { icon: 'wrench', text: 'Service enligt tillverkarens schema' },
           { icon: 'clock', text: 'Snabb återkoppling på din förfrågan' },
         ]}
-        href="/service/boka-service"
+        href="/bilservice/boka-service"
         ctaLabel="Boka service"
         providerName="Ahlgrens Husbilar"
       />

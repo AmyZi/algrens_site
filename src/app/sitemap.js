@@ -89,7 +89,7 @@ export default async function sitemap() {
     { url: `${BASE_URL}/allverkstad-boras/`,        lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/salj-din-husbil/`,          lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/service/`,                     lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/service/boka-service`,          lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/bilservice/boka-service`,          lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
   ];
 
   let vehiclePages = [];
