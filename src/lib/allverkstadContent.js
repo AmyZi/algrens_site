@@ -1,12 +1,9 @@
-// Single source for /allverkstad-boras/: the page renders these arrays and
-// allverkstadJsonLd() reads the same ones, so visible copy and schema cannot drift.
-
 export const allverkstad = {
   path: '/allverkstad-boras/',
   name: 'Ahlgrens Husbilar',
   title: 'Allverkstad i Borås – service, kamremsbyte & reparation',
   description:
-    'Allverkstad på Gånghestersvägen 129 i Borås. Service, kamremsbyte och reparation av personbilar, mopedbilar och A-traktorer. Boka tid online.',
+    'Allverkstad på Gånghestersvägen 129 i Borås. Allservice, kamremsbyte, bromsservice och reparation av personbilar och mopedbilar. Boka tid online.',
 };
 
 export const NEARBY = [
@@ -20,18 +17,16 @@ export const NEARBY = [
   'Fristad',
 ];
 
-/** ['A', 'B', 'C'] -> "A, B och C" */
 export const joinSv = (items) =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} och ${items[items.length - 1]}`;
 
 export const BADGES = [
   'Oberoende allverkstad',
-  'Personbil, husbil, mopedbil & A-traktor',
+  'Personbil, husbil & mopedbil',
   'Personlig kontakt med mekanikern',
   'Boka tid online',
 ];
 
-// Also feeds the schema's service catalogue (title -> name, text -> description).
 export const QUICK_SERVICES = [
   {
     title: 'Personbilsverkstad',
@@ -50,12 +45,8 @@ export const QUICK_SERVICES = [
     text: 'Service och reparation av mopedbil (moppebil), bland annat Ligier, Aixam och Casalini.',
   },
   {
-    title: 'A-traktorverkstad',
-    text: 'Service och reparation av A-traktorer, även ombyggda och specialbyggda fordon.',
-  },
-  {
-    title: 'Service och underhåll',
-    text: 'Service enligt bilens servicebok, med olje- och filterbyte samt kontroll av bromsar och vätskor.',
+    title: 'Allservice och bromsservice',
+    text: 'Allservice enligt servicebok, med olje- och filterbyte samt bromskontroll och bromsservice.',
   },
 ];
 
@@ -98,7 +89,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Vilka tjänster erbjuder verkstaden i Borås?',
     answer:
-      'Vi är en allverkstad med service, kamremsbyte och reparation av personbilar, husbilar, mopedbilar och A-traktorer.',
+      'Vi är en allverkstad med service, kamremsbyte och reparation av personbilar, husbilar och mopedbilar.',
   },
   {
     question: 'Hur bokar jag tid?',
@@ -113,7 +104,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Servar ni husbilar?',
     answer:
-      'Ja, vi servar och reparerar husbilar. Boka i förväg så att vi kan avsätta tid och plats för din husbil.',
+      'Ja, vi servar och reparerar mopedbilar, bland annat Ligier, Aixam och Casalini. Läs mer på sidan om mopedbil verkstad i Borås.',
   },
   {
     question: 'Servar ni mopedbil (moppebil) och A-traktor?',

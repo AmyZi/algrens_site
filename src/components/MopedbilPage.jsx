@@ -3,7 +3,10 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Container, Row, Col, Form } from 'react-bootstrap';
+import { MOPEDBIL_FAQ } from '@/lib/mopedbilContent';
 import {siteConfig} from '@/config/site-config';
+import FaqAccordion from './Faqaccordion';
+import '@/styles/blogPost.css';
 
 
 const CF7_FORM_ID = '172';
@@ -28,28 +31,6 @@ const REASONS = [
   { title: 'Snabb hantering', text: 'Vi vet att du behöver din mopedbil i vardagen, så vi håller ledtiderna korta.' },
   { title: 'Rättvisa priser', text: 'Tydlig offert innan vi börjar. Inga överraskningar på fakturan.' },
   { title: 'Säkerhet först', text: 'Vi prioriterar bromsar, däck och styrning, så att du kan känna dig trygg på vägen.' },
-];
-const MOPEDBIL_FAQ = [
-  {
-    q: 'Hur ofta ska man serva en mopedbil?',
-    a: 'Följ alltid tillverkarens serviceschema för din Ligier, Aixam eller Casalini — för de flesta mopedbilar rekommenderas service var 500:e mil eller minst en gång om året (det som inträffar först), samt en första inkörningsservice vid cirka 100 mil för nya fordon. Kontakta oss på 033-10 30 11 om du är osäker på vad som gäller för just din modell.',
-  },
-  {
-    q: 'Vad kostar service eller oljebyte på mopedbil?',
-    a: 'Priset beror på modell och omfattning. Ring 033-10 30 11 eller skicka en förfrågan så får du besked.',
-  },
-  {
-    q: 'Gäller garantin om ni servar min mopedbil?',
-    a: 'Det kan du normalt, så länge servicen följer tillverkarens program och görs med godkända delar. Fråga oss gärna om just din bil.',
-  },
-  {
-    q: 'Kan ni hjälpa om mopedbilen inte startar eller inte går att köra?',
-    a: 'Beskriv vad ni faktiskt erbjuder: hämtning, tips på bärgare eller hur man lämnar in bilen på Gånghestersvägen 129.',
-  },
-  {
-    q: 'Vilka märken och motorer servar ni?',
-    a: 'Vi är specialister på Ligier, Aixam, Casalini, Chatenet och Bellier. Vi kan även hjälpa med andra märken, men kontakta oss först för att säkerställa att vi kan ta hand om just din mopedbil.',
-  },
 ];
 
 const BADGES = ['Ligier verkstad Borås', 'Aixam service Borås', 'Casalini service Borås', 'Oljeservice', 'Variatorrem'];
@@ -257,23 +238,9 @@ export default function MopedbilPage() {
               </div>
             </Col>
 
-            <section className="py-5" id="vanliga-fragor">
+            <section className="py-5" id="faq">
               <Container>
-                <SectionHeading
-                  title="Vanliga frågor om mopedbil service"
-                  sub="Svar på det som mopedbilsägare och föräldrar oftast undrar."
-                />
-                <Row className="g-4">
-                  {MOPEDBIL_FAQ.map(({ q, a }) => (
-                    <Col key={q} md={6}>
-                      <article className="brand-category-card">
-                        <h3 className="brand-category-card__type">{q}</h3>
-                        <p className="brand-category-card__desc">{a}</p>
-                        <div className="brand-category-card__rule" />
-                      </article>
-                    </Col>
-                  ))}
-                </Row>
+                <FaqAccordion items={MOPEDBIL_FAQ} />
               </Container>
             </section>
 

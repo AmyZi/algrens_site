@@ -75,7 +75,7 @@ export default function AllverkstadContent() {
             Allservice, kamremsbyte, bromsservice och reparation för personbil och mopedbil.
             Personlig kontakt med mekanikern, rättvisa priser och snabb leverans. Har du husbil eller
             husvagn? Se vår{' '}
-            <Link href="/service/" className="link-accent">husbilsverkstad i Borås</Link>.
+            <Link href="/bilservice/" className="link-accent">husbilsverkstad i Borås</Link>.
           </p>
           <p className="page-hero__description">
             Vi hjälper kunder från {joinSv(NEARBY)}.
@@ -107,7 +107,7 @@ export default function AllverkstadContent() {
         </Container>
       </section>
 
-      {/* Husbil & husvagn: owned by /service/, kept short here to avoid competing with it */}
+      {/* Husbil & husvagn: owned by /bilservice/, kept short here to avoid competing with it */}
       <section className="boras-reasons allverkstad-blush py-5" id="husbil">
         <Container>
           <SectionHeading
@@ -115,7 +115,7 @@ export default function AllverkstadContent() {
             sub="Service, fukttest och eftermontering av husbil och husvagn har vi samlat på en egen sida, med märken, tillbehör och bokning."
           />
           <p className="text-center mb-0">
-            <Link href="/service/" className="link-accent">Se vår husbilsverkstad i Borås</Link>
+            <Link href="/bilservice/" className="link-accent">Se vår husbilsverkstad i Borås</Link>
             {' '}eller{' '}
             <Link href="/bilar/" className="link-accent">husbilar och husvagnar till salu</Link>.
           </p>

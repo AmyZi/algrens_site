@@ -1,4 +1,5 @@
 import MopedbilPage from '@/components/MopedbilPage';
+import {  MOPEDBIL_FAQ } from '@/lib/mopedbilContent';
 
 export const metadata = {
   alternates: { canonical: '/mopedbil' },
@@ -6,8 +7,6 @@ export const metadata = {
   description:
     'Mopedbilsverkstad i Borås (Gånghestersvägen 129). Service och reparation av Ligier, Aixam & Casalini: olja, variatorrem, bromsar. Boka service online!',
 };
-
-
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
