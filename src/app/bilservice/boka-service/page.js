@@ -2,7 +2,7 @@ import PageHero from '@/components/PageHero';
 import ServiceBookingForm from '@/components/ServiceBookingForm';
 
 export const metadata = {
-  alternates: { canonical: '/service/boka-service/' },
+  alternates: { canonical: '/bilservice/boka-service/' },
   title: 'Boka service i Borås | Ahlgrens Husbilar',
   description:
     'Boka service, hjulskifte eller vindruteåtgärd för husbil, husvagn och bil hos Ahlgrens i Borås. Fyll i fordonet, välj tjänst och föreslå en tid online.',
