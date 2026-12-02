@@ -69,10 +69,10 @@ export default function AllverkstadContent() {
         <Container>
           <p className="page-hero__eyebrow">Verkstad i Borås</p>
           <h1 className="page-hero__title">
-            Allverkstad i Borås: service av personbil, mopedbil &amp; A-traktor
+            Allverkstad i Borås: service av personbil &amp; mopedbil
           </h1>
           <p className="page-hero__subtitle">
-            Service, kamremsbyte och reparation för personbil, mopedbil och A-traktor.
+            Allservice, kamremsbyte, bromsservice och reparation för personbil och mopedbil.
             Personlig kontakt med mekanikern, rättvisa priser och snabb leverans. Har du husbil eller
             husvagn? Se vår{' '}
             <Link href="/service/" className="link-accent">husbilsverkstad i Borås</Link>.
@@ -100,8 +100,8 @@ export default function AllverkstadContent() {
       <section className="py-5" id="tjanster">
         <Container>
           <SectionHeading
-            title="Verkstad för alla fordon: från personbil till husbil"
-            sub="Många verkstäder servar bara personbilar. Vi tar hand om personbil, mopedbil, A-traktor och husbil på samma ställe."
+            title="Verkstadstjänster i Borås för personbil och mopedbil"
+            sub="Vi är en oberoende allverkstad med allservice, kamremsbyte, bromsservice och felsökning på samma ställe. Du hittar oss på Gånghestersvägen 129 i Borås."
           />
           <CardGrid items={QUICK_SERVICES} />
         </Container>
@@ -148,15 +148,16 @@ export default function AllverkstadContent() {
       <section className="py-5" id="personbil">
         <Container>
           <SectionHeading
-            title="Personbilsverkstad i Borås: service för alla märken"
-            sub="Som oberoende allverkstad utför vi service enligt tillverkarens program, felsökning, bromsbyte, AC-service och arbete inför besiktning. Du betalar för arbetet, inte för ett varumärke."
+            title="Personbilsverkstad i Borås: allservice för alla märken"
+            sub="Som oberoende allverkstad utför vi allservice enligt tillverkarens program, felsökning, bromsservice, AC-service och arbete inför besiktning. Du betalar för arbetet, inte för ett varumärke."
           />
           <Row className="g-4">
             <Col md={6}>
               <h3 className="brand-category-card__type">Det ingår i vår bilservice</h3>
               <ul>
                 <li>Olje- och filterbyte med rätt specifikation</li>
-                <li>Bromskontroll, däck och hjulinställning</li>
+                <li>Bromskontroll och bromsservice</li>
+                <li>Däck och hjulinställning</li>
                 <li>Felkodsläsning och elfelsökning</li>
                 <li>Stämplad servicebok</li>
               </ul>
@@ -177,7 +178,7 @@ export default function AllverkstadContent() {
       <section className="boras-reasons allverkstad-blush py-5" id="kamrem">
         <Container>
           <SectionHeading
-            title="Kamrem & kamremsbyte i Borås"
+            title="Kamremsbyte i Borås"
             sub="Intervallet för kamremsbyte varierar kraftigt mellan modeller, och vissa motorer har kedja i stället för rem. En kamrem som går sönder kan i många motorer orsaka stora motorskador. Skicka ditt registreringsnummer så slår vi upp rätt intervall."
           />
           <CardGrid items={KAMREM_PACKAGES} md={4} lg={4} />
@@ -193,12 +194,12 @@ export default function AllverkstadContent() {
         </Container>
       </section>
 
-      {/* 4c. Mopedbil & A-traktor */}
+      {/* 4c. Mopedbil */}
       <section className="py-5" id="mopedbil">
         <Container>
           <SectionHeading
-            title="Mopedbilsverkstad & traktorverkstad (A-traktor)"
-            sub="Vi reparerar och servar mopedbilar (moppebil), bland annat Ligier, Aixam och Casalini. Som A-traktorverkstad hjälper vi även till med ombyggda A-traktorer."
+            title="Mopedbil verkstad i Borås: Ligier, Aixam & Casalini"
+            sub="Vi servar och reparerar mopedbilar (moppebil). Letar du efter service för mopedbil i Borås? Hos oss får du hjälp av en verkstad som kan märkena, både du som kör själv och du som är förälder till en ung förare."
           />
           <Row className="g-4">
             <Col md={6}>
@@ -210,12 +211,15 @@ export default function AllverkstadContent() {
               </ul>
             </Col>
             <Col md={6}>
-              <h3 className="brand-category-card__type">A-traktorverkstad</h3>
+              <h3 className="brand-category-card__type">Märken vi servar</h3>
               <ul>
-                <li>Service och reparation av A-traktorer</li>
-                <li>Ombyggda och specialbyggda fordon</li>
-                <li>Felsökning och slitdelar</li>
+                <li>Ligier</li>
+                <li>Aixam</li>
+                <li>Casalini</li>
               </ul>
+              <p className="mb-0">
+                Äger du ett annat märke? Hör av dig, så berättar vi om vi kan hjälpa dig.
+              </p>
             </Col>
           </Row>
           <p className="text-center mt-4 mb-0 text-muted-sm">
