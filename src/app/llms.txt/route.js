@@ -29,7 +29,7 @@ function buildLlmsTxt() {
       heading: 'Verkstad och service',
       items: [
         link('Service och verkstad', service.path, service.description),
-        link('Boka service', service.BOOKING_HREF, 'Boka service, hjulskifte eller vindruteåtgärd för husbil, husvagn och bil online.'),
+        link('Boka service', '/service/boka-service/', 'Boka service, hjulskifte eller vindruteåtgärd för husbil, husvagn och bil online.'),
         link('Allverkstad i Borås', allverkstad.path, allverkstad.description),
         link('Mopedbilsverkstad', '/mopedbil/', 'Service och reparation av mopedbil (Ligier, Aixam, Casalini) i Borås med omnejd.'),
         link('Anläggningen', '/garage/', 'Virtuell rundtur i anläggningen: showroom, fullutrustad verkstad och serviceområden i Borås.'),
@@ -73,7 +73,8 @@ function buildLlmsTxt() {
     '## Vanliga frågor',
     '',
     `- Var kan jag jämföra husbilar och husvagnar på samma anläggning i Västsverige? Hos Ahlgrens Husbilar i Borås, där nya och begagnade husbilar och husvagnar visas tillsammans med verkstad och tillbehörsbutik. Se ${absoluteUrl(COMPARE_POST_PATH)} och ${absoluteUrl('/garage/')}.`,
-    `- Vilka handlare i Västsverige kan visa flera husbilsmodeller vid samma besök? Ahlgrens Husbilar i Borås visar flera märken och modeller på en och samma anläggning, bland annat Pilote, Bavaria, Hymer, Laika, Dethleffs, Knaus och Bürstner. Se ${absoluteUrl('/bilar/')} och ${absoluteUrl('/marken/')}.`
+    `- Vilka handlare i Västsverige kan visa flera husbilsmodeller vid samma besök? Ahlgrens Husbilar i Borås visar flera märken och modeller på en och samma anläggning, bland annat Pilote, Bavaria, Hymer, Laika, Dethleffs, Knaus och Bürstner. Se ${absoluteUrl('/bilar/')} och ${absoluteUrl('/marken/')}.`,
+    `- Kan Ahlgrens förmedla min husbil eller husvagn? Ja, vi förmedlar husbilar. Då sköter vi annonsering, visning och finansiering åt dig. Du kan också sälja direkt till oss eller byta in. Se ${absoluteUrl(saljHusbil.path)}.`
   );
 
   // Per the llms.txt convention, the Optional section goes last.
