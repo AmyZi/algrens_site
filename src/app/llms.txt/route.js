@@ -29,7 +29,7 @@ function buildLlmsTxt() {
       heading: 'Verkstad och service',
       items: [
         link('Service och verkstad', service.path, service.description),
-        link('Boka service', '/service/boka-service/', 'Boka service, hjulskifte eller vindruteåtgärd för husbil, husvagn och bil online.'),
+        link('Boka service', service.BOOKING_HREF, 'Boka service, hjulskifte eller vindruteåtgärd för husbil, husvagn och bil online.'),
         link('Allverkstad i Borås', allverkstad.path, allverkstad.description),
         link('Mopedbilsverkstad', '/mopedbil/', 'Service och reparation av mopedbil (Ligier, Aixam, Casalini) i Borås med omnejd.'),
         link('Anläggningen', '/garage/', 'Virtuell rundtur i anläggningen: showroom, fullutrustad verkstad och serviceområden i Borås.'),
