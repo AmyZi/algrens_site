@@ -40,8 +40,15 @@ function CardImages({ images, alt, priority }) {
   );
 }
 
-export default function CarCard({ car, viewMode = 'grid', priority = false }) {
+export default function CarCard({ car, priority = false, onOpen }) {
   if (!car || !car.meta) return null;
+
+  // Plain left-click opens the modal; ctrl/cmd/middle-click still open the page in a new tab.
+  const handleOpen = (e) => {
+    if (!onOpen || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onOpen(car);
+  };
 
   const meta      = car.meta;
   const isNew     = meta._car_is_new  === 'yes';
@@ -60,11 +67,11 @@ export default function CarCard({ car, viewMode = 'grid', priority = false }) {
 
 
   return (
-    <div className={`vehicle-card${isSold ? ' vehicle-card--sold' : ''}${viewMode === 'list' ? ' vehicle-card--list' : ''}`}>
+    <div className={`vehicle-card${isSold ? ' vehicle-card--sold' : ''}`}>
 
       <div className="vehicle-card__image-wrap">
         {/* Duplicate of the body link, so hidden from keyboard and screen readers */}
-        <Link href={href} tabIndex={-1} aria-hidden="true" className="vehicle-card__image-link">
+        <Link href={href} onClick={handleOpen} tabIndex={-1} aria-hidden="true" className="vehicle-card__image-link">
           <CardImages images={images} alt={fullTitle} priority={priority} />
         </Link>
         <span className={`vehicle-card__badge vehicle-card__badge--${condition}`}>
@@ -73,7 +80,7 @@ export default function CarCard({ car, viewMode = 'grid', priority = false }) {
         {isSold && <div className="vehicle-card__sold-overlay">SÅLD</div>}
       </div>
 
-      <Link href={href} className="vehicle-card__link vehicle-card__link--body">
+      <Link href={href} onClick={handleOpen} className="vehicle-card__link vehicle-card__link--body">
         <div className="vehicle-card__body">
           <p className="vehicle-card__meta">
             {[meta._car_make, bodyLabel].filter(Boolean).join(' · ')}

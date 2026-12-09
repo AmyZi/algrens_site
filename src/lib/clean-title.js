@@ -65,3 +65,36 @@ export function withDisplayTitle(car) {
   const { title, extras } = splitTitle(car.title?.rendered, car.slug);
   return { ...car, displayTitle: title, displayExtras: extras };
 }
+
+// ── Detail-view title ───────────────────────────────────────────────
+// splitTitle() already moves the equipment tail out. On top of that:
+//   • a Swedish reg. plate left in the name ("QJA387") is dropped, it has its own spec row
+//   • within the first four words only ONE run of numbers is kept, so
+//     "Chausson 788 Norden Line 788 GQSC" → "Chausson 788 Norden Line"
+//     ("51 500" in "Weinsberg W 51 500" is one run, so it stays intact)
+const REG_PLATE = /^\(?[A-ZÅÄÖ]{3}\d{2}[A-Z0-9]\)?$/;
+const hasDigit = (w) => /\d/.test(w);
+
+// Reg. plate found in the raw title, used for the Reg.nr row when the meta field is empty.
+export function titlePlate(raw = '') {
+  const w = splitTitle(raw).title.split(' ').slice(1).find((x) => REG_PLATE.test(x));
+  return w ? w.replace(/[()]/g, '') : null;
+}
+
+export function detailTitle(raw = '', slug = '') {
+  const full = splitTitle(raw, slug).title;
+  let words = full.split(' ').filter(Boolean).filter((w, i) => i === 0 || !REG_PLATE.test(w));
+
+  let seenRun = false;
+  let inRun = false;
+  for (let i = 0; i < Math.min(words.length, 4); i++) {
+    if (hasDigit(words[i])) {
+      if (seenRun && !inRun) { words = words.slice(0, i); break; }
+      seenRun = true;
+      inRun = true;
+    } else {
+      inRun = false;
+    }
+  }
+  return words.join(' ') || full;
+}

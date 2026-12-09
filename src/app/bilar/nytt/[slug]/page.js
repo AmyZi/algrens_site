@@ -3,6 +3,7 @@ import CarDetailView from '@/components/CarDetailView';
 import SimilarVehicles from '@/components/SimilarVehicles';
 import { absoluteUrl, stripHtml, truncateDescription, vehicleTitle, vehicleUrl } from '@/lib/seo';
 import { wpFetch } from '@/lib/wpFetch';
+import { getCarData, getSimilarCars } from '@/lib/vehicleDetailPage';
 
 const WP_API = process.env.NEXT_PUBLIC_WP_API_URL;
 
@@ -26,19 +27,6 @@ export async function generateStaticParams() {
 
 export const dynamicParams = false;
 
-async function getCarData(slug) {
-  try {
-    const res = await wpFetch(
-      `${WP_API_URL}/car_listing?slug=${slug}&_embed`,
-      { cache: 'force-cache' }
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.[0] ?? null;
-  } catch {
-    return null;
-  }
-}
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const car = await getCarData(slug);
@@ -72,35 +60,6 @@ export async function generateMetadata({ params }) {
 }
 
 
-async function getSimilarCars(currentCar) {
-  try {
-    const res = await wpFetch(
-      `${WP_API}/car_listing?per_page=100`,
-      { cache: 'force-cache' }
-    );
-    if (!res.ok) return [];
-    const data = await res.json();
-    if (!Array.isArray(data)) return [];
-
-    const bodyType  = currentCar.meta?._car_body_type?.trim().toLowerCase();
-    const currentId = currentCar.id;
-
-    let similar = data.filter(c =>
-      c.id !== currentId &&
-      c.meta?._car_body_type?.trim().toLowerCase() === bodyType
-    );
-
-    if (similar.length < 3) {
-      const ids    = new Set(similar.map(c => c.id));
-      const extras = data.filter(c => c.id !== currentId && !ids.has(c.id));
-      similar = [...similar, ...extras];
-    }
-
-    return similar.slice(0, 3);
-  } catch {
-    return [];
-  }
-}
 
 export default async function Page({ params }) {
   const { slug } = await params;

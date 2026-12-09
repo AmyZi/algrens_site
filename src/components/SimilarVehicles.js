@@ -9,6 +9,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-coverflow';
 import '@/styles/homePage.css';
+import { detailTitle } from '@/lib/clean-title';
 
 export default function SimilarVehicles({ cars, title = 'Liknande fordon' }) {
   const desktopSwiperRef = useRef(null);
@@ -128,10 +129,7 @@ function SimilarCarCard({ car }) {
       <Link href={`/bilar/${folder}/${car.slug}/`} className="hcard__body-link">
         <div className="hcard__body">
           <p className="hcard__meta">{meta._car_make} · {meta._car_year}</p>
-          <h3
-            className="hcard__title"
-            dangerouslySetInnerHTML={{ __html: car.title.rendered }}
-          />
+          <h3 className="hcard__title">{detailTitle(car.title.rendered, car.slug)}</h3>
           <div className="hcard__footer">
             <span className="hcard__price">{price}</span>
             <span className="hcard__cta">VISA</span>

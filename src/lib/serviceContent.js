@@ -1,10 +1,9 @@
 // Single source for /service/: the page renders these and allverkstadJsonLd()
-// reads the same FAQ_ITEMS, so visible copy and schema cannot drift.
 
-export const BOOKING_HREF = '/service/boka-service/';
+export const BOOKING_HREF = '/bilservice/boka-service/';
 
 export const service = {
-  path: '/service/',
+  path: '/bilservice/',
   name: 'Ahlgrens Husbilar',
   title: 'Bilservice & Husbilsverkstad i Borås – Service, Fukttest | Ahlgrens',
   description:

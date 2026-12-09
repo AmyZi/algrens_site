@@ -19,6 +19,7 @@ export const siteConfig = {
     valuation: { cf7Id: 413 },
     allverkstad: { cf7Id: '172' },
     carService:  { cf7Id: '456' },
+    viewing:     { cf7Id: 432 },
   },
   
   links: {

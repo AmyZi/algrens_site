@@ -2,7 +2,7 @@
 
 import CarCard from '@/components/CarCard';
 
-export default function VehicleGrid({ vehicles = [], onClearFilters, viewMode = 'grid' }) {
+export default function VehicleGrid({ vehicles = [], onClearFilters, onOpenCar }) {
   if (vehicles.length === 0) {
     return (
       <div className="vgrid-empty">
@@ -21,14 +21,14 @@ export default function VehicleGrid({ vehicles = [], onClearFilters, viewMode = 
 
   return (
     <div className="vgrid-wrap">
-      <div className={`vgrid${viewMode === 'list' ? ' vgrid--list' : ''}`}>
+      <div className="vgrid">
         {vehicles.map((car, i) => (
           <div
             key={car.id}
             className="vgrid-item"
             style={{ animationDelay: `${(i % 12) * 55}ms` }}
           >
-            <CarCard car={car} viewMode={viewMode} priority={i < 3} />
+            <CarCard car={car} priority={i < 3} onOpen={onOpenCar} />
           </div>
         ))}
       </div>

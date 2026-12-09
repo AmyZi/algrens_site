@@ -1,6 +1,8 @@
 'use client';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import VehicleGrid from '@/components/VehicleGrid';
+import CarModal from '@/components/CarModal';
+import { pickSimilar } from '@/lib/similar-cars';
 import Hero from '@/components/PageHero';
 import Breadcrumb from '@/components/Breadcrumb';
 import { splitTitle, decodeEntities, withDisplayTitle } from '@/lib/clean-title';
@@ -35,22 +37,6 @@ const SvgTrash = () => (
 const SvgChevron = () => (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
     <polyline points="6 9 12 15 18 9"/>
-  </svg>
-);
-
-const SvgGridView = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
-    <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
-  </svg>
-);
-
-const SvgListView = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <line x1="8" y1="6" x2="21" y2="6"/>
-    <line x1="8" y1="12" x2="21" y2="12"/>
-    <line x1="8" y1="18" x2="21" y2="18"/>
-    <circle cx="3" cy="18" r="1.2" fill="currentColor" stroke="none"/>
   </svg>
 );
 
@@ -244,13 +230,49 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
 
   const [hydrated, setHydrated] = useState(false);
 
+  // ── Car detail modal ──
+  // The URL is pushed to the car's own page so it can be shared / bookmarked and Back closes
+  // the modal; the list underneath keeps its filters, page and scroll position.
+  const [openSlug, setOpenSlug] = useState(null);
+  const pushedRef = useRef(false);
+  const carPath = (c) => `/bilar/${c.meta?._car_is_new === 'yes' ? 'nytt' : 'begagnat'}/${c.slug}/`;
+
+  const openCar = useCallback((c) => {
+    window.history.pushState(null, '', carPath(c));
+    pushedRef.current = true;
+    setOpenSlug(c.slug);
+  }, []);
+
+  const closeCar = useCallback(() => {
+    if (pushedRef.current) {
+      pushedRef.current = false;
+      window.history.back();          // popstate below clears openSlug
+    } else {
+      setOpenSlug(null);
+    }
+  }, []);
+
+  const switchCar = useCallback((c) => {
+    window.history.replaceState(null, '', carPath(c));
+    setOpenSlug(c.slug);
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => {
+      const m = window.location.pathname.match(/^\/bilar\/(?:nytt|begagnat)\/([^/]+)\/?$/);
+      pushedRef.current = !!m;
+      setOpenSlug(m ? decodeURIComponent(m[1]) : null);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   const [activeType,    setActiveType]    = useState(DEFAULT_TYPE);
   const [activeBody,    setActiveBody]    = useState(null);
   const [condition,     setCondition]     = useState(
     initialFilter === 'new' ? 'new' : initialFilter === 'used' ? 'used' : 'all'
   );
   const [sort,          setSort]          = useState('newest');
-  const [viewMode,      setViewMode]      = useState('grid');
   const [showFilters,   setShowFilters]   = useState(false);
   const [search,        setSearch]        = useState('');
   const [currentPage,   setCurrentPage]   = useState(1);
@@ -369,6 +391,16 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
 
   const totalPages      = Math.ceil(filteredCars.length / PAGE_SIZE);
   const currentVehicles = filteredCars.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+  // Modal data comes from the full list (not the filtered one), so similar cars ignore the filters.
+  const modalCar = useMemo(
+    () => (openSlug ? baseCars.find(c => c.slug === openSlug) ?? null : null),
+    [openSlug, baseCars]
+  );
+  const modalSimilar = useMemo(
+    () => (modalCar ? pickSimilar(modalCar, baseCars) : []),
+    [modalCar, baseCars]
+  );
 
   const goTo = (page) => {
     setCurrentPage(page);
@@ -539,7 +571,7 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
           </div>
         )}
 
-        {/* ── ROW 5: Sort + results count + view toggle ── */}
+        {/* ── ROW 5: Sort + results count ── */}
         <div className="results-toolbar">
           <div className="sort-pills">
             <span className="sort-pills__label">Sortera:</span>
@@ -558,15 +590,11 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
               <b>{filteredCars.length} {countWord}</b>{' '}
               {isFiltered ? 'matchar' : 'till salu'}
             </span>
-            <div className="view-toggle">
-              <button type="button" onClick={() => setViewMode('list')} className={`view-btn${viewMode === 'list' ? ' view-btn--active' : ''}`} aria-label="Listvy" aria-pressed={viewMode === 'list'}><SvgListView /></button>
-              <button type="button" onClick={() => setViewMode('grid')} className={`view-btn${viewMode === 'grid' ? ' view-btn--active' : ''}`} aria-label="Rutnätsvy" aria-pressed={viewMode === 'grid'}><SvgGridView /></button>
-            </div>
           </div>
         </div>
 
         {/* ── VEHICLE GRID ── */}
-        <VehicleGrid vehicles={currentVehicles} viewMode={viewMode} onClearFilters={resetAll} />
+        <VehicleGrid vehicles={currentVehicles} onClearFilters={resetAll} onOpenCar={openCar} />
 
         {/* ── PAGINATION ── */}
         {totalPages > 1 && (
@@ -584,6 +612,10 @@ export default function BilarPage({ cars, initialFilter = 'all' }) {
           </div>
         )}
       </div>
+
+      {modalCar && (
+        <CarModal car={modalCar} similar={modalSimilar} onClose={closeCar} onSelect={switchCar} />
+      )}
     </>
   );
 }
