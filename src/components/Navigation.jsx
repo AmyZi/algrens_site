@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Navbar, Nav, Container, Form } from 'react-bootstrap';
+import BrandLogo from '@/components/BrandLogo';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import PsaBar from '@/components/PsaBar';
@@ -63,11 +64,8 @@ export default function Navigation({ announcements = [] }) {
     >
       <Container className="nav-top-row">
 
-        <Navbar.Brand as={Link} href="/" className="nav-brand">
-          AHLGRENS
-          <span className={scrolled ? 'nav-brand__sub--dark' : 'nav-brand__sub'}>
-            HUSBILAR
-          </span>
+        <Navbar.Brand as={Link} href="/" className="nav-brand" aria-label="Ahlgrens Husbilar, startsida">
+          <BrandLogo />
         </Navbar.Brand>
 
         {/* Opens the panel — no longer needs to morph, the panel has its own X */}
@@ -138,8 +136,7 @@ export default function Navigation({ announcements = [] }) {
           className="nav-brand nav-brand--panel"
           onClick={() => setExpanded(false)}
         >
-          AHLGRENS
-          <span className="nav-brand__sub">HUSBILAR</span>
+          <BrandLogo />
         </Link>
 
         <button

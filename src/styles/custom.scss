@@ -335,6 +335,26 @@ html {
   font-weight: 300;
 }
 
+// SVG logo (BrandLogo.jsx). Colours are CSS variables so each context can recolour it.
+.brand-logo {
+  display: block;
+  height: 46px;
+  width: auto;
+  --logo-ink: #000;
+  --logo-accent: #e973a5;
+
+  &__ink    { fill: var(--logo-ink); }
+  &__accent { fill: var(--logo-accent); transition: fill 0.3s ease; }
+
+  @media (max-width: 575px) { height: 38px; }
+}
+
+// On the blush bar the pink would disappear, so HUS BILAR goes black (as the old text did)
+.site-nav--scrolled .brand-logo { --logo-accent: #000; }
+
+// Dark mobile menu panel
+.nav-brand--panel .brand-logo { --logo-ink: #fff; --logo-accent: #e973a5; height: 52px; }
+
 .nav-item-wrap {
   position: relative;
   display: flex;
