@@ -1335,3 +1335,90 @@ a.contact-item:focus-visible,
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 6 15 12 9 18'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 6 15 12 9 18'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+// ============================================================
+// Cookie banner: small fixed card, bottom bar on phones
+// ============================================================
+
+.cookie-banner {
+  position: fixed;
+  z-index: 2100;               // above navbar (1030) and the car modal (2000)
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  color: #222;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+  font-size: 0.75rem;
+  line-height: 1.35;
+
+  &__title {
+    margin: 0 0 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  &__text {
+    margin: 0 0 8px;
+    a { color: inherit; text-decoration: underline; }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__btn {
+    flex: 1 1 auto;
+    padding: 6px 10px;
+    border: 1px solid #111;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+
+    &--primary   { background: #111; color: #fff; }
+    &--secondary { background: #fff; color: #111; }
+  }
+
+  &__link {
+    padding: 4px 2px;
+    border: 0;
+    background: none;
+    font-size: 0.72rem;
+    color: #444;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  &__option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 6px;
+
+    input { margin-top: 3px; flex-shrink: 0; }
+    strong { display: block; font-size: 0.75rem; }
+    small  { display: block; font-size: 0.7rem; color: #555; }
+  }
+
+  &__btn:focus-visible,
+  &__link:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+
+  // larger screens: compact corner card instead of a full-width bar
+  @media (min-width: 576px) {
+    right: auto;
+    left: 16px;
+    bottom: 16px;
+    width: 340px;
+    padding: 12px 14px;
+    font-size: 0.78rem;
+
+    &__btn { flex: 0 0 auto; }
+  }
+}

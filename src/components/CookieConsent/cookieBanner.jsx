@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Modal } from 'react-bootstrap';
 import { COOKIE_OPEN_EVENT, saveConsent, useCookieConsent } from './cookieConsent';
 
 export default function CookieBanner() {
@@ -32,107 +31,65 @@ export default function CookieBanner() {
     setShowSettings(false);
   };
 
+  if (!visible) return null;
+
+  // Small fixed card (bottom bar on phones, corner card on larger screens) instead of a
+  // full-screen modal: the page stays visible and usable behind it.
   return (
-    <Modal
-      show={visible}
-      centered
-      backdrop="static"
-      keyboard={false}
-      onHide={() => {}}
-      aria-labelledby="cookie-banner-title"
-    >
-      <Modal.Header>
-        <Modal.Title id="cookie-banner-title" className="contact-card__title mb-0">
-          Vi använder cookies
-        </Modal.Title>
-      </Modal.Header>
-      <Modal.Body>
-        {!showSettings ? (
-          <>
-            <p className="contact-card__lead">
-              Vi använder funktionella cookies som behövs för att webbplatsen ska fungera.
-              Med ditt samtycke visar vi även kartan från Google Maps, som kan sätta cookies.
-              Läs mer i vår <Link href="/integritetspolicy">integritetspolicy</Link>.
-            </p>
-            <div className="cluster">
-              <button
-                type="button"
-                className="contact-btn contact-btn--primary w-auto"
-                onClick={() => close({ maps: true })}
-              >
-                Godkänn alla
+    <div className="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-banner-title">
+      <p id="cookie-banner-title" className="cookie-banner__title">Vi använder cookies</p>
+
+      {!showSettings ? (
+        <>
+          <p className="cookie-banner__text">
+            Funktionella cookies behövs för att sidan ska fungera. Med ditt samtycke visar vi även
+            Google Maps. <Link href="/integritetspolicy">Integritetspolicy</Link>
+          </p>
+          <div className="cookie-banner__actions">
+            <button type="button" className="cookie-banner__btn cookie-banner__btn--primary" onClick={() => close({ maps: true })}>
+              Godkänn alla
+            </button>
+            <button type="button" className="cookie-banner__btn cookie-banner__btn--secondary" onClick={() => close({ maps: false })}>
+              Endast funktionella
+            </button>
+            <button type="button" className="cookie-banner__link" onClick={() => setShowSettings(true)}>
+              Inställningar
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <label className="cookie-banner__option" htmlFor="cookie-functional">
+            <input id="cookie-functional" type="checkbox" checked disabled readOnly />
+            <span>
+              <strong>Funktionella (alltid på)</strong>
+              <small>Behövs för att sidan ska fungera och komma ihåg dina val.</small>
+            </span>
+          </label>
+          <label className="cookie-banner__option" htmlFor="cookie-maps">
+            <input
+              id="cookie-maps"
+              type="checkbox"
+              checked={mapsChecked}
+              onChange={(e) => setMapsChecked(e.target.checked)}
+            />
+            <span>
+              <strong>Google Maps (tredje part)</strong>
+              <small>Visar karta till vårt kontor. Google får din IP-adress och kan sätta cookies.</small>
+            </span>
+          </label>
+          <div className="cookie-banner__actions">
+            <button type="button" className="cookie-banner__btn cookie-banner__btn--primary" onClick={() => close({ maps: mapsChecked })}>
+              Spara val
+            </button>
+            {!consent && (
+              <button type="button" className="cookie-banner__link" onClick={() => setShowSettings(false)}>
+                Tillbaka
               </button>
-              <button
-                type="button"
-                className="contact-btn contact-btn--primary w-auto"
-                onClick={() => close({ maps: false })}
-              >
-                Endast funktionella
-              </button>
-              <button
-                type="button"
-                className="contact-btn contact-btn--outline"
-                onClick={() => setShowSettings(true)}
-              >
-                Inställningar
-              </button>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="form-check mb-3">
-              <input
-                id="cookie-functional"
-                type="checkbox"
-                className="form-check-input"
-                checked
-                disabled
-                readOnly
-              />
-              <label htmlFor="cookie-functional" className="form-check-label">
-                <strong>Funktionella (alltid på)</strong>
-                <span className="d-block small">
-                  Behövs för att webbplatsen ska fungera och för att komma ihåg dina cookieval.
-                </span>
-              </label>
-            </div>
-            <div className="form-check mb-4">
-              <input
-                id="cookie-maps"
-                type="checkbox"
-                className="form-check-input"
-                checked={mapsChecked}
-                onChange={(e) => setMapsChecked(e.target.checked)}
-              />
-              <label htmlFor="cookie-maps" className="form-check-label">
-                <strong>Google Maps (tredje part)</strong>
-                <span className="d-block small">
-                  Visar karta och vägbeskrivning till vårt kontor. Google får din IP-adress och
-                  kan sätta cookies.
-                </span>
-              </label>
-            </div>
-            <div className="cluster">
-              <button
-                type="button"
-                className="contact-btn contact-btn--primary w-auto"
-                onClick={() => close({ maps: mapsChecked })}
-              >
-                Spara val
-              </button>
-              {!consent && (
-                <button
-                  type="button"
-                  className="contact-btn contact-btn--outline"
-                  onClick={() => setShowSettings(false)}
-                >
-                  Tillbaka
-                </button>
-              )}
-            </div>
-          </>
-        )}
-      </Modal.Body>
-    </Modal>
+            )}
+          </div>
+        </>
+      )}
+    </div>
   );
 }
