@@ -147,6 +147,18 @@ const ContactContent = () => {
                       />
                     </Form.Group>
 
+                    <Form.Group className="mb-3" controlId="contact-phone">
+                      <Form.Label className="contact-form__label">Telefon *</Form.Label>
+                      <Form.Control
+                        className="contact-form__input"
+                        name="your-phone"
+                        type="tel"
+                        placeholder="070-123 45 67"
+                        autoComplete="tel"
+                        required
+                      />
+                    </Form.Group>
+
                     <Form.Group className="mb-3" controlId="contact-subject">
                       <Form.Label className="contact-form__label">Ämne</Form.Label>
                       <Form.Control

@@ -1,4 +1,9 @@
 // src/components/AllverkstadContent.jsx
+/*
+ * Posts to CF7 form siteConfig.forms.allverkstad.cf7Id (456, shared with ServiceBookingForm).
+ * Field names must match that form's tags: id_type, reg_number, service_notes,
+ * full_name*, phone*, email*.
+ */
 'use client';
 
 import Link from 'next/link';
@@ -304,59 +309,75 @@ export default function AllverkstadContent() {
                 ) : (
                   <Form onSubmit={handleSubmit}>
                     <h3 className="contact-card__title">Skicka en bokningsförfrågan</h3>
+                    <input type="hidden" name="id_type" value="Registreringsnummer" />
+
                     <Form.Group className="mb-3" controlId="allverkstad-name">
                       <Form.Label className="contact-form__label">Namn</Form.Label>
                       <Form.Control
                         className="contact-form__input"
-                        name="your-name"
+                        name="full_name"
                         type="text"
                         placeholder="Ditt namn"
                         autoComplete="name"
                         required
                       />
-                      {fieldErrors['your-name'] && (
-                        <p className="contact-form__error" role="alert">{fieldErrors['your-name']}</p>
+                      {fieldErrors.full_name && (
+                        <p className="contact-form__error" role="alert">{fieldErrors.full_name}</p>
+                      )}
+                    </Form.Group>
+                    <Form.Group className="mb-3" controlId="allverkstad-phone">
+                      <Form.Label className="contact-form__label">Telefon</Form.Label>
+                      <Form.Control
+                        className="contact-form__input"
+                        name="phone"
+                        type="tel"
+                        placeholder="070-123 45 67"
+                        autoComplete="tel"
+                        required
+                      />
+                      {fieldErrors.phone && (
+                        <p className="contact-form__error" role="alert">{fieldErrors.phone}</p>
                       )}
                     </Form.Group>
                     <Form.Group className="mb-3" controlId="allverkstad-email">
                       <Form.Label className="contact-form__label">E-post</Form.Label>
                       <Form.Control
                         className="contact-form__input"
-                        name="your-email"
+                        name="email"
                         type="email"
                         placeholder="namn@exempel.se"
                         autoComplete="email"
                         required
                       />
-                      {fieldErrors['your-email'] && (
-                        <p className="contact-form__error" role="alert">{fieldErrors['your-email']}</p>
+                      {fieldErrors.email && (
+                        <p className="contact-form__error" role="alert">{fieldErrors.email}</p>
                       )}
                     </Form.Group>
-                    <Form.Group className="mb-3" controlId="allverkstad-subject">
-                      <Form.Label className="contact-form__label">Ämne</Form.Label>
+                    <Form.Group className="mb-3" controlId="allverkstad-reg">
+                      <Form.Label className="contact-form__label">Registreringsnummer (valfritt)</Form.Label>
                       <Form.Control
                         className="contact-form__input"
-                        name="your-subject"
+                        name="reg_number"
                         type="text"
-                        placeholder="Fordon och ärende, t.ex. kamremsbyte Volvo V70"
-                        required
+                        placeholder="ABC123"
+                        autoComplete="off"
                       />
-                      {fieldErrors['your-subject'] && (
-                        <p className="contact-form__error" role="alert">{fieldErrors['your-subject']}</p>
+                      {fieldErrors.reg_number && (
+                        <p className="contact-form__error" role="alert">{fieldErrors.reg_number}</p>
                       )}
                     </Form.Group>
                     <Form.Group className="mb-4" controlId="allverkstad-message">
-                      <Form.Label className="contact-form__label">Meddelande</Form.Label>
+                      <Form.Label className="contact-form__label">Vad behöver du hjälp med?</Form.Label>
                       <Form.Control
                         className="contact-form__input"
-                        name="your-message"
+                        name="service_notes"
                         as="textarea"
                         rows={4}
-                        placeholder="Registreringsnummer och önskad tid"
+                        placeholder="Märke, modell och ärende, t.ex. kamremsbyte Volvo V70, och önskad tid"
                         required
                       />
-                      {fieldErrors['your-message'] && (
-                        <p className="contact-form__error" role="alert">{fieldErrors['your-message']}</p>
+                      {fieldErrors.service_notes && (
+                        <p className="contact-form__error" role="alert">{fieldErrors.service_notes}</p>
                       )}
                     </Form.Group>
 
