@@ -9,7 +9,7 @@ import FaqAccordion from './Faqaccordion';
 import '@/styles/blogPost.css';
 
 
-const CF7_FORM_ID = '172';
+const CF7_FORM_ID = '414';
 const CF7_ENDPOINT = `https://www.ahlgrens.eu/web/index.php?rest_route=/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
 
 const BRANDS = [
