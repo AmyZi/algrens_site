@@ -1,16 +1,13 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { Container, Row, Col, Form } from 'react-bootstrap';
 import { MOPEDBIL_FAQ } from '@/lib/mopedbilContent';
-import {siteConfig} from '@/config/site-config';
+import { siteConfig } from '@/config/site-config';
+import { useCf7Form } from '@/hooks/useCf7Form';
 import FaqAccordion from './Faqaccordion';
 import '@/styles/blogPost.css';
 
-
-const CF7_FORM_ID = '414';
-const CF7_ENDPOINT = `https://www.ahlgrens.eu/web/index.php?rest_route=/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
 
 const BRANDS = [
   { name: 'Ligier', text: 'Ligier verkstad i Borås: service och reparation med fokus på säkerhet och driftsäkerhet.' },
@@ -49,33 +46,12 @@ function SectionHeading({ title, sub }) {
 }
 
 export default function MopedbilPage() {
-  const [status, setStatus] = useState('idle'); // idle | loading | success | error
+  // Same CF7 form as the Allverkstad page and the service booking (456)
+  const { status, message, fieldErrors, submit } = useCf7Form(siteConfig.forms.allverkstad.cf7Id);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setStatus('loading');
-
-    const form = e.target;
-    const formData = new FormData(form);
-    formData.append('_wpcf7', CF7_FORM_ID);
-    formData.append('_wpcf7_unit_tag', `wpcf7-f${CF7_FORM_ID}-p1-o1`);
-    formData.append('_wpcf7_locale', 'sv_SE');
-
-    try {
-      const response = await fetch(CF7_ENDPOINT, { method: 'POST', body: formData });
-      const data = await response.json();
-
-      if (data.status === 'mail_sent') {
-        setStatus('success');
-        form.reset();
-      } else {
-        setStatus('error');
-        console.error('Validation failed:', data);
-      }
-    } catch (error) {
-      setStatus('error');
-      console.error('Submission error:', error);
-    }
+    submit(e.currentTarget);
   };
 
   return (
@@ -238,11 +214,6 @@ export default function MopedbilPage() {
               </div>
             </Col>
 
-            <section className="py-5" id="faq">
-              <Container>
-                <FaqAccordion items={MOPEDBIL_FAQ} />
-              </Container>
-            </section>
 
             <Col lg={7}>
               <div className="contact-card">
@@ -254,59 +225,112 @@ export default function MopedbilPage() {
                 ) : (
                   <Form onSubmit={handleSubmit}>
                     <h3 className="contact-card__title">Skicka en förfrågan</h3>
+                    <input type="hidden" name="id_type" value="Registreringsnummer" />
+                    {/* Needs a [hidden vehicle_type] tag in CF7 form 456 to show up in the mail; ignored until then */}
+                    <input type="hidden" name="vehicle_type" value="Mopedbil" />
+
                     <Form.Group className="mb-3" controlId="mopedbil-name">
                       <Form.Label className="contact-form__label">Namn</Form.Label>
                       <Form.Control
                         className="contact-form__input"
-                        name="your-name"
+                        name="full_name"
                         type="text"
                         placeholder="Ditt namn"
                         autoComplete="name"
                         required
                       />
+                      {fieldErrors.full_name && (
+                        <p className="contact-form__error" role="alert">{fieldErrors.full_name}</p>
+                      )}
+                    </Form.Group>
+                    <Form.Group className="mb-3" controlId="mopedbil-phone">
+                      <Form.Label className="contact-form__label">Telefon</Form.Label>
+                      <Form.Control
+                        className="contact-form__input"
+                        name="phone"
+                        type="tel"
+                        placeholder="070-123 45 67"
+                        autoComplete="tel"
+                        required
+                      />
+                      {fieldErrors.phone && (
+                        <p className="contact-form__error" role="alert">{fieldErrors.phone}</p>
+                      )}
                     </Form.Group>
                     <Form.Group className="mb-3" controlId="mopedbil-email">
                       <Form.Label className="contact-form__label">E-post</Form.Label>
                       <Form.Control
                         className="contact-form__input"
-                        name="your-email"
+                        name="email"
                         type="email"
                         placeholder="namn@exempel.se"
                         autoComplete="email"
                         required
-                      />                   
+                      />
+                      {fieldErrors.email && (
+                        <p className="contact-form__error" role="alert">{fieldErrors.email}</p>
+                      )}
                     </Form.Group>
-                    <Form.Group className="mb-3" controlId="mopedbil-model">
-                      <Form.Label className="contact-form__label">Ämne</Form.Label>
+                    <Form.Group className="mb-3" controlId="mopedbil-reg">
+                      <Form.Label className="contact-form__label">Registreringsnummer (valfritt)</Form.Label>
                       <Form.Control
                         className="contact-form__input"
-                        name="your-subject"
+                        name="reg_number"
                         type="text"
-                        placeholder="Vilket märke och modell har du?"
-                        required
+                        placeholder="ABC123"
+                        autoComplete="off"
                       />
+                      {fieldErrors.reg_number && (
+                        <p className="contact-form__error" role="alert">{fieldErrors.reg_number}</p>
+                      )}
                     </Form.Group>
                     <Form.Group className="mb-4" controlId="mopedbil-message">
-                      <Form.Label className="contact-form__label">Meddelande</Form.Label>
+                      <Form.Label className="contact-form__label">Märke, modell och vad du behöver hjälp med</Form.Label>
                       <Form.Control
                         className="contact-form__input"
-                        name="your-message"
+                        name="service_notes"
                         as="textarea"
                         rows={4}
+                        placeholder="T.ex. Ligier JS50, byte av variatorrem"
                         required
                       />
+                      {fieldErrors.service_notes && (
+                        <p className="contact-form__error" role="alert">{fieldErrors.service_notes}</p>
+                      )}
                     </Form.Group>
+
+                    {/* Honeypot, hidden from people and screen readers */}
+                    <div className="visually-hidden" aria-hidden="true">
+                      <label htmlFor="mopedbil-company-website">Lämna detta fält tomt</label>
+                      <input
+                        id="mopedbil-company-website"
+                        name="company-website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                      />
+                    </div>
+
                     <button className="contact-btn contact-btn--primary" type="submit" disabled={status === 'loading'}>
                       {status === 'loading' ? 'Skickar…' : 'Skicka förfrågan'}
                     </button>
                     {status === 'error' && (
-                      <p className="contact-form__error" role="alert">Något gick fel. Försök igen eller ring oss.</p>
+                      <p className="contact-form__error" role="alert">
+                        {message} Du kan också ringa oss på {phone}.
+                      </p>
                     )}
                   </Form>
                 )}
               </div>
             </Col>
           </Row>
+        </Container>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-5" id="faq">
+        <Container>
+          <FaqAccordion items={MOPEDBIL_FAQ} />
         </Container>
       </section>
 
