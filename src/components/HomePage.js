@@ -108,30 +108,51 @@ export default function HomePage({ cars = [], blogPosts = [], tradeInVehicles = 
     <div className="home-page">
 
       {/* ── 1. HERO ── */}
-      <section
-        className="hero-section"
-        style={{
-          background: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('${WP_BASE}/wp-content/uploads/2026/02/Hero.jpeg') center/cover no-repeat`,
-        }}
-      >
+      
+      <section className="hero-section">
+        <img
+          src={`${WP_BASE}/wp-content/uploads/2026/02/Hero.jpeg`}
+          alt="Husbilar och fritidsbilar i Borås"
+          className="hero-background"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+        />
+
+        <div className="hero-overlay"></div>
+
         <Container>
           <Row>
             <Col lg={7}>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-                <h1 className="hero-title">Husbilar & Fritidsbilar<br />i Borås</h1>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7 }}
+              >
+                <h1 className="hero-title">
+                  Husbilar & Fritidsbilar<br />i Borås
+                </h1>
+
                 <p className="hero-subtitle">
                   Handplockat urval av husbilar och fritidsfordon.
                   Erfaren husbilshandlare med över 25 års branscherfarenhet.
                 </p>
+
                 <div className="hero-actions">
-                  <Link href="/bilar" className="hero-btn hero-btn--primary">SE VÅRA BILAR</Link>
-                  <Link href="/kontakt" className="hero-btn hero-btn--outline">KONTAKTA OSS</Link>
+                  <Link href="/bilar" className="hero-btn hero-btn--primary">
+                    SE VÅRA BILAR
+                  </Link>
+
+                  <Link href="/kontakt" className="hero-btn hero-btn--outline">
+                    KONTAKTA OSS
+                  </Link>
                 </div>
               </motion.div>
             </Col>
           </Row>
         </Container>
       </section>
+
 
       {/* ── 2. BRAND TICKER ── */}
       <div className="brand-ticker">
