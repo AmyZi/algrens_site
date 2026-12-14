@@ -336,7 +336,7 @@ export default function HomePage({ cars = [], blogPosts = [], tradeInVehicles = 
                   <p className="about-stat__label">Nöjda Kunder</p>
                 </div>
               </div>
-              <Link href="/om-oss" className="about-cta">LÄS MER</Link>
+              <Link href="/om-oss" className="about-cta" aria-label="Läs mer om Ahlgrens Husbilar">LÄS MER</Link>
             </Col>
           </Row>
         </Container>
