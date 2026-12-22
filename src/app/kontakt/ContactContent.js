@@ -1,19 +1,19 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Container, Row, Col, Form } from 'react-bootstrap';
 import PageHero from '@/components/PageHero';
 import { siteConfig } from '@/config/site-config';
+import { useCf7Form } from '@/hooks/useCf7Form';
 import '@/styles/custom.scss';
 
 const OPENING_HOURS = 'Mån – Fre: 10:00 – 17:00';
 
 const CF7_FORM_ID = '172';
-const CF7_ENDPOINT = `https://www.ahlgrens.eu/web/index.php?rest_route=/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
 
 const ContactContent = () => {
   const { contact, links, OPENING_HOURS } = siteConfig;
-  const [status, setStatus] = useState('idle');
+  const { status, message, fieldErrors, submit, reset } = useCf7Form(CF7_FORM_ID);
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   const q = encodeURIComponent(contact.address);
@@ -23,31 +23,9 @@ const ContactContent = () => {
   const mapsLink = `https://www.google.com/maps/search/?api=1&query=${q}`;
   const phoneHref = `tel:${contact.phone.replace(/\s/g, '')}`;
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setStatus('loading');
-
-    const form = e.target;
-    const formData = new FormData(form);
-    formData.append('_wpcf7', CF7_FORM_ID);
-    formData.append('_wpcf7_unit_tag', `wpcf7-f${CF7_FORM_ID}-p1-o1`);
-    formData.append('_wpcf7_locale', 'sv_SE');
-
-    try {
-      const response = await fetch(CF7_ENDPOINT, { method: 'POST', body: formData });
-      const data = await response.json();
-
-      if (data.status === 'mail_sent') {
-        setStatus('success');
-        form.reset();
-      } else {
-        setStatus('error');
-        console.error('Validation failed:', data);
-      }
-    } catch (error) {
-      setStatus('error');
-      console.error('Submission error:', error);
-    }
+    submit(e.currentTarget);
   };
 
   return (
@@ -115,7 +93,7 @@ const ContactContent = () => {
                     <button
                       type="button"
                       className="contact-btn contact-btn--outline"
-                      onClick={() => setStatus('idle')}
+                      onClick={reset}
                     >
                       Skicka ett till
                     </button>
@@ -133,6 +111,9 @@ const ContactContent = () => {
                         autoComplete="name"
                         required
                       />
+                      {fieldErrors['your-name'] && (
+                        <p className="contact-form__error" role="alert">{fieldErrors['your-name']}</p>
+                      )}
                     </Form.Group>
 
                     <Form.Group className="mb-3" controlId="contact-email">
@@ -145,6 +126,9 @@ const ContactContent = () => {
                         autoComplete="email"
                         required
                       />
+                      {fieldErrors['your-email'] && (
+                        <p className="contact-form__error" role="alert">{fieldErrors['your-email']}</p>
+                      )}
                     </Form.Group>
 
                     <Form.Group className="mb-3" controlId="contact-phone">
@@ -157,6 +141,9 @@ const ContactContent = () => {
                         autoComplete="tel"
                         required
                       />
+                      {fieldErrors['your-phone'] && (
+                        <p className="contact-form__error" role="alert">{fieldErrors['your-phone']}</p>
+                      )}
                     </Form.Group>
 
                     <Form.Group className="mb-3" controlId="contact-subject">
@@ -168,6 +155,9 @@ const ContactContent = () => {
                         placeholder="Vad gäller det?"
                         required
                       />
+                      {fieldErrors['your-subject'] && (
+                        <p className="contact-form__error" role="alert">{fieldErrors['your-subject']}</p>
+                      )}
                     </Form.Group>
 
                     <Form.Group className="mb-4" controlId="contact-message">
@@ -179,7 +169,23 @@ const ContactContent = () => {
                         rows={4}
                         required
                       />
+                      {fieldErrors['your-message'] && (
+                        <p className="contact-form__error" role="alert">{fieldErrors['your-message']}</p>
+                      )}
                     </Form.Group>
+
+                    {/* Honeypot, hidden from people and screen readers.
+                        useCf7Form drops this field before sending. */}
+                    <div className="visually-hidden" aria-hidden="true">
+                      <label htmlFor="contact-company-website">Lämna detta fält tomt</label>
+                      <input
+                        id="contact-company-website"
+                        name="company-website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                      />
+                    </div>
 
                     <button
                       type="submit"
@@ -191,7 +197,7 @@ const ContactContent = () => {
 
                     {status === 'error' && (
                       <p className="contact-form__error" role="alert">
-                        Något gick fel. Försök igen eller ring oss på {contact.phone}.
+                        {message} Du kan också ringa oss på {contact.phone}.
                       </p>
                     )}
                   </Form>

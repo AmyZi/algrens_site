@@ -4,7 +4,7 @@
 import { useState, useCallback } from 'react';
 import { submitCf7 } from '@/lib/cf7';
 
-const HONEYPOT = 'https://www.alhgrens.eu';
+const HONEYPOT = 'company-website';
 
 /**
  * @param {number|string} formId
