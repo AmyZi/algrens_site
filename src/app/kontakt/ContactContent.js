@@ -7,9 +7,7 @@ import { siteConfig } from '@/config/site-config';
 import { useCf7Form } from '@/hooks/useCf7Form';
 import '@/styles/custom.scss';
 
-const OPENING_HOURS = 'Mån – Fre: 10:00 – 17:00';
-
-const CF7_FORM_ID = '172';
+const CF7_FORM_ID = '435';
 
 const ContactContent = () => {
   const { contact, links, OPENING_HOURS } = siteConfig;
